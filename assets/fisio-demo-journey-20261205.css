@@ -1,0 +1,196 @@
+.aql-fisio-first-proof{max-width:39rem;margin:18px 0 0;color:#435a70;font-size:.925rem;line-height:1.55}
+.aql-fisio-first-proof a,.aql-fisio-proof-steps a,.aql-fisio-plan-guide a{color:#0a5b74;text-decoration:underline;text-underline-offset:.2em}
+.aql-fisio-promotional-hero{display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-content:center;align-items:center;gap:clamp(24px,5vw,86px)}
+.aql-fisio-promotional-hero>div:first-child{max-width:100%}
+.aql-fisio-promotional-hero h1{font-size:clamp(2.4rem,3.8vw,3.3rem)!important}
+.aql-fisio-promotional-hero .aql-hero-secondary{margin-inline-start:.5rem}
+.aql-fisio-hero-proof{position:relative;z-index:3;max-width:530px;width:100%;justify-self:end;padding:clamp(19px,2.7vw,34px);background:#f1f8fb;border:1px solid #d5e7ee;border-radius:22px;box-shadow:0 12px 35px #0e3c5814;color:#12324a}
+.aql-fisio-proof-note{font-size:.76rem;font-weight:800;letter-spacing:.08em;color:#20576e;margin:0 0 6px}
+.aql-fisio-hero-proof h2{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.13;font-weight:800;margin:0 0 14px}
+.aql-fisio-proof-steps{counter-reset:fisio-step;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.aql-fisio-proof-steps li{counter-increment:fisio-step;display:grid;grid-template-columns:31px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px;background:white;border-radius:10px;color:#23455a}
+.aql-fisio-proof-steps li::before{content:counter(fisio-step);border-radius:50%;background:#dfedf2;color:#14445b;text-align:center;line-height:28px;width:28px;height:28px;font-size:.83rem;font-weight:800}
+.aql-fisio-proof-steps h3{margin:0 0 3px;font-size:1rem;font-weight:800;line-height:1.25}
+.aql-fisio-proof-steps p{margin:0;color:#435a70;font-size:.88rem;line-height:1.38}
+.aql-fisio-plan-guide{margin:18px 0 22px;padding:22px 24px;border:1px solid #d5e7ee;background:#fff;border-radius:16px;color:#16344d}
+.aql-fisio-plan-guide h3{margin:0 0 10px;font-size:1.2rem;font-weight:800}
+.aql-fisio-plan-guide ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:0;padding:0;list-style:none}
+.aql-fisio-plan-guide li{display:grid;gap:3px;align-content:start}
+.aql-fisio-plan-guide li a{font-weight:750;width:fit-content}
+.aql-fisio-plan-guide li span,.aql-fisio-plan-guide p{font-size:.92rem;line-height:1.5;color:#435a70}
+.aql-fisio-plan-guide p{margin:14px 0 0}
+#pricing article[id^="plano-"],#experiencia-cliente{scroll-margin-top:96px}
+.aql-fisio-hero-proof a:focus-visible,.aql-fisio-first-proof a:focus-visible,.aql-fisio-plan-guide a:focus-visible{outline:2px solid #126077;outline-offset:3px}
+@media(max-width:980px){.aql-fisio-plan-guide ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.aql-fisio-promotional-hero{grid-template-columns:minmax(0,1fr);gap:24px}.aql-fisio-hero-proof{justify-self:start}}
+@media(max-width:410px){.aql-fisio-plan-guide ul{grid-template-columns:minmax(0,1fr)}.aql-fisio-promotional-hero .aql-hero-secondary{margin-inline-start:0}}
+
+/* Capturas da clínica de demonstração, sem dados reais. */
+.aql-fisio-hero-proof:has(.aql-fisio-proof-visuals){max-width:620px;padding:clamp(14px,2.1vw,25px)}
+.aql-fisio-proof-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.aql-fisio-demo-tile--agenda{grid-column:1/-1}
+.aql-fisio-demo-tile{min-width:0}
+.aql-fisio-demo-tile>a{display:block;color:#12364c;background:#fff;border:1px solid #d5e7ee;border-radius:12px;overflow:hidden;text-decoration:none}
+.aql-fisio-demo-tile>a:hover{border-color:#5e97a9;background:#f7fcfd}
+.aql-fisio-demo-tile img{display:block;width:100%;height:auto;aspect-ratio:2.1;object-fit:cover;object-position:center 25%;border-bottom:1px solid #e3edf2;background:#e8f0f3}
+.aql-fisio-demo-tile--agenda img{aspect-ratio:2.28;object-position:center 32%}
+.aql-fisio-demo-tile--exercicios img{object-position:center 44%}
+.aql-fisio-demo-tile>a>span{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:clamp(.71rem,1.1vw,.89rem);line-height:1.35;font-weight:750}
+.aql-fisio-demo-tile>a>span>b{font-size:.72rem;color:#08718a}
+.aql-fisio-demo-tile>a>span>span{margin-left:auto;color:#08718a}
+@media(max-width:430px){.aql-fisio-proof-visuals{gap:7px}.aql-fisio-hero-proof:has(.aql-fisio-proof-visuals){padding:12px}.aql-fisio-demo-tile>a>span{padding:7px;gap:4px}}
+
+/* Nota sazonal de dezembro de 2026: estática, sem animações. */
+.aql-fisio-boas-festas{display:none}
+[data-aql-festive-season] .aql-fisio-boas-festas{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 0 16px;padding:7px 12px;border:1px solid #e8cdb8;border-radius:12px;background:#fff7ee;color:#572238;font-size:.81rem;line-height:1.45}
+.aql-fisio-boas-festas svg{color:#8f4c18;flex:none}
+.aql-fisio-boas-festas strong{font-weight:850;margin-right:2px}
+
+.aql-fisio-hero-proof:has(.aql-fisio-hero-motion){max-width:620px;padding:clamp(14px,2.1vw,25px)}
+.aql-fisio-hero-motion{display:block;width:100%;height:auto;aspect-ratio:960/582;border:1px solid #d5e7ee;border-radius:12px;background:#dceef3}
+.aql-fisio-motion-links{display:flex;flex-wrap:wrap;gap:4px 11px;padding:0;margin:9px 0 0;list-style:none}
+.aql-fisio-motion-links a{display:inline-flex;align-items:center;min-height:44px;color:#0a5b74;font-size:.81rem;font-weight:700;text-underline-offset:.2em}
+
+/* These are navigation links, not playback tabs. */
+.aql-fisio-motion-label{margin:14px 0 0;color:#31546a;font-size:.81rem;font-weight:750;line-height:1.35;scroll-margin-top:110px}
+.aql-fisio-motion-links{gap:7px;margin:6px 0 0}
+.aql-fisio-motion-links a{gap:6px;padding:0 10px;justify-content:center;border:1px solid #99b9c9;border-radius:9px;background:#fff;color:#0a4d64;text-decoration:none;line-height:1.25}
+.aql-fisio-motion-links a svg{flex:none}
+.aql-fisio-motion-links a:hover{background:#e2f2f7;border-color:#487e91;text-decoration:underline}
+.aql-fisio-motion-links a:active{background:#d2e8ef}
+
+.aql-fisio-case-proof{margin-top:11px;padding:2px 0 2px 10px;border-inline-start:2px solid #87bed0}
+.aql-fisio-case-proof strong{color:#193d53;font-weight:800}
+
+/* Carrossel original de funcionalidades, em formato compacto. */
+.aql-feature-carousel {
+  --glass-radius: clamp(18px, 3vw, 28px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  max-width: 26rem;
+  margin-top: 20px;
+  padding: 0;
+  isolation: isolate;
+}
+
+.aql-feature-carousel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4% 0;
+  border-radius: 42%;
+  background:
+    radial-gradient(ellipse at 66% 30%, #c4e9ff 0, transparent 67%),
+    radial-gradient(ellipse at 24% 70%, #bfeee9 0, transparent 65%),
+    radial-gradient(ellipse at 64% 78%, #d7deff 0, transparent 65%);
+  filter: blur(22px);
+  content: "";
+}
+
+.aql-feature-stack {
+  position: relative;
+  display: grid;
+  align-items: center;
+  perspective: 950px;
+}
+
+.aql-feature-card {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 12px clamp(12px, 2.2vw, 27px);
+  border: 1px solid rgb(255 255 255 / 86%);
+  border-radius: var(--glass-radius);
+  background: linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(244 251 255 / 53%));
+  box-shadow: inset 0 1px 0 white, 0 18px 44px rgb(35 79 110 / 13%);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  color: #061a3b;
+  pointer-events: none;
+  transform: translateY(35%) scale(.78);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.aql-feature-card[data-position="front"],
+.aql-feature-card[data-position="above"],
+.aql-feature-card[data-position="below"],
+.aql-feature-card[data-position="exit"] {
+  visibility: visible;
+  transition: transform 540ms cubic-bezier(.22, .8, .3, 1), opacity 500ms ease;
+}
+
+.aql-feature-card[data-position="front"] {
+  z-index: 3;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.aql-feature-card[data-position="above"] {
+  z-index: 2;
+  transform: translateY(-16%) scale(.88);
+  opacity: .72;
+}
+
+.aql-feature-card[data-position="below"] {
+  z-index: 1;
+  transform: translateY(16%) scale(.88);
+  opacity: .66;
+}
+
+.aql-feature-card[data-position="exit"] {
+  transform: translateY(-56%) scale(.78);
+}
+
+.aql-feature-card:not([data-position="front"]) > p { visibility: hidden; }
+.aql-feature-card-title {
+  margin: 0;
+  font-size: clamp(1.03rem, 1.65vw, 1.35rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.aql-feature-card-description {
+  margin: 0;
+  color: #344d66;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .aql-feature-card[data-position] { transition: none; }
+}
+
+.aql-feature-carousel-label{margin:0 0 7px;font-size:.72rem;letter-spacing:.08em;font-weight:800;color:#20576e}
+.aql-feature-stack{padding:10px 0}
+
+/* Keep the rotating overview directly above the guided demo. */
+
+.aql-fisio-promotional-hero{padding-block:clamp(7rem,12vw,10rem) clamp(2.75rem,6vw,5.5rem)}
+.aql-fisio-promotional-hero .aql-hero-secondary{display:inline-flex;align-items:center;gap:.45rem;color:#0a5b74;text-decoration:underline;text-underline-offset:.2em}
+.aql-guided-demo.aql-fisio-hero-proof{width:calc(100% - 44px);max-width:880px;margin:0 auto}
+footer .aql-fisio-boas-festas{margin:0 auto 1.5rem;width:fit-content}
+@media(max-width:760px){.aql-fisio-promotional-hero{padding-top:6.5rem;gap:1.75rem}}
+
+.aql-fisio-promotional-hero .aql-feature-carousel{max-width:none;margin:0}
+.aql-fisio-promotional-hero .aql-feature-card{min-height:clamp(128px,16vw,208px);padding:clamp(18px,3vw,40px);gap:10px}
+.aql-fisio-promotional-hero .aql-feature-card-title{font-size:clamp(1.35rem,2.4vw,2.15rem)}
+.aql-fisio-promotional-hero .aql-feature-card-description{font-size:clamp(.95rem,1.35vw,1.2rem)}
+
+.aql-guided-demo-summary{max-width:52ch;margin:0 0 1rem;line-height:1.55}
+.aql-fisio-promotional-hero .aql-feature-card[data-position="front"]{background:linear-gradient(145deg,#fff,#eaf8fc);border-color:#b9e2ec;box-shadow:0 20px 48px #164c6830}
+.aql-demo-detail-links{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin-top:1rem}
+.aql-demo-detail-links a{display:inline-flex;align-items:center;min-height:44px;color:#0a5b74;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+
+.aql-demo-trigger{position:relative;display:inline-flex}
+.aql-demo-trigger [role="tooltip"]{position:absolute;z-index:5;inset:auto auto 100% 0;width:max-content;max-width:min(16rem,calc(100vw - 3rem));padding:.55rem .75rem;border-radius:.5rem;background:#061a3b;color:white;font-size:.8rem;line-height:1.4;opacity:0;pointer-events:none}
+.aql-demo-trigger:hover [role="tooltip"],.aql-demo-trigger:focus-within [role="tooltip"]{opacity:1;pointer-events:auto}
