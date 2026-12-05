@@ -1,0 +1,69 @@
+.customer-story.testimonial-gallery {
+  padding: clamp(32px, 5vw, 56px) 20px;
+}
+.testimonial-gallery h2 {
+  margin: 0 0 20px;
+  color: #071b3a;
+  text-align: center;
+  font-size: clamp(24px, 3.2vw, 34px);
+}
+.testimonial-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.testimonial-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 1px solid #dce8ee;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+}
+.testimonial-card:only-child {
+  max-width: 630px;
+  margin-inline: auto;
+}
+.testimonial-clinic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-clinic img {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  object-fit: contain;
+  border: 1px solid #e5edf2;
+  border-radius: 10px;
+}
+.testimonial-clinic h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.testimonial-clinic a { color: #08758b; text-underline-offset: 3px; }
+.testimonial-card :is(figure,blockquote) { margin: 0; }
+.testimonial-card blockquote p { margin: 12px 0; color: #344a61; font-size: 15px; line-height: 1.65; }
+.testimonial-card figcaption { color: #4b607a; font-size: 13px; font-weight: 700; }
+.testimonial-controls { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.testimonial-controls[hidden] { display: none; }
+.testimonial-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b4d9e2;
+  border-radius: 12px;
+  background: #fff;
+  color: #08758b;
+  cursor: pointer;
+}
+.testimonial-controls button:disabled { opacity: .45; cursor: default; }
+.testimonial-controls button:focus-visible, .testimonial-track:focus-visible { outline: 3px solid #08758b; }
+@media (min-width: 780px) {
+  .testimonial-card:not(:only-child) { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (min-width: 1150px) {
+  .testimonial-track:has(.testimonial-card:nth-child(3)) .testimonial-card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}

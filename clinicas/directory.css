@@ -1,22 +1,39 @@
-:root{color:#132e3b;background:#f2f7f6;font-family:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0}
-header{display:flex;justify-content:space-between;padding:1rem max(1.25rem,calc((100vw - 83rem)/2));background:white;border-bottom:1px solid #d5e4e6}
-a{color:#08676c;font-weight:650}
-main{max-width:85rem;margin:auto;padding:2rem 1.25rem}
-h1{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.05em;margin:0}
-h2{font-size:1.15rem;margin:0}
-p{line-height:1.55}
-.search,.actions{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap}
-label{display:grid;gap:.4rem;font-weight:650;flex:0 1 32rem}
-input,button,.book{font:inherit;border:1px solid #b7cfd1;border-radius:.65rem;padding:.68rem .8rem}
-button,.book{background:#08676c;color:white;font-weight:650;cursor:pointer;text-decoration:none}
-.layout{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.8fr);gap:1rem}
-#map{height:clamp(26rem,67vh,52rem);border:1px solid #cfe0e0;border-radius:1rem;position:sticky;top:1rem;background:#dbe9e9}
-#results{display:grid;gap:.75rem;align-content:start}
-article{background:white;border:1px solid #cfe0e0;border-left:4px solid #087e82;border-radius:.8rem;padding:1rem}
-article img{width:3.75rem;height:3.75rem;object-fit:cover;border-radius:.65rem;float:right;margin-left:.75rem}
-.tags{font-size:.87rem;color:#355861}
-.pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#08676c;color:white;border:2px solid white;box-shadow:0 2px 6px #0006;font-size:13px;font-weight:800}
-.link-button{background:white;color:#08676c}
-@media(max-width:740px){.layout{grid-template-columns:1fr}#map{grid-row:1;position:relative;top:0;height:21rem}.search>*{width:100%}}
+.clinic-directory .directory-shell { width: min(1280px, calc(100% - 48px)); }
+.clinic-directory .feature-hero { padding: clamp(32px, 5vw, 64px) 0 32px; border-bottom: 1px solid #e5edf2; }
+.clinic-directory h1 { margin: 0 0 14px; }
+.clinic-directory .intro { margin: 0 0 24px; }
+.clinic-directory button, .clinic-directory input { font-family: inherit; }
+.search { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.search label { display: grid; gap: 6px; flex: 0 1 32rem; font-size: 14px; font-weight: 700; }
+.search input { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #bdcfdc; border-radius: 12px; background: #fff; color: #10213b; font-size: 16px; }
+.clinic-directory :is(button,input):focus-visible { outline: 3px solid #06b6d4; outline-offset: 3px; }
+.clinic-directory .button { cursor: pointer; }
+.clinic-directory .button:disabled { opacity: .6; cursor: default; }
+.layout { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr); align-items: start; gap: clamp(16px, 3vw, 32px); padding: 32px 0 60px; }
+.directory-results h2 { margin: 0; font-size: 22px; }
+#status, .map-tools p, .map-legend { color: #4b607a; font-size: 14px; line-height: 1.5; }
+#status { margin: 6px 0 16px; }
+#results { display: grid; gap: 12px; overflow-wrap: anywhere; }
+#results article { padding: 18px; border: 1px solid #dce8ee; border-radius: 16px; background: #fff; }
+#results article h2 { font-size: 18px; }
+#results article p { margin: 8px 0; color: #4b607a; line-height: 1.55; }
+#results article img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; float: right; margin-left: 12px; }
+#results article .actions { margin-top: 14px; align-items: center; }
+.tags { font-size: 14px; }
+.map-panel { min-width: 0; padding: 12px; border: 1px solid #dce8ee; border-radius: 20px; background: #f5f9fc; }
+.map-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.map-tools p { margin: 0; }
+.map-tools p:empty { display: none; }
+#map { z-index: 0; height: clamp(26rem, 64vh, 52rem); border: 1px solid #dce8ee; border-radius: 14px; background: #e7eef4; font-family: inherit; }
+.map-legend { margin: 10px 2px 0; }
+.map-legend span { color: #526577; }
+.map-legend strong { color: #08758b; }
+.pin, .nearby-pin { border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 5px #10213b66; }
+.pin { display: grid; place-items: center; width: 34px; height: 34px; background: #08758b; color: white; font-size: 12px; font-weight: 800; }
+.nearby-pin { display: block; width: 18px; height: 18px; background: #526577; }
+@media (max-width: 740px) {
+  .clinic-directory .directory-shell { width: calc(100% - 32px); }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 20px 0 40px; }
+  .map-panel { grid-row: 1; }
+  #map { height: 22rem; }
+}
