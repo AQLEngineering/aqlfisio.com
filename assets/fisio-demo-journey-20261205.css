@@ -227,3 +227,11 @@ footer .aql-fisio-boas-festas{margin:0 auto 1.5rem;width:fit-content}
 @media (max-width:560px) {
  .aql-feature-illustration { width:clamp(50px,19%,75px); inset-inline-end:8px; top:82%; color:#438cb3 }
 }
+
+.aql-fisio-plan-integrations{margin-top:18px;padding-top:16px;border-top:1px solid #d5e7ee}
+.aql-fisio-plan-integrations h4{margin:0 0 10px;font-size:1rem;font-weight:800}
+.aql-fisio-plan-integrations ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aql-fisio-plan-integrations li strong{font-size:.92rem;color:#16344d}
+@media(max-width:640px){.aql-fisio-plan-integrations ul{grid-template-columns:minmax(0,1fr)}}
+
+.plan-pilot-note{margin-top:14px;padding:10px 12px;border-radius:10px;background:#eef7f9;font-size:.86rem;line-height:1.55;color:#294a60}
