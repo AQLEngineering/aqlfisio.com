@@ -136,7 +136,49 @@ Error generating stack: `+c.message+`
   v.jsxs('div',{className:'aql-nav-bar',children:[v.jsxs('a',{href:'/#',onClick:close,className:'aql-nav-brand',children:[v.jsx('img',{src:nk,width:38,height:44,alt:'AQL Fisio'}),v.jsxs('span',{children:['AQL ',v.jsx('span',{children:'Fisio'})]})]}),v.jsxs('div',{className:'aql-nav-desktop',children:[...links.map(link),v.jsx('a',{href:'https://aqlapps.com/fisio/?mode=demo',className:'aql-nav-primary',children:'Experimentar'}),v.jsx('a',{href:'/#contact',children:'Agendar apresentação'}),v.jsx('a',{href:'https://aqlapps.com/fisio/',onClick:close,style:{display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:44,color:'#31485b',fontWeight:650,textDecoration:'none'},children:'Entrar'})]}),v.jsx('button',{ref:toggle,type:'button',className:'aql-nav-toggle','aria-label':open?'Fechar menu':'Abrir menu','aria-expanded':open,'aria-controls':'mobile-navigation',onClick:()=>setOpen(!open),children:v.jsx(open?tk:YS,{width:22,height:22})})]}),
   open&&v.jsxs(K.Fragment,{children:[v.jsx('button',{type:'button',className:'aql-nav-scrim','aria-label':'Fechar navegação',onClick:close,tabIndex:-1}),v.jsxs('div',{id:'mobile-navigation',ref:panel,className:'aql-nav-mobile',children:[v.jsx('div',{className:'aql-nav-links',children:links.map(link)}),v.jsxs('div',{className:'aql-nav-cta',children:[v.jsx('a',{href:'https://aqlapps.com/fisio/?mode=demo',onClick:close,className:'aql-nav-primary',children:'Experimentar'}),v.jsx('a',{href:'/#contact',onClick:close,children:'Agendar apresentação'}),v.jsx('a',{href:'https://aqlapps.com/fisio/',onClick:close,style:{display:'inline-flex',alignItems:'center',justifyContent:'center',minHeight:44,color:'#31485b',fontWeight:650,textDecoration:'none'},children:'Entrar'})]})]})]})]});
 }
-const heroFeatures = [["Pacotes de sessões", "Associe pacotes aos utentes e consulte o saldo."], ["Aulas de grupo", "Crie turmas, inscreva utentes e registe presenças."], ["Agenda clínica", "Organize marcações por profissional, terapia e sala."], ["Comissões dos profissionais", "Defina regras por serviço e consulte o mapa mensal."], ["Processo clínico", "Acompanhe avaliações, episódios e planos terapêuticos."], ["Faturação e pagamentos", "Registe recebimentos e emita documentos fiscais."], ["Exercícios terapêuticos", "Prescreva exercícios e programas individualizados."], ["Acompanhamento em casa", "Partilhe o plano com o utente e acompanhe a adesão."], ["AQL Move", "Meça ângulos, amplitude e repetições com a câmara."], ["LIA", "Prepare consultas, notas e resumos com apoio de IA."], ["LIA Actions", "Dê seguimento a cancelamentos e proponha novos horários."], ["Automações e lembretes", "Organize confirmações, lembretes e seguimentos."], ["Comunicações", "Contacte os utentes por email, SMS ou WhatsApp."], ["Portal do utente", "Dê acesso aos exercícios e ao plano de acompanhamento."], ["Lista de espera", "Encontre utentes disponíveis quando abre uma vaga."], ["Gestão da equipa", "Organize profissionais, salas e permissões."], ["Relatórios e estatísticas", "Consulte a atividade da clínica e a evolução dos utentes."], ["Seguradoras", "Acompanhe processos, prazos e valores a receber."]];
+const heroFeatures = [["Pacotes de sessões", "Associe pacotes aos utentes e consulte o saldo.", "packs"], ["Google Calendar", "Sincronize as marcações nos dois sentidos.", "calendar"], ["Marcações no seu site", "Adicione um botão para os utentes marcarem consultas.", "booking"], ["Aulas de grupo", "Crie turmas, inscreva utentes e registe presenças."], ["Agenda clínica", "Organize marcações por profissional, terapia e sala."], ["Comissões dos profissionais", "Defina regras por serviço e consulte o mapa mensal."], ["Processo clínico", "Acompanhe avaliações, episódios e planos terapêuticos."], ["Faturação e pagamentos", "Registe recebimentos e emita documentos fiscais."], ["Exercícios terapêuticos", "Prescreva exercícios e programas individualizados."], ["Acompanhamento em casa", "Partilhe o plano com o utente e acompanhe a adesão."], ["AQL Move", "Meça ângulos, amplitude e repetições com a câmara."], ["LIA", "Prepare consultas, notas e resumos com apoio de IA.", "lia"], ["LIA Actions", "Dê seguimento a cancelamentos e proponha novos horários."], ["Automações e lembretes", "Organize confirmações, lembretes e seguimentos."], ["Comunicações", "Contacte os utentes por email, SMS ou WhatsApp.", "message"], ["Portal do utente", "Dê acesso aos exercícios e ao plano de acompanhamento."], ["Lista de espera", "Encontre utentes disponíveis quando abre uma vaga."], ["Gestão da equipa", "Organize profissionais, salas e permissões."], ["Relatórios e estatísticas", "Consulte a atividade da clínica e a evolução dos utentes."], ["Seguradoras", "Acompanhe processos, prazos e valores a receber."]];
+
+
+const fisioFeatureScenes = {
+  calendar: [
+    ["frame", "M9 34a7 7 0 0 1 7-7h38a7 7 0 0 1 7 7v36a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7zM9 43h52M22 21v12m26-12v12m-27 21h7m14 0h7m-28 11h7"],
+    ["frame", "M100 23a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v39a7 7 0 0 1-7 7h-26a7 7 0 0 1-7-7zM101 31h38m-28-20v11m18-11v11"],
+    ["travel", "M65 39h29m-8-7 8 7-8 7m8 12H65m8-7-8 7 8 7"],
+    ["check", "m111 49 6 6 12-13"],
+  ],
+  booking: [
+    ["frame", "M11 20a8 8 0 0 1 8-8h100a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8zM11 30h116m-104-9h2m7 0h2m7 0h2m-18 20h22m-22 8h13"],
+    ["frame", "M56 42a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H62a6 6 0 0 1-6-6zM69 47h14m6 0h8"],
+    ["pointer", "m90 53 6 28 6-10 12-2z"],
+    ["check", "M90 28v-6m17 9 5-5m3 14h6"],
+  ],
+  packs: [
+    ["frame", "M20 33a9 9 0 0 1 9-9h84a9 9 0 0 1 9 9v35a9 9 0 0 1-9 9H29a9 9 0 0 1-9-9zM32 17h77M44 10h52M35 41h28m-28 9h20"],
+    ["travel", "M35 64h12m8 0h12m8 0h12"],
+    ["check", "m96 51 6 6 11-13"],
+  ],
+  lia: [
+    ["frame", "M56 79h61a10 10 0 0 0 10-10V25a10 10 0 0 0-10-10H67a10 10 0 0 0-10 10v12M76 45h32m-32 10h32m-32 10h20"],
+    ["travel", "M16 52h5m5-9v18m8-26v34m8-28v22m8-16v10m8-5h6"],
+    ["check", "m107 26 3 6 7 3-7 3-3 6-3-6-7-3 7-3z"],
+  ],
+  message: [
+    ["frame", "M12 30a8 8 0 0 1 8-8h57a8 8 0 0 1 8 8v35a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8zM14 30l34 25 35-25"],
+    ["travel", "M78 48h23m-7-6 7 6-7 6"],
+    ["frame", "M108 29a7 7 0 0 1 7-7h19a7 7 0 0 1 7 7v36a7 7 0 0 1-7 7h-19a7 7 0 0 1-7-7z"],
+    ["check", "m115 48 6 6 12-13"],
+  ],
+};
+
+function FisioFeatureIllustration({ scene }) {
+  return v.jsx("svg", {
+    className: "aql-feature-illustration",
+    viewBox: "0 0 150 88", "aria-hidden": true, focusable: "false",
+    children: fisioFeatureScenes[scene].map(([part, d], index) =>
+      v.jsx("path", { className: "aql-feature-art-" + part, d }, index)
+    ),
+  });
+}
 
 function FisioFeatureCarousel() {
   const [active, setActive] = K.useState(0);
@@ -168,6 +210,7 @@ function FisioFeatureCarousel() {
   }, [active, playing, hovered, count, interval]);
   return v.jsxs("section", {
     className: "aql-feature-carousel",
+    "data-paused": hovered || !playing ? "true" : "false",
     "aria-label": "Funcionalidades do AQL Fisio",
     onPointerEnter: event => { if (event.pointerType === "mouse") setHovered(true); },
     onPointerLeave: event => { if (event.pointerType === "mouse") setHovered(false); },
@@ -176,7 +219,7 @@ function FisioFeatureCarousel() {
         className: "aql-feature-stack",
         "aria-live": playing ? "off" : "polite",
         "aria-atomic": "true",
-        children: heroFeatures.map(([title, description], index) => {
+        children: heroFeatures.map(([title, description, scene], index) => {
           const distance = (index - active + count) % count;
           const position = distance === 0 ? "front" : distance === 1 ? "below" :
             distance === count - 1 ? "above" : distance === count - 2 ? "exit" : "waiting";
@@ -185,6 +228,7 @@ function FisioFeatureCarousel() {
             children: [
               v.jsx("p", {className:"aql-feature-card-title",children:title}),
               v.jsx("p", {className:"aql-feature-card-description",children:description}),
+              distance === 0 && scene ? v.jsx(FisioFeatureIllustration, { scene }) : null,
             ],
           }, title);
         }),

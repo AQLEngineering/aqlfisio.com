@@ -194,3 +194,35 @@ footer .aql-fisio-boas-festas{margin:0 auto 1.5rem;width:fit-content}
 .aql-demo-trigger{position:relative;display:inline-flex}
 .aql-demo-trigger [role="tooltip"]{position:absolute;z-index:5;inset:auto auto 100% 0;width:max-content;max-width:min(16rem,calc(100vw - 3rem));padding:.55rem .75rem;border-radius:.5rem;background:#061a3b;color:white;font-size:.8rem;line-height:1.4;opacity:0;pointer-events:none}
 .aql-demo-trigger:hover [role="tooltip"],.aql-demo-trigger:focus-within [role="tooltip"]{opacity:1;pointer-events:auto}
+
+/* One vector vignette per active slide; independent from card layout. */
+.aql-feature-illustration {
+  position:absolute; inset-inline-end:clamp(7px,2.4%,20px); top:77%;
+  width:clamp(54px,22%,140px); height:auto; overflow:visible; pointer-events:none;
+  color:#1975a6; fill:none; stroke:currentColor; stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round;
+  transform:translateY(-50%); opacity:.24;
+}
+.aql-feature-card > p {position:relative;z-index:1}
+.aql-feature-illustration .aql-feature-art-check {stroke-width:3}
+.aql-feature-illustration .aql-feature-art-pointer {fill:#eaf8fc}
+.aql-feature-illustration .aql-feature-art-travel {stroke-dasharray:3 3}
+@media (prefers-reduced-motion:no-preference) {
+ .aql-feature-carousel[data-paused] .aql-feature-illustration {animation:aql-feature-art-fade 4.6s ease both}
+ .aql-feature-carousel[data-paused] .aql-feature-art-travel {animation:aql-feature-art-flow 1.8s .4s ease both}
+ .aql-feature-carousel[data-paused] .aql-feature-art-check {animation:aql-feature-art-confirm 1.4s .9s ease both;transform-box:fill-box;transform-origin:center}
+ .aql-feature-carousel[data-paused] .aql-feature-art-pointer {animation:aql-feature-art-tap 1.55s .35s ease both;transform-box:fill-box;transform-origin:center}
+ .aql-feature-carousel[data-paused="true"] .aql-feature-illustration,
+ .aql-feature-carousel[data-paused="true"] .aql-feature-illustration path {animation-play-state:paused}
+}
+@keyframes aql-feature-art-fade {
+ 0% {opacity:0;transform:translate(5px,-50%) scale(.94)}
+ 14%,84% {opacity:.25;transform:translate(0,-50%) scale(1)}
+ 100% {opacity:0;transform:translate(-3px,-50%) scale(.97)}
+}
+@keyframes aql-feature-art-flow {from{opacity:.08;stroke-dashoffset:24} to{opacity:1;stroke-dashoffset:0}}
+@keyframes aql-feature-art-confirm {0%,28%{opacity:0;transform:scale(.7)} 72%{opacity:1;transform:scale(1.09)} 100%{opacity:1;transform:scale(1)}}
+@keyframes aql-feature-art-tap {0%{opacity:0;transform:translate(10px,8px)} 48%{opacity:1;transform:translate(0,0)} 66%{transform:scale(.86)} 100%{opacity:1;transform:scale(1)}}
+@media (max-width:560px) {
+ .aql-feature-illustration { width:clamp(50px,19%,75px); inset-inline-end:8px; top:82%; color:#438cb3 }
+}
