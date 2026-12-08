@@ -143,6 +143,8 @@ function FisioFeatureCarousel() {
   const [playing, setPlaying] = K.useState(false);
   const [hovered, setHovered] = K.useState(false);
   const count = heroFeatures.length;
+  const interval = 4600;
+  const remaining = K.useRef(interval);
   K.useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setPlaying(!preference.matches);
@@ -152,14 +154,23 @@ function FisioFeatureCarousel() {
   }, []);
   K.useEffect(() => {
     if (!playing || hovered) return;
-    const timer = window.setTimeout(() => setActive((active + 1) % count), 4600);
-    return () => window.clearTimeout(timer);
-  }, [active, playing, hovered, count]);
+    const started = window.performance.now();
+    let advanced = false;
+    const timer = window.setTimeout(() => {
+      advanced = true;
+      remaining.current = interval;
+      setActive(index => (index + 1) % count);
+    }, remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      if (!advanced) remaining.current = Math.max(0, remaining.current - (window.performance.now() - started));
+    };
+  }, [active, playing, hovered, count, interval]);
   return v.jsxs("section", {
     className: "aql-feature-carousel",
     "aria-label": "Funcionalidades do AQL Fisio",
-    onMouseEnter: () => setHovered(true),
-    onMouseLeave: () => setHovered(false),
+    onPointerEnter: event => { if (event.pointerType === "mouse") setHovered(true); },
+    onPointerLeave: event => { if (event.pointerType === "mouse") setHovered(false); },
     children: [
       v.jsx("div", {
         className: "aql-feature-stack",
