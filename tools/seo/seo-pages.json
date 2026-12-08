@@ -150,7 +150,8 @@
       [
         "Acompanhe a utilização e os créditos",
         "Os pedidos online concluídos usam os créditos LIA segundo as condições contratadas. Pode consultar os consumos e comprar créditos adicionais em Plano e consumos. As respostas locais e os pedidos falhados não gastam créditos. Os saldos da LIA e das SMS são independentes, para que seja claro o que cada serviço utiliza."
-      ]
+      ],
+      ["Ditado Clínico LIA", "Dite a sessão. A LIA prepara um rascunho SOAP para rever. Piloto com dados fictícios, ainda fora da oferta geral. O profissional revê e valida o rascunho antes de o utilizar."]
     ],
     "plan": "A LIA está incluída no Intelligence e pode ser contratada como módulo adicional nos restantes planos, mediante condições. A utilização está sujeita aos créditos disponíveis.",
     "faq": [
