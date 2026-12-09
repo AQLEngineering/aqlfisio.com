@@ -1,3 +1,4 @@
+const withFeatureVisuals=require('./feature-visuals.cjs');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{pathToFileURL}=require('node:url');
 const root=__dirname,base='https://www.aqlfisio.com',version=process.env.AQL_SITE_VERSION||'2026.11.26.2';
 const pages=JSON.parse(fs.readFileSync(path.join(root,'seo-pages.json'),'utf8'));
@@ -60,7 +61,7 @@ async function build(){
         put(page.slug+'/index.html',`<!doctype html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">${metadata(page.title,page.description,url,graph(page.title,page.description,url,[breadcrumbs]))}<meta name="aql-website-version" content="${version}"><link rel="icon" href="/aql-fisio-mark.svg"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/fisio-seo-20261101.css"><link rel="stylesheet" href="/assets/responsive-20261103.css?v=${version}"><link rel="stylesheet" href="/assets/customer-story-20261109.css?v=${version}"><script type="module" src="/assets/index-fisio-campaign-20261022.js?v=${version}"></script><script type="module" src="/assets/customer-story-20261109.js?v=${version}"></script></head><body class="aql-feature-page"><a class="skip" href="#conteudo">Saltar para o conteúdo</a>${navigation}${caseContent}${footer}</body></html>`);
         continue;
       }
-      put(page.slug+'/index.html',`<!doctype html>
+      put(page.slug+'/index.html',withFeatureVisuals(`<!doctype html>
 <html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${metadata(page.title,page.description,url,graph(page.title,page.description,url,[breadcrumbs]))}
 <meta name="aql-website-version" content="${version}"><link rel="icon" href="/aql-fisio-mark.svg"><meta name="theme-color" content="#ffffff">
@@ -75,7 +76,7 @@ ${navigation}
 <section class="faq"><h2>Perguntas frequentes</h2>${page.faq.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}</section>
 <section class="related"><h2>Conheça outras funcionalidades</h2><nav aria-label="Funcionalidades do AQL Fisio">${links}</nav></section>
 <section class="demo-cta"><p class="eyebrow">Apresentação online · 30 minutos</p><h2>Veja o AQL Fisio na prática.</h2><p>Conheça a plataforma e esclareça como se adapta ao seu gabinete ou clínica.</p><div class="actions"><a class="button" href="https://calendly.com/alberto-moreira-aqlengineering/30min">Agendar apresentação</a><a class="button secondary" href="https://aqlapps.com/fisio/?signup=1">Registar clínica</a></div></section>
-</div></main>${footer}</body></html>`);
+</div></main>${footer}</body></html>`,page.slug));
     }
     const modified=process.env.AQL_SITE_MODIFIED||'2026-11-09';
     const urls=[{path:'/',modified},...pages.map(p=>({path:'/'+p.slug+'/',modified})),...['identificacao','termos','privacidade','reclamacoes'].map(p=>({path:'/'+p+'/'}))];
