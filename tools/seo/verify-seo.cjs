@@ -22,7 +22,7 @@ for(const term of ['19,90','39,90','69,90','99,90','1024 MB','LIA','calendly.com
 for(const plan of ['gabinete','clinic','care','intelligence'])assert.ok(home.includes(`signup=1&amp;plan=${plan}`));
 const app=JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find(e=>e['@type']==='SoftwareApplication');
 assert.deepEqual(app.offers.map(o=>o.price),new Date()<new Date('2027-01-01T00:00:00Z')?['14.90','29.90','49.90','69.90']:['19.90','39.90','69.90','99.90']);assert.ok(!app.aggregateRating&&!app.review);
-const sitemap=fs.readFileSync('sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,11);
+const sitemap=fs.readFileSync('sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,16);
 assert.ok(fs.readFileSync('robots.txt','utf8').includes('Sitemap: https://www.aqlfisio.com/sitemap.xml'));
 console.log('SEO checks passed: six complete HTML pages, unique metadata, canonical URLs, structured data, plans, purchase links, sitemap and robots.');
 

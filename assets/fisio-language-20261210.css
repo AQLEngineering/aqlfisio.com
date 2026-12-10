@@ -1,0 +1,5 @@
+.aql-standalone-language{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));left:max(1rem,env(safe-area-inset-left));z-index:40;display:flex;gap:.15rem;background:#fff;border:1px solid #c9d8e6;border-radius:999px;padding:.2rem;box-shadow:0 6px 20px #081c3422;font:700 13px/1.1 system-ui,sans-serif}
+.aql-standalone-language a{display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:999px;color:#0c365d;text-decoration:underline}
+.aql-standalone-language [aria-current=page]{background:#102e51;color:#fff;text-decoration:none}
+.aql-standalone-language a:focus-visible{outline:2px solid #005aa9;outline-offset:2px}
+@media print{.aql-standalone-language{display:none}}
