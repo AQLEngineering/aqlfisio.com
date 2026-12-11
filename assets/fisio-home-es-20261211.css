@@ -1,0 +1,9 @@
+/* Spanish-only controls; the Portuguese site remains the design source. */
+.aql-site-nav [hidden], .adoption-campaign[hidden], .plan-standard-price[hidden] {display:none!important}
+.aql-es-carousel-controls {display:flex;justify-content:center;align-items:center;gap:8px;margin:9px auto 0}
+.aql-es-carousel-controls button {min-width:44px;min-height:44px;padding:7px 12px;border:1px solid #c7dce5;border-radius:10px;background:#fff;color:#061a3b;font:700 12px Manrope,Arial,sans-serif}
+.aql-es-carousel-controls button:hover {background:#e8f7fa}
+.aql-es-carousel-controls button:focus-visible {outline:3px solid #19b5ce;outline-offset:3px}
+.aql-es-carousel-controls[hidden] {display:none!important}
+.aql-nav-cta a[data-aql-language]{display:grid;place-items:center;min-height:44px;border:1px solid #dce8ee;border-radius:8px;text-decoration:none}
+.aql-nav-cta a[aria-current="page"]{background:#e8f7fa;font-weight:800}

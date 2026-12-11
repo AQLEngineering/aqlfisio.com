@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitar la eliminación de una cuenta — AQL Fisio</title>
+  <meta name="description" content="Solicita la eliminación de una cuenta profesional o de clínica en AQL Fisio.">
+  <link rel="canonical" href="https://www.aqlfisio.com/es/eliminar-cuenta/"><link rel="alternate" hreflang="es-ES" href="https://www.aqlfisio.com/es/eliminar-cuenta/"><link rel="alternate" hreflang="pt-PT" href="https://www.aqlfisio.com/eliminar-conta/"><link rel="alternate" hreflang="x-default" href="https://www.aqlfisio.com/eliminar-conta/">
+  <link rel="icon" href="/aql-fisio-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/legal.css">
+  <link rel="stylesheet" href="/eliminar-conta/form.css">
+  <script src="/es/eliminar-cuenta/form.js" defer></script>
+<link rel="stylesheet" href="/assets/contact-chat-20261126.css"><script defer src="/assets/contact-chat-es-20261211.js"></script><script defer src="/assets/fisio-language-20261210.js"></script></head>
+<body>
+  <header><a href="/es/" class="brand"><img src="/aql-fisio-mark.svg" width="32" height="32" alt="">AQL Fisio</a></header>
+  <main>
+    <h1>Solicitar la eliminación de una cuenta — AQL Fisio</h1>
+    <p>AQL Fisio permite solicitar la eliminación de cuentas de usuarios y clínicas. Para proteger la información clínica, verificamos la identidad en todas las solicitudes y las tramitamos de acuerdo con la legislación aplicable.</p>
+    <form id="deletion-request" hidden>
+      <label>Tipo de solicitud
+        <select name="type" required>
+          <option value="">Selecciona el tipo de solicitud</option>
+          <option value="professional">Cuenta profesional</option>
+          <option value="clinic">Cuenta de clínica</option>
+        </select>
+      </label>
+      <label>Nombre de la persona solicitante
+        <input name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>Correo electrónico asociado a la cuenta
+        <input name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label><span id="clinic-label">Nombre de la clínica (si procede)</span>
+        <input name="clinic" autocomplete="organization" maxlength="160">
+      </label>
+      <label>Observaciones adicionales (opcional)
+        <textarea name="notes" rows="4" maxlength="1200" aria-describedby="notes-help"></textarea>
+      </label>
+      <p class="hint" id="notes-help">No incluyas datos clínicos, contraseñas ni otros datos sensibles.</p>
+      <div hidden><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit">Enviar solicitud de eliminación</button>
+      <p id="request-status" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+    <noscript><p>Para usar el formulario, activa JavaScript. También puedes enviar la solicitud a <a href="mailto:geral@aqlfisio.com">geral@aqlfisio.com</a>.</p></noscript>
+    <h2>Cuentas profesionales</h2>
+    <p>Las solicitudes de eliminación de cuentas profesionales se tramitan tras verificar la identidad y los permisos aplicables. Los datos personales asociados a la cuenta se eliminan salvo que exista una obligación legal u otra base legítima para conservarlos.</p>
+    <h2>Cuentas de clínicas</h2>
+    <p>Puedes solicitar la eliminación de la cuenta en cualquier momento. Eliminar una cuenta y dar por terminado el contrato de suscripción son trámites distintos.</p>
+    <p>Presentar una solicitud no pone fin automáticamente a las obligaciones contractuales existentes, incluidas las condiciones de permanencia o los pagos pendientes, en los términos que marque la ley.</p>
+    <h2>Información clínica y facturación</h2>
+    <p>Los datos de la cuenta se eliminan cuando procede, respetando las obligaciones de conservación de registros clínicos, documentos fiscales y otros datos cuyo tratamiento deba continuar por un motivo legítimo. El acceso a los datos conservados está restringido y los eliminamos cuando deja de existir el fundamento para retenerlos.</p>
+  </main>
+  <footer><nav aria-label="Información legal"><a href="/es/">AQL Fisio</a><a href="/es/privacidad/">Privacidad y cookies</a><a href="/es/terminos/">Términos y condiciones</a><a href="mailto:geral@aqlfisio.com">Contactar con el equipo</a></nav></footer>
+</body>
+</html>

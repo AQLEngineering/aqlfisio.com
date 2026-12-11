@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="734" viewBox="0 0 1100 734" role="img" aria-labelledby="title description">
+<title id="title">El ecosistema AQL Fisio</title>
+<desc id="description">De la cita a la recuperación. Gestionar la clínica, acompañar al paciente y medir y apoyar. Visión de producto prevista. El fisioterapeuta valida y decide.</desc>
+<defs>
+ <style>
+  .main,.section,.name,.subtitle,.body,.over,.foot{font-family:Manrope,system-ui,sans-serif;fill:#092345}
+  .main{font-size:52px;font-weight:850;letter-spacing:-.7px}.subtitle{font-size:24px;font-weight:700}
+  .section{font-size:23px;font-weight:800;letter-spacing:-.35px}.name{font-size:23px;font-weight:800}
+  .body{font-size:17px;font-weight:550;fill:#314f65}.over,.foot{font-size:16px;font-weight:650;fill:#406477}
+  .icon{fill:none;stroke:#0b3554;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.accent{stroke:#08a8b7}.solid{fill:#b8eef0;stroke:#127389}
+ </style>
+ <symbol id="agenda" viewBox="0 0 64 64"><path d="M12 14h41a4 4 0 0 1 4 4v33a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" class="solid"/><path d="M8 26h49M19 9v11m26-11v11M17 34h6m7 0h6m7 0h6M17 43h6m7 0h6m7 0h6"/></symbol>
+ <symbol id="clinical" viewBox="0 0 64 64"><rect x="14" y="12" width="38" height="45" rx="4" class="solid"/><path d="M25 14V8h16v6H25Zm-3 15 3 3 5-6m5 5h10M22 43l3 3 5-6m5 5h10"/></symbol>
+ <symbol id="exercise" viewBox="0 0 64 64"><circle cx="40" cy="12" r="6" class="solid"/><path d="m13 53 15-15 9-9 12 4 8-7M38 27l-11-3-7 12m17-7 3 14 12 10M15 56h42" /></symbol>
+ <symbol id="home" viewBox="0 0 64 64"><path d="M7 30 32 9l25 21m-43-5v30h36V25" class="solid"/><path d="M26 54V38h12v16m-17-23h4m14 0h4"/></symbol>
+ <symbol id="outcomes" viewBox="0 0 64 64"><path d="M10 11v43h46M18 45l13-14 10 5 14-17"/><circle cx="31" cy="31" r="3" class="solid"/><circle cx="55" cy="19" r="3" class="solid"/><path d="M45 15h13v13" class="accent"/></symbol>
+ <symbol id="move" viewBox="0 0 64 64"><path d="M10 43 29 30l18 13 7-24M16 43l-6-4m37 4-4 11M29 30l-1-12"/><circle cx="29" cy="30" r="5" class="solid"/><circle cx="47" cy="43" r="5" class="solid"/><circle cx="55" cy="18" r="5" class="solid"/></symbol>
+ <symbol id="assistant" viewBox="0 0 64 64"><rect x="24" y="8" width="16" height="28" rx="8" class="solid"/><path d="M17 29v4a15 15 0 0 0 30 0v-4M32 48v8m-9 0h18m11-44 4 4m-5 5h8M12 12l-4 4" /></symbol>
+ <symbol id="insights" viewBox="0 0 64 64"><path d="M9 10v45h46"/><path d="M17 50V38h8v12m7 0V28h8v22m7 0V16h8v34" class="solid"/></symbol>
+ <symbol id="connect" viewBox="0 0 64 64"><path d="M6 22h12v20H6m12-23v26m18-19h16m-16 12h16M20 32h14m18-13v26m0-23h7v20h-7" /></symbol>
+</defs>
+<rect width="1100" height="734" rx="27" fill="#faffff"/>
+<path d="M58 62l53-12m882 8 44 14M342 109h410" stroke="#8be4dd" stroke-width="8" stroke-linecap="round"/>
+<text x="550" y="68" text-anchor="middle" class="main">AQL Fisio</text>
+<text x="550" y="105" text-anchor="middle" class="subtitle">De la cita a la recuperación</text>
+<text x="550" y="135" text-anchor="middle" class="over">Visión de producto prevista</text>
+<g fill="#eaf7fb" stroke="#25486c" stroke-width="2">
+ <rect x="22" y="158" width="345" height="454" rx="20"/>
+ <rect x="378" y="158" width="345" height="454" rx="20"/>
+ <rect x="734" y="158" width="344" height="454" rx="20"/>
+</g>
+<g class="section" text-anchor="middle">
+ <text x="194" y="199">Gestionar la clínica</text>
+ <text x="551" y="199">Acompañar al paciente</text>
+ <text x="906" y="199">Medir y apoyar</text>
+</g>
+<g stroke="#c7e4ea" stroke-width="1.5" fill="#fff">
+ <rect x="36" y="219" width="317" height="149" rx="15"/><rect x="36" y="379" width="317" height="211" rx="15"/>
+ <rect x="392" y="219" width="317" height="116" rx="15"/><rect x="392" y="346" width="317" height="116" rx="15"/><rect x="392" y="473" width="317" height="117" rx="15"/>
+ <rect x="748" y="219" width="316" height="116" rx="15"/><rect x="748" y="346" width="316" height="116" rx="15"/><rect x="748" y="473" width="316" height="117" rx="15"/>
+</g>
+<g class="icon">
+ <use href="#agenda" x="48" y="257" width="65" height="65"/><use href="#clinical" x="48" y="447" width="65" height="65"/>
+ <use href="#exercise" x="407" y="244" width="55" height="55"/><use href="#home" x="407" y="372" width="55" height="55"/><use href="#outcomes" x="407" y="501" width="55" height="55"/>
+ <use href="#move" x="761" y="245" width="57" height="57"/><use href="#assistant" x="761" y="370" width="57" height="57"/><use href="#insights" x="761" y="501" width="57" height="57"/>
+</g>
+<g class="name">
+ <text x="125" y="278">AQL Clinic</text><text x="125" y="467">AQL Clinical</text>
+ <text x="476" y="261">AQL Exercise</text><text x="476" y="389">AQL Home</text><text x="476" y="517">AQL Outcomes</text>
+ <text x="829" y="260">AQL Move</text><text x="829" y="389">AQL Assistant</text><text x="829" y="517">AQL Insights</text>
+</g>
+<g class="body">
+ <text x="125" y="303">Agenda, equipo</text><text x="125" y="325">y facturación</text>
+ <text x="125" y="497">Evaluación e historial clínico</text><text x="125" y="522">Plan terapéutico</text>
+ <text x="476" y="286">Prescripción de ejercicios</text><text x="476" y="414">Seguimiento en casa</text><text x="476" y="542">Evolución y resultados</text>
+ <text x="829" y="285">Medición del movimiento</text><text x="829" y="307">Ángulos y repeticiones</text>
+ <text x="829" y="414">Notas y resúmenes con IA</text><text x="829" y="542">Indicadores de la clínica</text><text x="829" y="564">y del proceso terapéutico</text>
+</g>
+<rect x="22" y="624" width="1056" height="60" rx="15" fill="#d9f6f5" stroke="#7abbbc" stroke-width="2"/>
+<use href="#connect" x="43" y="633" width="49" height="42" class="icon"/>
+<text x="109" y="661" class="name">AQL Connect</text>
+<text x="280" y="659" class="body">Integraciones con software, sensores y equipos</text>
+<text x="550" y="713" text-anchor="middle" class="foot">El fisioterapeuta valida y decide.</text>
+</svg>

@@ -86,7 +86,7 @@ ${navigation}
     }
     const modified=process.env.AQL_SITE_MODIFIED||'2026-11-09';
     const urls=[{path:'/',modified},...pages.map(p=>({path:'/'+p.slug+'/',modified})),...['identificacao','termos','privacidade','reclamacoes'].map(p=>({path:'/'+p+'/'}))];
-    urls.push(...["/es/","/es/agenda-clinica/","/es/proceso-clinico/","/es/lia/","/es/ejercicios-terapeuticos/"].map(path=>({path,modified:'2026-12-10'})));
+    urls.push(...["/es/agenda-clinica/", "/es/automatizaciones/", "/es/clientes/gabinete-saude-bem-estar-espinho/", "/es/ejercicios-terapeuticos/", "/es/eliminar-cuenta/", "/es/identificacion/", "/es/", "/es/lia/", "/es/privacidad/", "/es/proceso-clinico/", "/es/terminos/"].map(path=>({path,modified:'2026-12-11'})));
     put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>`  <url><loc>${base+u.path}</loc>${u.modified?`<lastmod>${u.modified}</lastmod>`:''}</url>`).join('\n')+'\n</urlset>\n');
     put('robots.txt',`User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${base}/sitemap.xml\n`);
     put('website-version.txt',version+'\n');
