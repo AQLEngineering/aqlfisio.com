@@ -36,43 +36,54 @@
     }
   });
 
-  // Preserve the Portuguese site's rotating feature deck with Spanish text
-  // and explicit playback controls.
+  // Match the Portuguese carousel's glass stack and 4.6s SVG timing.
   const carousel = document.querySelector('.aql-feature-carousel');
   const stack = carousel?.querySelector('.aql-feature-stack');
   const cards = [...(stack?.querySelectorAll('.aql-feature-card') || [])];
   if (cards.length > 1) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const controls = document.createElement('div'); controls.className = 'aql-es-carousel-controls';
-    function make(label, mark) {
-      const b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label); b.textContent=mark; controls.append(b); return b;
-    }
-    const prev = make('Función anterior','←'), play = make('Pausar funciones','Pausar'), next = make('Función siguiente','→');
-    carousel.append(controls); let current=0, timer=0, playing=!reduced.matches, inView=true, hovered=false;
-    const init=()=>{
-      cards.forEach((card, i) => {
-        const d=(i-current+cards.length)%cards.length;
-        card.dataset.position=d===0?'front':d===1?'below':d===cards.length-1?'above':d===cards.length-2?'exit':'waiting';
-        card.setAttribute('aria-hidden',String(d!==0));
+    const interval = 4600, n = cards.length;
+    const art = cards.map(card => card.querySelector('template')?.content.firstElementChild
+      || card.querySelector(':scope > .aql-feature-illustration'));
+    let current = 0, timer = null, started = 0, remaining = interval, hovered = false, inView = true;
+    function show(i) {
+      cards.forEach((card, j) => {
+        const d = (j - i + n) % n, active = d === 0;
+        card.dataset.position = active ? 'front' : d === 1 ? 'below' : d === n - 1 ? 'above' : d === n - 2 ? 'exit' : 'waiting';
+        card.setAttribute('aria-hidden', String(!active));
+        const svg = card.querySelector(':scope > .aql-feature-illustration');
+        if (svg && !active) svg.remove();
+        if (!svg && active && art[j]) card.append(art[j].cloneNode(true));
       });
-      stack.setAttribute('aria-live', playing?'off':'polite');
-      play.textContent=playing?'Pausar':'Reproducir';
-      play.setAttribute('aria-label',playing?'Pausar funciones':'Reproducir funciones');
-    };
-    function update() {
-      clearInterval(timer); init();
-      if (playing && inView && !hovered && !document.hidden) timer=setInterval(()=>step(1),4500);
     }
-    function step(delta){current=(current+delta+cards.length)%cards.length;init();}
-    prev.addEventListener('click',()=>{playing=false;step(-1);update();});
-    next.addEventListener('click',()=>{playing=false;step(1);update();});
-    play.addEventListener('click',()=>{playing=!playing;update();});
-    carousel.addEventListener('pointerenter',()=>{hovered=true;update();});
-    carousel.addEventListener('pointerleave',()=>{hovered=false;update();});
-    document.addEventListener('visibilitychange',update);
-    reduced.addEventListener('change', e=>{if(e.matches)playing=false;update();});
-    if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update();}).observe(carousel);
-    update();
+    function sync() {
+      const paused = reduced.matches || hovered || !inView || document.hidden;
+      carousel.dataset.paused = String(paused);
+      stack.setAttribute('aria-live', reduced.matches ? 'polite' : 'off');
+      if (paused && timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+        remaining = Math.max(0, remaining - (performance.now() - started));
+      } else if (!paused && timer === null) {
+        started = performance.now();
+        timer = setTimeout(() => {
+          timer = null;
+          remaining = interval;
+          current = (current + 1) % n;
+          show(current);
+          sync();
+        }, remaining);
+      }
+    }
+    carousel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
+    carousel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; sync(); } });
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting; sync();
+    }).observe(carousel);
+    show(current);
+    sync();
   }
 
   // Keep the advertised campaign in step with the existing cutoff, including a
