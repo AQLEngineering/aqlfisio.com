@@ -1,0 +1,57 @@
+.row,nav{gap:clamp(12px,1.55vw,24px)}
+.brand{white-space:nowrap}
+#move .more{color:#a6d8ff}
+.more{font-size:15px;display:inline-block;margin-top:18px;color:var(--blue)}
+.plans article{display:flex;flex-direction:column;align-items:flex-start;font-size:15px;line-height:1.75}
+.plans article strong{line-height:1.25}
+.plano-care{background:#f1f7ff;border-color:#95b9ea}
+.buy{display:block;color:var(--blue);margin-top:auto;padding-top:20px;font-weight:700}
+.buy:hover,.more:hover,footer a:hover{text-decoration:underline}
+summary{cursor:pointer;color:var(--blue);font-size:16px;font-weight:650;padding:16px 0}
+details{border-top:1px solid var(--line)}
+#conditions p{font-size:15px}
+.comparison{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.comparison h4,.aql-fisio-plan-integrations h4{font-size:20px;margin:20px 0}
+#conditions ul{padding-left:17px}
+#conditions li{margin:8px 0}
+#conditions li strong{margin-right:8px}
+#conditions .plan-button{margin-left:20px;text-decoration:underline}
+#conditions h3{margin-top:24px}
+#conditions .enterprise-card,.plan-conditions{padding:18px 24px;margin:16px 0;background:#f4f8ff;border-radius:16px}
+footer.wrap{gap:16px;padding-bottom:90px}
+footer.wrap>div{display:flex;gap:12px 22px;align-items:center;justify-content:center;flex-wrap:wrap}
+footer.wrap>div:first-child{color:#123b7a;font-size:15px}
+#lia-actions{width:min(90%,1250px);margin:24px auto 0}
+#lia-actions .lia-action-shell{background:#071b46;color:white;padding:5%;border-radius:16px;gap:5%}
+#lia-actions .lia-action-copy p{color:#d8eaff}
+#lia-actions .lia-action-copy h2{color:white}
+#lia-actions .lia-action-shell .lia-action-demo p{font-size:14px}
+#aql-contact-chat{background:#123b7a}
+#aql-contact-chat:hover{background:#071b46}
+#contacto .actions{margin-bottom:20px}
+#pricing,#contact,#how-it-works,#benefits,#planes,#tecnologia-clinica{height:0}
+@media(max-width:1180px){
+ #menu{display:block;order:4}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;padding:24px 5%;background:white;box-shadow:0 22px 25px #0e234216}.pin{padding:0;border:0}
+ .comparison{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .comparison{display:block}
+ #lia-actions .lia-action-shell{gap:20px}
+ #aql-contact-chat{font-size:0;min-height:44px;width:44px;height:44px;padding:0;right:10px;bottom:10px}
+ #aql-contact-chat:before{content:"";width:23px;height:23px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2Z M7 9h10M7 13h7'/%3E%3C/svg%3E")}
+}
+.detail{padding:60px 0}
+.detail h1{max-width:22ch}
+.detail p{max-width:64ch}
+.detail .story{padding:30px 0}
+.detail .screen{height:auto}
+.detail .anatomical{max-height:420px;object-fit:contain;background:#f2f7ff}
+.detail h2{font-size:28px;letter-spacing:-.03em}
+.detail .questions{padding:30px 0}
+.detail .questions p{margin:0 0 20px}
+.locale-note{font-size:13px;color:#516981}
+.plans article>span{display:flex;align-items:baseline;gap:6px}
+.plans article{display:block;position:relative;padding-bottom:72px}
+.plans .buy{position:absolute;bottom:22px;left:1.8vw}
+@media(max-width:1100px){.plans .buy{left:24px}}
+#conditions li svg{display:none}
