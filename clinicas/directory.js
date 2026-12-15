@@ -271,15 +271,32 @@ map?.on("click", () => {
   activeNearbyMarker?.closeTooltip();
   activeNearbyMarker = undefined;
 });
-document.querySelector("#near").addEventListener("click", () => {
-  if (!navigator.geolocation) { status.textContent = "Pesquise pela sua localidade ou código postal."; return; }
+const nearButton = document.querySelector("#near");
+let locationPending = false;
+function locateVisitor() {
+  if (locationPending) return;
+  if (!navigator.geolocation) {
+    mapStatus.textContent = "Localização indisponível. Navegue no mapa para pesquisar a zona.";
+    return;
+  }
+  locationPending = true;
+  nearButton.disabled = true;
   navigator.geolocation.getCurrentPosition(({ coords }) => {
+    locationPending = false;
+    nearButton.disabled = false;
     locationPoint = [coords.latitude, coords.longitude];
     map?.setView(locationPoint, 13);
     render();
     scheduleAreaSearch(true);
-  }, () => { status.textContent = "Localização indisponível. Pesquise pela sua localidade ou código postal."; }, { timeout: 8000 });
-});
+  }, () => {
+    locationPending = false;
+    nearButton.disabled = false;
+    if (!areaBounds()) mapStatus.textContent = "Localização indisponível. Navegue no mapa ou use «Usar a minha localização».";
+  }, { timeout: 8000, maximumAge: 60000, enableHighAccuracy: false });
+}
+nearButton.addEventListener("click", locateVisitor);
+// Ask once on entry; the browser controls permission. No location is stored.
+locateVisitor();
 
 fetch("https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/server/clinic-directory")
   .then(response => { if (!response.ok) throw Error(); return response.json(); })
