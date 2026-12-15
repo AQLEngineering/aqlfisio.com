@@ -28,12 +28,16 @@ async function localPoints(bounds) {
   const coverage = [[36.8,-9.6,42.2,-6.1],[32.3,-17.5,33.3,-16.2],[36.8,-31.5,40.1,-24.5]];
   const centerLat = (south + north) / 2, centerLon = (west + east) / 2;
   if (!coverage.some(([s,w,n,e]) => centerLat >= s && centerLon >= w && centerLat <= n && centerLon <= e)) return null;
-  publicPointCatalog ??= fetch('./clinic-points-pt.json', { cache: 'no-cache' })
-    .then(response => { if (!response.ok) throw Error('Catálogo indisponível'); return response.json(); })
-    .then(data => {
-      if (!Array.isArray(data.clinics) || !data.clinics.length) throw Error('Catálogo inválido');
-      return data.clinics.filter(p => typeof p.name === 'string' && Array.isArray(p.point) && p.point.length === 2 && p.point.every(Number.isFinite));
-    }).catch(() => { publicPointCatalog = undefined; return null; });
+  const readCatalog = path => fetch(path, { cache: 'no-cache' }).then(response => {
+    if (!response.ok) throw Error('Catálogo indisponível');
+    return response.json();
+  }).then(data => {
+    if (!Array.isArray(data.clinics) || !data.clinics.length) throw Error('Catálogo inválido');
+    return data.clinics.filter(p => typeof p.name === 'string' && Array.isArray(p.point) && p.point.length === 2 && p.point.every(Number.isFinite));
+  }).catch(() => null);
+  publicPointCatalog ??= Promise.all([readCatalog('./clinic-points-pt.json'), readCatalog('./clinic-points-overture-pt.json')])
+    .then(catalogs => catalogs.some(Boolean) ? catalogs.flatMap(c => c || []) : null)
+    .then(points => { if (!points) publicPointCatalog = undefined; return points; });
   const points = await publicPointCatalog;
   return points?.filter(({point:[lat,lon]}) => lat >= south && lat <= north && lon >= west && lon <= east) ?? null;
 }
@@ -143,7 +147,7 @@ function showArea(bounds, places) {
   const count = renderNearby();
   mapStatus.textContent = count
     ? `${count} ${count === 1 ? "outra clínica visível" : "outras clínicas visíveis"} no mapa.`
-    : "Sem outras clínicas de fisioterapia identificadas no OpenStreetMap na zona visível.";
+    : "Sem outras clínicas de fisioterapia identificadas nas fontes disponíveis nesta zona.";
 }
 
 function scheduleAreaSearch(manual = false) {
@@ -272,10 +276,11 @@ function render(fit = false) {
       const point = [clinic.latitude, clinic.longitude];
       const icon = L.divIcon({ className: "", html: '<span class="pin">AQL</span>', iconSize: [34, 34] });
       const marker = L.marker(point, { icon, title: clinic.name, zIndexOffset: 500 }).addTo(markers);
-      const popup = element("div", "");
-      popup.append(element("strong", clinic.name), element("p", address));
-      if (booking) popup.append(link("Marcar consulta", booking));
-      marker.bindPopup(popup);
+      const popup = element("div", "", "clinic-popup");
+      popup.append(element("span", "CLÍNICA AQL FISIO", "clinic-popup-badge"), element("strong", clinic.name, "clinic-popup-title"), element("p", address, "clinic-popup-address"));
+      if (booking) popup.append(link("Marcar consulta", booking, "clinic-popup-action"));
+      else if (clinic.phone) popup.append(link("Ligar para a clínica", "tel:" + clinic.phone.replace(/[^+\d]/g, ""), "clinic-popup-action"));
+      marker.bindPopup(popup, {className:"clinic-map-popup", minWidth:200, maxWidth:280, closeButton:true, offset:[0,-8]});
       const locate = element("button", "Ver no mapa", "button secondary");
       locate.addEventListener("click", () => { map.setView(point, 15); marker.openPopup(); map.getContainer().scrollIntoView({ block: "nearest" }); });
       actions.append(locate);
