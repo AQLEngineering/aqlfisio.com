@@ -3,11 +3,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>AQL Fisio — Software para clínicas de fisioterapia</title>
-<link rel="icon" href="../aql-fisio-mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="percurso.css">
+<link rel="icon" href="../aql-fisio-mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="percurso.css"><link rel="stylesheet" href="acompanhamento.css">
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="../aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
-<nav id="links"><a href="#produto">Funcionalidades</a><a href="#precos">Preços</a><a href="#contacto">Contacto</a><a class="pin" href="/clinicas/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Encontrar clínicas</a></nav>
+<nav id="links"><a href="#produto">Funcionalidades</a><a href="#move">AQL Move</a><a href="#precos">Preços</a><a href="#contacto">Contacto</a><a class="pin" href="/clinicas/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Encontrar clínicas</a></nav>
 <a href="https://aqlapps.com/fisio/" class="login">Entrar</a><a class="btn" href="https://aqlapps.com/fisio/?mode=demo">Experimentar <span>↗</span></a>
 </div></header>
 <main>
@@ -37,7 +37,74 @@
 <button id="pause">Pausar</button>
 <button id="repeat" aria-label="Repetir demonstração" title="Repetir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Repetir</button></div></div></div>
 </div></section>
-<section class="lia"><div class="wrap"><div><small>Inteligência artificial · LIA</small><h2>Da voz ao registo clínico.</h2><p>Dite as suas observações. A LIA prepara um rascunho para rever e validar antes de guardar. Ditado em fase piloto.</p><a href="#produto" id="try-lia">Ver e ouvir o ditado →</a>　 <a href="/lia/">Conhecer a LIA →</a></div><div class="wave" aria-hidden="true"></div></div></section>
+<section id="lia" class="wrap story">
+<div class="consult">
+<img loading="lazy" src="../assets/aql-fisio-site-hero.png" alt="Fisioterapeuta a acompanhar uma utente durante a avaliação do ombro">
+<div class="soundcard"><div class="wave" aria-hidden="true"></div><span>Ditado clínico · 15 s</span></div>
+</div>
+<div>
+<small>LIA · Ditado em piloto</small>
+<h2>A tecnologia acompanha.<br>O fisioterapeuta decide.</h2>
+<p>Dite o que observou na consulta. A LIA assinala os pontos de dor, identifica os exercícios mencionados e prepara a nota SOAP para a sua revisão.</p>
+<div class="actions"><a class="btn" href="#produto" id="try-lia">▶　Ouvir e ver o ditado</a><a href="/lia/">Conhecer a LIA →</a></div>
+</div>
+</section>
+<section id="move">
+<div class="wrap story">
+<div>
+<small>AQL Move · Em desenvolvimento</small>
+<h2>O que muda em cada repetição?</h2>
+<p>Veja como varia a flexão do joelho ao levantar da cadeira. Pare a animação para comparar a posição do corpo com o ângulo estimado.</p>
+<div class="metrics">
+<div><output id="angle">90°</output>Flexão do joelho</div>
+<div><output id="count">0 / 8</output>Repetições</div>
+</div>
+<svg class="curve" viewBox="0 0 400 66" aria-hidden="true">
+<path stroke="#ffffff30" d="M0 5H400M0 33H400M0 61H400"/>
+<path id="trace" fill="none" stroke="#61e2d3" stroke-width="2.6"/><circle id="tip" cx="0" cy="5" r="4" fill="white"/>
+</svg>
+<div class="fine">Simulação com dados de exemplo · Sem acesso à câmara</div>
+</div>
+<div class="analysis">
+<div class="views">
+<figure><img id="reference" loading="lazy" src="../assets/aql-move-sentar-20261215.webp" alt="Posição sentada"><figcaption>Referência</figcaption></figure>
+<figure><svg id="skeleton" viewBox="0 0 320 390" role="img" aria-label="Modelo lateral animado do exercício de sentar e levantar">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9cd1ed" opacity=".14"/></pattern></defs>
+<rect width="320" height="390" fill="url(#grid)"/>
+<path d="M22 355H300M70 196L89 269H168M92 269L81 355M160 269L165 355" stroke="#83a4bb" opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="body" stroke="#577fa1" stroke-width="33" opacity=".38"/><path id="limbs" stroke="#8beee2" stroke-width="3"/><circle id="head" r="20" stroke="#8beee2" fill="#26465e" stroke-width="2"/><path id="arc" fill="#ffc67030" stroke="#ffce80" stroke-width="2"/></g>
+<g id="joints" fill="white" stroke="#1bbaa9" stroke-width="2"/>
+<text id="degrees" fill="#ffdf9a" font-size="21" font-weight="700"></text>
+</svg><figcaption>Modelo de movimento</figcaption></figure>
+</div>
+<div class="controls"><button id="run" type="button" aria-label="Pausar animação">Ⅱ</button></div>
+</div>
+</div></section>
+<section id="home" class="wrap story">
+<div>
+<small>AQL Home · Acompanhamento</small>
+<h2>A recuperação continua em casa.</h2>
+<p>O utente regista os exercícios no telemóvel. Na clínica, o fisioterapeuta vê o que foi feito e pode ajustar o plano na consulta seguinte.</p>
+<p class="hint">Experimente concluir uma série no telemóvel e veja a atualização na ficha.</p>
+</div>
+<div class="sides">
+<div class="handset">
+<div class="kicker">Utente</div><strong>Plano de hoje</strong>
+<div class="exercise" role="img" aria-label="Exercício de sentar e levantar"></div>
+<b>Sentar e levantar</b><div id="nextSet">Série 1 de 2 · 8 repetições</div>
+<button id="complete">Concluir série</button>
+</div>
+<div class="report">
+<div class="kicker">Fisioterapeuta</div>
+<strong>Sessão em casa</strong>
+<div class="meter"><div></div></div>
+<div aria-live="polite" id="summary">0 de 2 séries concluídas</div>
+<div class="setRow">1.ª série <span>Por fazer</span></div>
+<div class="setRow">2.ª série <span>Por fazer</span></div>
+<div class="sample">Dados de demonstração</div>
+</div>
+</div>
+</section>
 <section id="precos" class="wrap"><small>Planos mensais</small><h2>Escolha o plano para a sua equipa.</h2>
 <p>Novas adesões mensais até 31 de dezembro de 2026. Preço promocional durante 12 meses. Acresce IVA.</p>
 <div class="plans">
@@ -59,9 +126,9 @@ document.onkeydown=e=>{if(e.key==='Escape')expand(false)}
 if(window.self!==window.top){
  document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener'})
 }
-for(let i=0;i<91;i++){
+for(let i=0;i<43;i++){
  const bar=document.createElement('i')
- bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/90)*(55+42*Math.cos(i*2.7))+'%'
+ bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/42)*(55+42*Math.cos(i*2.7))+'%'
  document.querySelector('.wave').append(bar)
 }
-</script><script src="ditado.js"></script><script src="percurso.js"></script></html>
+</script><script src="ditado.js"></script><script src="percurso.js"></script><script src="acompanhamento.js"></script></html>
