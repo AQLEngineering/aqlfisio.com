@@ -52,16 +52,6 @@
     track('.typed',[[0,{opacity:0}],[.33,{opacity:1,clipPath:'inset(0 100% 0 0)'},'steps(10)'],[.51,{clipPath:'inset(0 0% 0 0)'}]])
     return [[0,65,35],[.19,34,60,true],[.32,54,38],[.52,59,38],[.665,67,67,true],[.82,37,61]]
   }
-  function clinical() {
-    scene.innerHTML = '<div class="joint"></div><div class="panel pain"><strong>Joelho direito</strong>'+
-      '<div class="field">Dor na flexão</div><div class="label"><b class="score">5 / 10</b>Intensidade da dor</div>'+
-      '<div class="track"><i></i></div><div class="submit">Guardar registo</div></div>'
-    show('.joint',.205)
-    show('.pain',.23,.7)
-    track('.track i',[[0,{width:'0%'}],[.42,{width:'0%'}],[.545,{width:'50%'}]])
-    show('.score',.535,.69)
-    return [[0,60,35],[.195,34.65,77,true],[.42,53,52],[.545,72,52,true],[.67,71,63,true],[.83,43,71]]
-  }
   function exercises() {
     scene.innerHTML = '<div class="outline"></div><div class="panel plan"><strong>Sentar e levantar</strong>'+
       '<div class="label">2 séries de 8 repetições</div><div class="progress"><i></i><i></i></div>'+
@@ -75,8 +65,10 @@
     return [[0,30,55],[.19,69,44,true],[.42,35,47],[.575,25,62,true],[.78,46,56]]
   }
 
+  let dictation, finished=false
   function sync() {
     const running = visible && !document.hidden && !paused
+    dictation?.sync(running)
     for (const animation of animations) {
       if (running && animation.playState === 'paused') animation.play()
       else if (!running && animation.playState === 'running') animation.pause()
@@ -85,7 +77,12 @@
       (paused?'M5 2L18 10L5 18Z':'M4 3H8V17H4ZM12 3H16V17H12Z')+'"/></svg>'+(paused?'Reproduzir':'Pausar')
   }
 
-  function select(index) {
+  function select(index, sound=false) {
+    finished=false
+    dictation?.destroy()
+    dictation = null
+    find('#voice').hidden = index !== 1
+    scene.classList.toggle('dictating',index===1)
     active = index
     animations.forEach(a => { a.onfinish=null; a.cancel() })
     animations = []
@@ -94,8 +91,22 @@
     shot.alt = tabs[index].querySelector('span').textContent
     find('#guide').href = '/'+tabs[index].dataset.page+'/'
     find('#guide').textContent = 'Explorar '+labels[index]+' →'
-    const path = [agenda,clinical,exercises][index]()
-    const result = ['Consulta marcada · 12:10','Joelho direito · Dor 5/10 registada','Exercício concluído · 2 de 2 séries'][index]
+    if(index===1){
+      dictation = createDictation(scene, tabs[index].querySelector('i'), sound, () => {
+        if(sound || reduced.matches || location.hash==='#ditado'){
+          finished=true
+          paused=true
+          dictation.mute()
+          sync()
+          return
+        }
+        select(2)
+      })
+      sync()
+      return
+    }
+    const path = index===0 ? agenda() : exercises()
+    const result = ['Consulta marcada · 12:10',null,'Exercício concluído · 2 de 2 séries'][index]
     scene.insertAdjacentHTML('beforeend','<div class="toast"><b>✓</b>'+result+'</div>'+
       '<svg class="pointer" viewBox="0 0 32 40"><path fill="#10223d" stroke="white" stroke-width="2" stroke-linejoin="round" d="M2 2L28 21L17 22L24 35L17 38L11 25L3 33Z"/></svg>')
     cursor(path)
@@ -108,9 +119,26 @@
     }
     sync()
   }
-  tabs.forEach((tab,index)=>tab.onclick=()=>select(index))
-  pause.onclick=()=>{paused=!paused;sync()}
-  find('#repeat').onclick=()=>{paused=false;select(active)}
+  tabs.forEach((tab,index)=>tab.onclick=()=>{if(finished)paused=reduced.matches;select(index)})
+  pause.onclick=()=>{paused=!paused;if(finished)select(1);else sync()}
+  find('#repeat').onclick=()=>{paused=false;select(active,dictation?.audible)}
+  find('#voice').onclick=()=>{
+    if(dictation?.audible) dictation.mute()
+    else { paused=false;select(1,true) }
+  }
+  find('#try-lia').onclick=event=>{
+    event.preventDefault()
+    paused=false
+    select(1,true)
+    find('.stage').scrollIntoView({block:'center'})
+  }
+  function showDictation(){
+    if(location.hash==='#ditado'){
+      select(1)
+      find('.stage').scrollIntoView({block:'center'})
+    }
+  }
+  window.addEventListener('hashchange',showDictation)
   document.addEventListener('visibilitychange',sync)
   reduced.addEventListener('change',()=>{paused=reduced.matches;select(active)})
   new IntersectionObserver(([entry])=>{
@@ -118,4 +146,5 @@
     sync()
   },{threshold:[0,.3]}).observe(find('.stage'))
   select(0)
+  showDictation()
 })()
