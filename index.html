@@ -57,49 +57,7 @@
 .aql-clinical-tech-note{text-align:center;color:#415773;margin:1.3rem 0 0;font-size:.9rem}
 @media(max-width:720px){.aql-clinical-tech-grid{grid-template-columns:1fr}}
 </style>
-<style id="aql-move-visual-style">
-.aql-move-visual{margin:auto 0 0;border-radius:12px;border:1px solid #dfeaf7;overflow:hidden;background:#f2f6fd}
-.aql-move-premium{display:grid;grid-template-columns:58% 42%;min-height:clamp(12.4rem,24vw,20.7rem);background:linear-gradient(138deg,#143765,#061a3b);color:white}
-.aql-move-shot{position:relative;overflow:hidden;isolation:isolate;background:#dce7f3}
-.aql-move-frame{position:absolute;inset:0;width:100%;height:100%;display:block}
-.aql-move-sitting{opacity:1}.aql-move-standing{opacity:0}
-.aql-move-ready .aql-move-frame{transition:opacity .35s ease}
-.aql-move-ready[data-scene="2"] .aql-move-standing,.aql-move-ready[data-scene="3"] .aql-move-standing{opacity:1}
-.aql-move-ready[data-scene="2"] .aql-move-sitting,.aql-move-ready[data-scene="3"] .aql-move-sitting{opacity:0}
-.aql-move-insight{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.45rem;padding:clamp(.65rem,1.8vw,1.15rem);min-width:0}
-.aql-move-chip{color:#d5e8ff;font-size:clamp(.52rem,1.05vw,.68rem);font-weight:800;letter-spacing:.11em;border:1px solid #5b86b1;border-radius:40px;padding:.23rem .48rem;white-space:nowrap}
-.aql-move-story{display:grid}
-.aql-move-story>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(.32rem);display:grid;gap:.25rem}
-.aql-move-story small{font-size:clamp(.48rem,.8vw,.65rem);font-weight:800;letter-spacing:.08em;color:#a6d9fc;white-space:nowrap}
-.aql-move-story strong{font-size:clamp(.8rem,2vw,1.38rem);line-height:1.15;font-weight:800;text-wrap:pretty;color:white}
-.aql-move-story span{color:#c6ddf7;font-size:clamp(.56rem,1.05vw,.76rem);line-height:1.3}
-.aql-move-visual:not(.aql-move-ready) .aql-move-story>div:nth-child(1),
-.aql-move-visual[data-scene="1"] .aql-move-story>div:nth-child(1),
-.aql-move-ready[data-scene="2"] .aql-move-story>div:nth-child(2),
-.aql-move-ready[data-scene="3"] .aql-move-story>div:nth-child(3){opacity:1;visibility:visible;transform:none}
-.aql-move-ready .aql-move-story>div{transition:opacity .24s ease,transform .28s ease}
-.aql-move-view{position:absolute;left:.58rem;bottom:.6rem;display:flex;gap:.34rem;align-items:center;background:rgba(6,26,59,.9);padding:.26rem .42rem;font-size:clamp(.51rem,1vw,.67rem);border-radius:.32rem;color:#fff;font-weight:700}
-.aql-move-view i{background:#75c8ff;width:.36rem;height:.36rem;border-radius:50%}
-.aql-move-corners{position:absolute;inset:11%;border-radius:8px;pointer-events:none}
-.aql-move-corners i{position:absolute;width:11px;height:11px;border:1px solid rgba(255,255,255,.92)}
-.aql-move-corners i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
-.aql-move-corners i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
-.aql-move-corners i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
-.aql-move-corners i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
-.aql-move-steps{display:flex;gap:.3rem;width:100%;max-width:5.75rem}
-.aql-move-steps i{flex:1;background:#48658a;border-radius:2px;height:2px}
-.aql-move-visual[data-scene="1"] .aql-move-steps i:first-child,
-.aql-move-ready[data-scene="2"] .aql-move-steps i:nth-child(-n+2),
-.aql-move-ready[data-scene="3"] .aql-move-steps i{background:#78c8fd}
-.aql-move-track{opacity:.99}
-.aql-move-ready[data-scene="2"] .aql-move-track path{stroke-dasharray:1;stroke-dashoffset:1;animation:aql-move-trace .75s .1s cubic-bezier(.2,.8,.2,1) forwards}
-.aql-move-ready[data-scene="2"] .aql-move-track circle{animation:aql-move-point .38s .19s ease-out both}
-.aql-move-ready[data-scene="3"] .aql-move-track{opacity:.75;transition:opacity .3s ease}
-.aql-move-visual figcaption{font-size:.77rem;line-height:1.42;color:#405978;padding:.62rem .75rem;margin:0}
-@keyframes aql-move-trace{to{stroke-dashoffset:0}}
-@keyframes aql-move-point{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.aql-move-ready *{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/aql-move-squat-20261215.css">
 </head>
 
     <body>
@@ -128,37 +86,19 @@
         <h3 id="aql-clinical-move-title">AQL Move · Análise de movimento</h3>
         <p>A visão computacional usa a câmara para analisar exercícios compatíveis. O fisioterapeuta pode comparar indicadores como repetições ou amplitude entre sessões.</p>
       </div>
-      <figure id="aql-move-visual" class="aql-move-visual" data-scene="1" aria-labelledby="aql-move-caption">
-  <div class="aql-move-premium" aria-hidden="true">
-    <div class="aql-move-shot">
-      <svg class="aql-move-frame aql-move-sitting" viewBox="0 0 640 780" preserveAspectRatio="xMidYMid slice">
-        <image href="/assets/aql-move-sentar-20261215.webp" width="640" height="780"/>
-      </svg>
-      <svg class="aql-move-frame aql-move-standing" viewBox="0 0 640 780" preserveAspectRatio="xMidYMid slice">
-        <image href="/assets/aql-move-levantar-20261215.webp" width="640" height="780"/>
-        <g class="aql-move-track" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <polyline points="354,189 359,372 351,519 359,664" stroke="#092c54" stroke-opacity=".72" stroke-width="12"/>
- <path pathLength="1" d="M354 189L359 372 351 519 359 664M354 189L419 248 393 220" stroke="#92dbff" stroke-width="6"/>
- <g fill="#e9faff" stroke="#1469aa" stroke-width="4">
-  <circle cx="354" cy="189" r="10"/><circle cx="359" cy="372" r="10"/><circle cx="351" cy="519" r="10"/><circle cx="359" cy="664" r="10"/><circle cx="419" cy="248" r="9"/><circle cx="393" cy="220" r="9"/>
- </g>
-</g>
-      </svg>
-      <div class="aql-move-corners"><i></i><i></i><i></i><i></i></div>
-      <div class="aql-move-view"><i></i> Visão computacional</div>
+      <figure id="aql-move-visual" class="aql-media" aria-labelledby="aql-move-caption">
+    <div class="aql-stage">
+      <canvas id="aql-a" class="aql-scene" width="372" height="400" tabindex="0" role="img" aria-label="Cena 3D: pessoa a fazer agachamentos, filmada por um telemóvel num tripé. Arraste ou use as setas para rodar a vista."></canvas>
+      <canvas id="aql-b" width="240" height="400" role="img" aria-label="Ecrã do telemóvel com os pontos das articulações, os ângulos do joelho e da anca e a contagem de repetições"></canvas>
+      <span aria-hidden="true" class="aql-tag">AQL MOVE</span>
+      <span class="aql-chip"><i></i>Visão computacional</span>
+      <span class="aql-hint">Arraste para rodar</span>
     </div>
-    <div class="aql-move-insight">
-      <span class="aql-move-chip">AQL MOVE</span>
-      <div class="aql-move-story">
-        <div><small>01 · EXERCÍCIO</small><strong>Sentar e<br>levantar</strong></div>
-        <div><small>02 · ANÁLISE</small><strong>Deteção das<br>articulações</strong></div>
-        <div><small>03 · RESULTADO</small><strong>1 repetição</strong><span>Pronta para revisão</span></div>
-      </div>
-      <span class="aql-move-steps" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
-  </div>
-  <figcaption id="aql-move-caption"><strong>Sentar e levantar.</strong> Exemplo ilustrativo da deteção de articulações e da contagem de repetições.</figcaption>
-</figure>
+    <figcaption class="aql-cap" id="aql-move-caption">
+      <p><b>Agachamento.</b> Exemplo ilustrativo da deteção de articulações e da contagem de repetições.</p>
+      <button class="aql-btn" id="aql-pl" type="button" aria-label="Pausar a animação" hidden>⏸</button>
+    </figcaption>
+  </figure>
       <a class="aql-feature-link aql-clinical-tech-link" href="/exercicios-terapeuticos/">Ver como funcionam os exercícios <span aria-hidden="true">→</span></a>
     </article>
   </div>
@@ -267,34 +207,6 @@
   observer.observe(root, {childList:true,subtree:true});
 })();
 </script>
-<script>
-(() => {
-  const visual = document.getElementById('aql-move-visual');
-  if (!visual) return;
-  let observer = null;
-  let current = null;
-  let started = false;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const bind = () => {
-    const next = document.getElementById('aql-move-visual');
-    if (!next || next === current) return;
-    if (observer) observer.disconnect();
-    current = next;
-    if (started || reduced.matches || !('IntersectionObserver' in window)) return;
-    observer = new IntersectionObserver(entries => {
-      if (started || reduced.matches || !entries.some(e => e.isIntersecting)) return;
-      started = true;
-      observer.disconnect();
-      current.classList.add('aql-move-ready');
-      const set = n => {const node = document.getElementById('aql-move-visual'); if (node) {node.classList.add('aql-move-ready');node.dataset.scene=n;}};
-      window.setTimeout(() => set(2),1500);
-      window.setTimeout(() => set(3),3300);
-    }, {threshold:.38});
-    observer.observe(next);
-  };
-  new MutationObserver(bind).observe(document.getElementById('root'), {childList:true,subtree:true});
-  bind();
-})();
-</script>
+<script defer src="/assets/aql-move-squat-20261215.js"></script>
 </body>
   </html>

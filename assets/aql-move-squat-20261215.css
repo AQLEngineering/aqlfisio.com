@@ -1,0 +1,24 @@
+#aql-move-visual{margin:auto 0 0;--aql-line:#dfe5ee;--aql-navy:#14264f;--aql-ink:#4a5a75;--aql-blue:#7db7f0;--aql-link:#1f4a8a;border:1px solid var(--aql-line);border-radius:16px;overflow:hidden;background:#f3f6fd}
+#aql-move-visual .aql-stage{position:relative;display:grid;grid-template-columns:1.55fr 1fr;background:linear-gradient(135deg,#14275a 0%,#0b1735 100%)}
+#aql-move-visual .aql-stage canvas{display:block;width:100%;height:auto}
+#aql-move-visual .aql-scene{cursor:grab;touch-action:pan-y;outline-offset:-3px}
+#aql-move-visual .aql-scene:active{cursor:grabbing}
+#aql-move-visual .aql-scene:focus-visible{outline:2px solid var(--aql-blue)}
+#aql-move-visual .aql-tag{position:absolute;left:12px;top:12px;border:1.5px solid var(--aql-blue);color:#fff;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.14em}
+#aql-move-visual .aql-chip{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;background:#0c1836;color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:10px}
+#aql-move-visual .aql-chip i{width:8px;height:8px;border-radius:50%;background:var(--aql-blue)}
+#aql-move-visual .aql-hint{position:absolute;right:8px;bottom:12px;font-size:11px;color:rgba(255,255,255,.55)}
+#aql-move-visual .aql-cap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;font-size:14px;line-height:1.5;color:var(--aql-ink)}
+#aql-move-visual .aql-cap p{margin:0;flex:1 1 220px}
+#aql-move-visual .aql-cap b{color:var(--aql-navy)}
+#aql-move-visual .aql-btn{font:inherit;font-size:13px;font-weight:700;color:var(--aql-link);background:#fff;border:1px solid #c5d2e6;border-radius:999px;padding:7px 14px;cursor:pointer}
+#aql-move-visual .aql-btn:hover{background:#eaf1fd}
+#aql-move-visual .aql-btn:focus-visible{outline:2px solid var(--aql-link);outline-offset:2px}
+
+#aql-move-visual .aql-stage>*{min-width:0}
+#aql-move-visual .aql-btn{padding:4px 10px;line-height:1.35}
+#aql-move-visual .aql-btn[hidden]{display:none}
+#aql-move-visual .aql-cap{padding:10px 12px;flex-wrap:nowrap;font-size:.81rem}
+#aql-move-visual .aql-cap p{flex:1}
+#aql-move-visual .aql-chip,#aql-move-visual .aql-tag{pointer-events:none}
+@media(max-width:1020px){#aql-move-visual .aql-hint{display:none}#aql-move-visual .aql-chip,#aql-move-visual .aql-tag{font-size:10px;padding:4px 7px}}
