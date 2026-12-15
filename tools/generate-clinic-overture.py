@@ -9,7 +9,7 @@ FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places
 WHERE ((bbox.xmin BETWEEN -9.6 AND -6.1 AND bbox.ymin BETWEEN 36.8 AND 42.2)
  OR (bbox.xmin BETWEEN -17.5 AND -16.2 AND bbox.ymin BETWEEN 32.3 AND 33.3)
  OR (bbox.xmin BETWEEN -31.5 AND -24.5 AND bbox.ymin BETWEEN 36.8 AND 40.1))
- AND list_contains(list_transform(addresses, a -> a.country), 'PT')
+ AND list_contains(list_transform(addresses, lambda a: a.country), 'PT')
  AND names.primary IS NOT NULL
  AND (confidence IS NULL OR confidence >= 0.55)
  AND coalesce(operating_status, '') NOT IN ('permanently_closed')
