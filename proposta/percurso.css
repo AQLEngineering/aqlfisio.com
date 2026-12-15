@@ -1,0 +1,49 @@
+.demo{container-type:inline-size;min-width:0}
+.stage{position:relative;overflow:hidden;border-radius:2.2cqw;box-shadow:0 16px 46px -22px #143d6059,0 0 0 1px #132f4417;background:#f0f6f9;isolation:isolate}
+.stage #shot{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:0;box-shadow:none}
+.scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 2.45cqw/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.02em;opacity:0}
+.scene *{position:absolute}
+.scene .panel{border:1px solid #dfe9ef;background:white;box-shadow:0 2cqw 6cqw #10264430;border-radius:2.3cqw;padding:3cqw}
+.panel *,.toast *{position:static}
+.panel strong{display:block;font-size:3.1cqw;margin-bottom:1.6cqw;letter-spacing:-.035em}
+.panel label,.panel .label{display:block;font-size:2cqw;color:#526a80;margin:1.6cqw 0 .6cqw}
+.field,.submit{padding:1.2cqw 1.5cqw;border:1px solid #dbe6ea;border-radius:1cqw;background:#f7fafb;min-height:5.8cqw}
+.submit{margin-top:2cqw;background:#007b79;color:white;text-align:center;font-weight:650;border:0}
+.panel .typed{display:block;white-space:nowrap;overflow:hidden;width:max-content}
+.pointer{width:4cqw;height:5cqw;filter:drop-shadow(0 .3cqw .35cqw #0004);z-index:5}
+.ripple{width:8cqw;height:8cqw;border-radius:50%;border:.45cqw solid #00a99f;box-shadow:0 0 0 .2cqw white}
+.toast{display:flex;align-items:center;gap:1.2cqw;left:50%;bottom:4%;background:#102641;color:#fff;padding:1.35cqw 2.3cqw;border-radius:6cqw;box-shadow:0 1cqw 4cqw #13284130;white-space:nowrap;font-size:2.25cqw}
+.toast b{background:#75ead3;color:#0c3141;border-radius:50%;width:3.3cqw;text-align:center}
+.slot{left:28.2%;top:57.3%;width:11.8%;height:6.4%;background:#ddf9f4;border:.22cqw dashed #00867f;border-radius:.85cqw;color:#00716b;font-size:2.6cqw;text-align:center}
+.booking{left:43%;top:14%;width:44%}
+.visit{left:28.2%;top:57.3%;width:11.8%;height:6.4%;border-radius:.7cqw;background:#edfffc;border-left:.4cqw solid #008b85;border-bottom:.4cqw solid #008b85;font-size:1.05cqw;font-weight:bold;padding:.5cqw 0 0 1cqw}
+.visit span{display:block;position:static;font-weight:500;font-size:.95cqw}
+.joint{left:34.65%;top:77%;width:3.5cqw;height:3.5cqw;transform:translate(-50%,-50%);background:#ef4369;border:.36cqw solid white;box-shadow:0 0 0 .9cqw #f6376b55;border-radius:50%}
+.pain{left:49%;top:18%;width:46%}
+.panel .track{height:1.25cqw;border-radius:1cqw;background:#e8eef4;margin:2.4cqw .6cqw;position:relative}
+.track i{position:absolute;left:0;top:0;width:50%;height:100%;border-radius:1cqw;background:#008785}
+.track i:after{content:'';position:absolute;right:-1.3cqw;top:-.7cqw;width:2cqw;height:2cqw;border-radius:50%;background:#008785;border:.35cqw solid white;box-shadow:0 .2cqw .6cqw #10264455}
+.score{float:right;color:#007876}
+.outline{left:50.1%;width:47.4%;top:16%;bottom:-2%;border-radius:2cqw;border:.45cqw solid #009c91;box-shadow:0 0 0 100cqw #0d234034}
+.plan{left:5%;top:12%;width:43%}
+.plan .progress{display:flex;gap:.8cqw;margin:1.6cqw 0}
+.progress i{height:1.15cqw;border-radius:1cqw;background:#00978b;flex:1}
+.plan .set{display:flex;align-items:center;gap:1cqw;padding:1.2cqw 0;border-bottom:1px solid #e6eef1}
+.set b{background:#d2f8f2;text-align:center;color:#006962;width:3.4cqw;border-radius:50%}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.tools #guide{margin:0 auto 0 0}
+.tools button{display:flex;align-items:center;gap:5px;font-size:13px;border-radius:8px;padding:8px;color:#324d62}
+.tools button:hover{background:#e2ebf0}
+.tools svg{width:17px;height:17px}
+#features button{position:relative}
+#features button:focus-visible,.tools button:focus-visible{outline:2px solid teal}
+#features button i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#00ac9e;transform:scaleX(0);transform-origin:left}
+@media(max-width:620px){.tools{gap:2px;font-size:12px}.tools button{padding:7px 4px;font-size:12px}.tools button:last-child{font-size:0;gap:0}#features button{min-height:48px}#features [aria-pressed=true] span{font-size:14px;min-height:4.5em;margin-top:6px}.product{display:flex;flex-direction:column;align-items:stretch}.demo{order:-1;margin-bottom:15px}}
+.toast{transform:translateX(-50%)}
+.stage .scene{user-select:none}
+@media(max-width:620px){
+  .scene{font-size:2.65cqw}
+  .panel .label{font-size:2.3cqw}
+  .toast{font-size:2.7cqw}
+  .tools button{min-height:40px;min-width:32px;justify-content:center}
+}

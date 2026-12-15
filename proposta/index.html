@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>AQL Fisio — Software para clínicas de fisioterapia</title>
-<link rel="icon" href="../aql-fisio-mark.svg"><link rel="stylesheet" href="site.css">
+<link rel="icon" href="../aql-fisio-mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="percurso.css">
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="../aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
@@ -31,7 +31,10 @@
 <button aria-pressed="true" data-page="agenda-clinica" data-image="agenda-clinica-demo-tablet-7c1fc04d"><b>01</b>Agenda<span>Veja horários, salas e profissionais disponíveis e marque uma consulta.</span></button>
 <button aria-pressed="false" data-page="processo-clinico" data-image="processo-clinico-demo-tablet-0e3863f0"><b>02</b>Processo clínico<span>Assinale a zona de dor no mapa corporal e compare a evolução entre consultas.</span></button>
 <button aria-pressed="false" data-page="exercicios-terapeuticos" data-image="exercicios-terapeuticos-demo-tablet-cc411d4b"><b>03</b>Exercícios em casa<span>Prescreva exercícios com imagens e vídeos e acompanhe a adesão ao plano.</span></button>
-</div><div><img id="shot" src="../assets/agenda-clinica-demo-tablet-7c1fc04d.webp" alt="Agenda"><a id="guide" href="/agenda-clinica/">Explorar a agenda →</a></div></div>
+</div><div class="demo" role="group" aria-label="Demonstração animada com dados fictícios"><div class="stage"><img id="shot" src="../assets/agenda-clinica-demo-tablet-7c1fc04d.webp" alt="Agenda"><div class="scene" aria-hidden="true"></div></div>
+<div class="tools"><a id="guide" href="/agenda-clinica/">Explorar a agenda →</a>
+<button id="pause">Pausar</button>
+<button id="repeat" aria-label="Repetir demonstração" title="Repetir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Repetir</button></div></div></div>
 </div></section>
 <section class="lia"><div class="wrap"><div><small>Inteligência artificial · LIA</small><h2>Da voz ao registo clínico.</h2><p>Dite as suas observações. A LIA prepara um rascunho para rever e validar antes de guardar. Ditado em fase piloto.</p><a href="/lia/">Conhecer a LIA →</a></div><div class="wave" aria-hidden="true"></div></div></section>
 <section id="precos" class="wrap"><small>Planos mensais</small><h2>Escolha o plano para a sua equipa.</h2>
@@ -52,16 +55,6 @@ function expand(open){links.classList.toggle('open',open);menu.setAttribute('ari
 menu.onclick=()=>expand(!links.classList.contains('open'))
 links.onclick=()=>expand(false)
 document.onkeydown=e=>{if(e.key==='Escape')expand(false)}
-const options=[...document.querySelectorAll('#features button')]
-options.forEach((button,i)=>button.onclick=()=>{
- options.forEach(item=>item.setAttribute('aria-pressed',item===button))
- const shot=document.querySelector('#shot'),guide=document.querySelector('#guide')
- shot.src='../assets/'+button.dataset.image+'.webp'
- shot.alt=button.childNodes[1].textContent
- guide.href='/'+button.dataset.page+'/'
- guide.textContent=['Explorar a agenda →','Explorar o processo clínico →','Explorar os exercícios →'][i]
-})
-options[1].click()
 if(window.self!==window.top){
  document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener'})
 }
@@ -70,4 +63,4 @@ for(let i=0;i<91;i++){
  bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/90)*(55+42*Math.cos(i*2.7))+'%'
  document.querySelector('.wave').append(bar)
 }
-</script></html>
+</script><script src="percurso.js"></script></html>
