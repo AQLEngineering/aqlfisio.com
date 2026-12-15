@@ -124,7 +124,7 @@ Error generating stack: `+c.message+`
  * See the LICENSE file in the root directory of this source tree.
  */const ek=[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]],tk=mt("x",ek),nk="/aql-fisio-mark.svg";function rk(){
  const [open,setOpen]=K.useState(false),toggle=K.useRef(null),panel=K.useRef(null);
- const links=[{label:'Plataforma',href:'/#features'},{label:'Planos',href:'/#pricing'},{label:'Contacto',href:'/#contact'}];
+ const links=[{label:'Plataforma',href:'/#features'},{label:'Planos',href:'/#pricing'},{label:'Encontrar clínicas',href:'/clinicas/'},{label:'Contacto',href:'/#contact'}];
  K.useEffect(()=>{const wide=matchMedia('(min-width: 1281px)'),change=()=>{if(wide.matches)setOpen(false)};wide.addEventListener('change',change);return()=>wide.removeEventListener('change',change)},[]);
  K.useEffect(()=>{
   if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';
