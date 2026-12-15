@@ -12,6 +12,14 @@ const mapStatus = document.querySelector("#map-status");
 const areaCache = new Map();
 let nearby = [];
 let areaRequest;
+let searchTimer;
+let lastRequestAt = -Infinity;
+let visibleArea;
+let activeNearbyMarker;
+const AREA_TTL = 5 * 60 * 1000;
+const REQUEST_GAP = 3500;
+const SEARCH_DELAY = 550;
+const MAX_NEARBY = 80;
 let clinics = [];
 let locationPoint;
 let loadFailed = false;
@@ -44,79 +52,156 @@ function link(text, href, className) {
   return node;
 }
 
-function renderNearby(words) {
-  nearbyMarkers?.clearLayers();
-  for (const place of nearby) {
-    const name = normalize(place.name);
-    if (!words.every(word => name.includes(word))) continue;
-    if (clinics.some(clinic => clinic.usesAql && normalize(clinic.name).trim() === name &&
-      map.distance([clinic.latitude, clinic.longitude], place.point) < 150)) continue;
+function matchesNearby(a, b) {
+  const identity = place => normalize(place.name).replace(/[^a-z0-9]+/g, " ").trim();
+  return identity(a) === identity(b) && map.distance(a.point, b.point) < 150;
+}
 
-    const icon = L.divIcon({ className: "", html: '<span class="nearby-pin"></span>', iconSize: [18, 18] });
-    L.marker(place.point, { icon, title: place.name }).addTo(nearbyMarkers)
-      .bindPopup(element("strong", place.name));
+function renderNearby() {
+  if (!map) return 0;
+  activeNearbyMarker = undefined;
+  nearbyMarkers.clearLayers();
+  const partners = clinics.filter(clinic => clinic.usesAql)
+    .map(clinic => ({ name: clinic.name, point: [clinic.latitude, clinic.longitude] }));
+  const shown = [];
+  for (const place of nearby) {
+    if (!map.getBounds().contains(place.point) || partners.some(partner => matchesNearby(partner, place)) ||
+        shown.some(item => matchesNearby(item, place))) continue;
+    shown.push(place);
+    const icon = L.divIcon({ className: "nearby-marker", html: '<span class="nearby-pin"></span>', iconSize: [24, 24] });
+    const marker = L.marker(place.point, { icon, keyboard: true, riseOnHover: true }).addTo(nearbyMarkers)
+      .bindTooltip(element("strong", place.name), { direction: "top", offset: [0, -9], className: "nearby-label" });
+    const button = marker.getElement();
+    button?.setAttribute("aria-label", place.name);
+    button?.addEventListener("focus", () => marker.openTooltip());
+    button?.addEventListener("blur", () => { if (activeNearbyMarker !== marker) marker.closeTooltip(); });
+    const select = () => {
+      if (activeNearbyMarker === marker) {
+        marker.closeTooltip();
+        activeNearbyMarker = undefined;
+      } else {
+        activeNearbyMarker?.closeTooltip();
+        activeNearbyMarker = marker;
+        marker.openTooltip();
+      }
+    };
+    marker.on("click", select);
+    // Leaflet closes a hover tooltip on mouseout even when it was tapped. Keep
+    // the selected or keyboard-focused label open until dismissal.
+    marker.on("mouseout", () => {
+      if (activeNearbyMarker === marker || document.activeElement === button) marker.openTooltip();
+    });
+    button?.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        marker.closeTooltip();
+        if (activeNearbyMarker === marker) activeNearbyMarker = undefined;
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        activeNearbyMarker?.closeTooltip();
+        activeNearbyMarker = marker;
+        marker.openTooltip();
+      }
+    });
   }
+  return shown.length;
 }
 
 function areaBounds() {
   if (!map || map.getZoom() < 12) return null;
   const bounds = map.getBounds();
-  const coordinates = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()];
-  const [south, west, north, east] = coordinates;
-  if (south < -90 || north > 90 || west < -180 || east > 180 || north - south > 0.6 || east - west > 0.8) return null;
-  return coordinates.map(value => value.toFixed(5)).join(",");
+  const [south, west, north, east] = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()];
+  if (south < -90 || north > 90 || west < -180 || east > 180 || north - south > 0.45 || east - west > 0.55) return null;
+  // Stable small grid cells avoid fresh queries on tiny pans. Round outward so
+  // cached results cover the entire actual viewport.
+  const grid = 40;
+  return [Math.floor(south * grid), Math.floor(west * grid), Math.ceil(north * grid), Math.ceil(east * grid)]
+    .map(value => (value / grid).toFixed(3)).join(",");
 }
 
-async function searchArea() {
+function showArea(bounds, places) {
+  if (areaBounds() !== bounds) return;
+  nearby = places;
+  visibleArea = bounds;
+  const count = renderNearby();
+  mapStatus.textContent = count
+    ? `${count} ${count === 1 ? "outra clínica visível" : "outras clínicas visíveis"} no mapa.`
+    : "Sem outras clínicas de fisioterapia identificadas no OpenStreetMap na zona visível.";
+}
+
+function scheduleAreaSearch(manual = false) {
+  clearTimeout(searchTimer);
   const bounds = areaBounds();
-  if (!bounds) return;
-  areaRequest?.abort();
-  const controller = new AbortController();
-  areaRequest = controller;
+  if (!bounds) {
+    areaButton.disabled = true;
+    nearby = [];
+    visibleArea = undefined;
+    renderNearby();
+    mapStatus.textContent = "Aproxime o mapa para pesquisar na zona.";
+    return;
+  }
+  areaButton.disabled = areaRequest?.bounds === bounds;
+  const cached = areaCache.get(bounds);
+  if (cached && Date.now() - cached.at < AREA_TTL) {
+    showArea(bounds, cached.places);
+    return;
+  }
+  if (areaRequest?.bounds === bounds) return;
+  if (visibleArea !== bounds) {
+    renderNearby();
+    mapStatus.textContent = "A pesquisar clínicas nesta zona…";
+  }
+  const wait = Math.max(manual ? 0 : SEARCH_DELAY, REQUEST_GAP - (Date.now() - lastRequestAt));
+  searchTimer = setTimeout(() => {
+    if (areaBounds() !== bounds || areaRequest) return;
+    void searchArea(bounds);
+  }, wait);
+}
+
+async function searchArea(bounds) {
+  areaRequest = { bounds };
+  lastRequestAt = Date.now();
   areaButton.disabled = true;
   mapStatus.textContent = "A pesquisar clínicas nesta zona…";
   try {
-    let places = areaCache.get(bounds);
-    if (!places) {
-      const query = `[out:json][timeout:12][bbox:${bounds}];(
-        nwr["name"]["healthcare"="physiotherapist"];
-        nwr["name"]["healthcare:speciality"~"(^|;) *(physiotherapy|physical_therapy|physiotherapist) *(;|$)",i];
-      );out center;`;
-      let data;
-      for (const host of ["overpass-api.de", "overpass.kumi.systems"]) {
-        try {
-          const url = new URL(`https://${host}/api/interpreter`);
-          url.searchParams.set("data", query);
-          const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(16000)]) });
-          if (!response.ok) continue;
-          const candidate = await response.json();
-          if (!Array.isArray(candidate.elements) || candidate.remark) continue;
-          data = candidate;
-          break;
-        } catch {
-          if (controller.signal.aborted) return;
-        }
-      }
-      if (!data) throw new Error();
-      places = data.elements.flatMap(item => {
-        const name = item.tags?.name?.trim();
-        const { lat, lon } = item.center ?? item;
-        return name && Number.isFinite(lat) && Number.isFinite(lon) ? [{ name, point: [lat, lon] }] : [];
-      });
-      if (areaCache.size >= 12) areaCache.delete(areaCache.keys().next().value);
-      areaCache.set(bounds, places);
+    const query = `[out:json][timeout:10][bbox:${bounds}];(
+      nwr["name"]["healthcare"~"^(physiotherapist|physiotherapy|physical_therapy)$",i];
+      nwr["name"]["office"~"^(physiotherapist|physiotherapy)$",i];
+      nwr["name"]["healthcare:speciality"~"(^|;) *(physiotherapy|physical_therapy|physiotherapist) *(;|$)",i];
+      nwr["healthcare"]["name"~"fisioterap|physiotherap|fisiotherapy",i];
+      nwr["amenity"~"^(clinic|doctors)$"]["name"~"fisioterap|physiotherap|fisiotherapy",i];
+    );out center ${MAX_NEARBY};`;
+    let data;
+    for (const host of ["overpass-api.de", "overpass.kumi.systems"]) {
+      if (areaBounds() !== bounds) break;
+      try {
+        const url = new URL(`https://${host}/api/interpreter`);
+        url.searchParams.set("data", query);
+        const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+        if (response.status === 429) break;
+        if (!response.ok) continue;
+        const candidate = await response.json();
+        if (!Array.isArray(candidate.elements) || candidate.remark) continue;
+        data = candidate;
+        break;
+      } catch { /* The fallback reads the same bounded area. */ }
     }
-    if (controller.signal.aborted) return;
-    nearby = places;
-    render();
-    mapStatus.textContent = places.length ? "Resultados da zona no mapa." : "O OpenStreetMap não tem clínicas de fisioterapia identificadas nesta zona.";
+    if (!data) throw new Error();
+    const places = data.elements.slice(0, MAX_NEARBY).flatMap(item => {
+      const name = typeof item.tags?.name === "string" ? item.tags.name.trim() : "";
+      const { lat, lon } = item.center ?? item;
+      return name && Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180
+        ? [{ name, point: [lat, lon] }] : [];
+    });
+    if (areaCache.size >= 12) areaCache.delete(areaCache.keys().next().value);
+    areaCache.set(bounds, { at: Date.now(), places });
+    showArea(bounds, places);
   } catch {
-    if (!controller.signal.aborted) mapStatus.textContent = "Não foi possível pesquisar nesta zona. Tente novamente.";
+    if (areaBounds() === bounds) mapStatus.textContent = "Não foi possível pesquisar nesta zona. Use «Pesquisar nesta zona» para tentar novamente.";
   } finally {
-    if (areaRequest === controller) {
-      areaRequest = undefined;
-      areaButton.disabled = !areaBounds();
-    }
+    areaRequest = undefined;
+    areaButton.disabled = !areaBounds();
+    if (areaBounds() !== bounds) scheduleAreaSearch();
   }
 }
 
@@ -173,19 +258,18 @@ function render(fit = false) {
     card.append(actions);
     results.append(card);
   }
-  renderNearby(words);
+  renderNearby();
   if (fit && map && visible.length) {
     map.fitBounds(visible.map(clinic => [clinic.latitude, clinic.longitude]), { padding: [40, 40], maxZoom: 14 });
   }
 }
 
 input.addEventListener("input", () => render(true));
-areaButton.addEventListener("click", searchArea);
-map?.on("moveend", () => {
-  areaRequest?.abort();
-  areaRequest = undefined;
-  areaButton.disabled = !areaBounds();
-  mapStatus.textContent = areaButton.disabled ? "Aproxime o mapa para pesquisar na zona." : "";
+areaButton.addEventListener("click", () => scheduleAreaSearch(true));
+map?.on("moveend", () => scheduleAreaSearch());
+map?.on("click", () => {
+  activeNearbyMarker?.closeTooltip();
+  activeNearbyMarker = undefined;
 });
 document.querySelector("#near").addEventListener("click", () => {
   if (!navigator.geolocation) { status.textContent = "Pesquise pela sua localidade ou código postal."; return; }
@@ -193,7 +277,7 @@ document.querySelector("#near").addEventListener("click", () => {
     locationPoint = [coords.latitude, coords.longitude];
     map?.setView(locationPoint, 13);
     render();
-    void searchArea();
+    scheduleAreaSearch(true);
   }, () => { status.textContent = "Localização indisponível. Pesquise pela sua localidade ou código postal."; }, { timeout: 8000 });
 });
 
@@ -201,4 +285,4 @@ fetch("https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/server/clinic-direc
   .then(response => { if (!response.ok) throw Error(); return response.json(); })
   .then(data => { clinics = data.clinics.filter(c => Number.isFinite(c.latitude) && Number.isFinite(c.longitude)); })
   .catch(() => { loadFailed = true; })
-  .finally(() => { loaded = true; render(!locationPoint && !areaBounds()); });
+  .finally(() => { loaded = true; render(!locationPoint && !areaBounds()); scheduleAreaSearch(); });

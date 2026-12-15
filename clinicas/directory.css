@@ -30,7 +30,10 @@
 .map-legend strong { color: #08758b; }
 .pin, .nearby-pin { border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 5px #10213b66; }
 .pin { display: grid; place-items: center; width: 34px; height: 34px; background: #08758b; color: white; font-size: 12px; font-weight: 800; }
-.nearby-pin { display: block; width: 18px; height: 18px; background: #526577; }
+.nearby-marker { display: grid; place-items: center; border-radius: 50%; }
+.nearby-marker:focus-visible { outline: 3px solid #08758b; outline-offset: 3px; }
+.nearby-pin { display: block; width: 19px; height: 19px; background: #526577; }
+.nearby-label { max-width: min(230px, 60vw); white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 740px) {
   .clinic-directory .directory-shell { width: calc(100% - 32px); }
   .layout { grid-template-columns: minmax(0, 1fr); padding: 20px 0 40px; }
