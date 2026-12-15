@@ -33,7 +33,7 @@
 .nearby-marker { display: grid; place-items: center; border-radius: 50%; }
 .nearby-marker:focus-visible { outline: 3px solid #08758b; outline-offset: 3px; }
 .nearby-pin { display: block; width: 19px; height: 19px; background: #526577; }
-.nearby-label { max-width: min(230px, 60vw); white-space: normal; overflow-wrap: anywhere; }
+.nearby-label { width: max-content; max-width: min(280px, 72vw); white-space: normal; overflow-wrap: break-word; word-break: normal; writing-mode: horizontal-tb; }
 @media (max-width: 740px) {
   .clinic-directory .directory-shell { width: calc(100% - 32px); }
   .layout { grid-template-columns: minmax(0, 1fr); padding: 20px 0 40px; }
@@ -42,9 +42,9 @@
 }
 
 /* AQL map labels: one compact name for general points; a branded card for adherents. */
-#map .leaflet-tooltip.nearby-label { border: 0; border-radius: 9px; padding: 9px 13px; background: #142b43; color: #fff; box-shadow: 0 4px 14px #142b4333; font: 600 13px/1.4 Manrope, system-ui, sans-serif; letter-spacing: -.015em; max-width: min(240px, 65vw); white-space: normal; }
+#map .leaflet-tooltip.nearby-label { border: 0; border-radius: 9px; padding: 9px 13px; background: #142b43; color: #fff; box-shadow: 0 4px 14px #142b4333; font: 600 13px/1.4 Manrope, system-ui, sans-serif; letter-spacing: -.015em; width: max-content; min-width: max(0px, min(96px, 50vw)); max-width: min(280px, 72vw); white-space: normal; overflow-wrap: break-word; word-break: normal; writing-mode: horizontal-tb; box-sizing: border-box; text-align: left; }
 #map .leaflet-tooltip-top.nearby-label::before { border-top-color: #142b43; }
-#map .leaflet-tooltip.nearby-label strong { font-weight: 650; }
+#map .leaflet-tooltip.nearby-label strong { display: inline; width: auto; max-width: none; font-weight: 650; white-space: inherit; overflow-wrap: inherit; word-break: normal; }
 #map .clinic-map-popup .leaflet-popup-content-wrapper { border-radius: 17px; padding: 0; box-shadow: 0 6px 28px #142b4326; border: 1px solid #d9e6ed; }
 #map .clinic-map-popup .leaflet-popup-content { margin: 0; }
 #map .clinic-map-popup .leaflet-popup-close-button { top: 10px; right: 10px; border-radius: 50%; background: #f2f6f8; width: 28px; height: 28px; line-height: 28px; color: #526577; font-size: 19px; }
