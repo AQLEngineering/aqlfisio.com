@@ -1,0 +1,35 @@
+name: Importar pontos de fisioterapia Overture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-clinic-overture.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Filtrar dados abertos de Portugal
+        run: |
+          python -m pip install duckdb
+          python tools/generate-clinic-overture.py clinicas/clinic-points-overture-pt.json
+      - name: Guardar e publicar pontos complementares
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add clinicas/clinic-points-overture-pt.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Complementar catálogo português de fisioterapia com Overture Maps'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
