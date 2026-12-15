@@ -1,0 +1,26 @@
+name: Importar pontos de fisioterapia OSM
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-clinic-points.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar e filtrar dados públicos de Portugal
+        run: |
+          python -m pip install osmium
+          curl --fail --location --retry 2 https://download.geofabrik.de/europe/portugal-latest.osm.pbf -o "$RUNNER_TEMP/portugal.osm.pbf"
+          python tools/generate-clinic-points.py "$RUNNER_TEMP/portugal.osm.pbf" clinicas/clinic-points-pt.json
+      - name: Guardar catálogo de pontos
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add clinicas/clinic-points-pt.json
+          git diff --cached --quiet || git commit -m 'Atualizar pontos públicos de fisioterapia em Portugal'
+          git push origin HEAD:main
