@@ -20,6 +20,23 @@ const AREA_TTL = 5 * 60 * 1000;
 const REQUEST_GAP = 3500;
 const SEARCH_DELAY = 550;
 const MAX_NEARBY = 80;
+let publicPointCatalog;
+async function localPoints(bounds) {
+  const [south, west, north, east] = bounds.split(',').map(Number);
+  // The national extract is independent of the visitor's position. Only the
+  // visible viewport is filtered locally; no location is sent to a provider.
+  const coverage = [[36.8,-9.6,42.2,-6.1],[32.3,-17.5,33.3,-16.2],[36.8,-31.5,40.1,-24.5]];
+  const centerLat = (south + north) / 2, centerLon = (west + east) / 2;
+  if (!coverage.some(([s,w,n,e]) => centerLat >= s && centerLon >= w && centerLat <= n && centerLon <= e)) return null;
+  publicPointCatalog ??= fetch('./clinic-points-pt.json', { cache: 'no-cache' })
+    .then(response => { if (!response.ok) throw Error('Catálogo indisponível'); return response.json(); })
+    .then(data => {
+      if (!Array.isArray(data.clinics) || !data.clinics.length) throw Error('Catálogo inválido');
+      return data.clinics.filter(p => typeof p.name === 'string' && Array.isArray(p.point) && p.point.length === 2 && p.point.every(Number.isFinite));
+    }).catch(() => { publicPointCatalog = undefined; return null; });
+  const points = await publicPointCatalog;
+  return points?.filter(({point:[lat,lon]}) => lat >= south && lat <= north && lon >= west && lon <= east) ?? null;
+}
 let clinics = [];
 let locationPoint;
 let loadFailed = false;
@@ -164,6 +181,14 @@ async function searchArea(bounds) {
   areaButton.disabled = true;
   mapStatus.textContent = "A pesquisar clínicas nesta zona…";
   try {
+    const local = await localPoints(bounds);
+    if (local !== null) {
+      if (areaCache.size >= 12) areaCache.delete(areaCache.keys().next().value);
+      areaCache.set(bounds, { at: Date.now(), places: local });
+      showArea(bounds, local);
+      return;
+    }
+    if (areaBounds() !== bounds) return;
     const query = `[out:json][timeout:10][bbox:${bounds}];(
       nwr["name"]["healthcare"~"^(physiotherapist|physiotherapy|physical_therapy)$",i];
       nwr["name"]["office"~"^(physiotherapist|physiotherapy)$",i];
@@ -172,7 +197,7 @@ async function searchArea(bounds) {
       nwr["amenity"~"^(clinic|doctors)$"]["name"~"fisioterap|physiotherap|fisiotherapy",i];
     );out center ${MAX_NEARBY};`;
     let data;
-    for (const host of ["overpass-api.de", "overpass.kumi.systems"]) {
+    for (const host of ["overpass.private.coffee"]) {
       if (areaBounds() !== bounds) break;
       try {
         const url = new URL(`https://${host}/api/interpreter`);
