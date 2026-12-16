@@ -38,12 +38,17 @@
 <link rel="stylesheet" href="/assets/home/percurso.css?v=2026.12.15.7">
 <link rel="stylesheet" href="/assets/home/acompanhamento.css?v=2026.12.15.7">
 <link rel="stylesheet" href="/assets/home/public.css?v=2026.12.15.7">
-<link rel="stylesheet" href="/assets/lia-actions-20261103.css"></head><body>
+<link rel="stylesheet" href="/assets/lia-actions-20261103.css"><style>
+a.btn[data-open-demo]{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
+a.btn[data-open-demo] span{pointer-events:none}
+#demo-opening{position:fixed;z-index:2147483646;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:15px 20px;border-radius:14px;background:#102842;color:white;box-shadow:0 6px 26px #10284233;font:500 15px/1.5 system-ui}
+#demo-opening a{display:block;color:white;text-decoration:underline}
+</style></head><body>
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="/aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
 <nav id="links"><a href="#produto">Funcionalidades</a><a href="#move">AQL Move</a><a href="#pricing">Preços</a><a href="#contacto">Contacto</a><a class="pin" href="/clinicas/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Encontrar clínicas</a><a class="lang" data-aql-language="es" lang="es" href="/es/">ES</a></nav>
-<a href="https://aqlapps.com/fisio/" class="login">Entrar</a><a class="btn" href="https://aqlapps.com/fisio/?mode=demo">Experimentar <span>↗</span></a>
+<a href="https://aqlapps.com/fisio/" class="login">Entrar</a><a class="btn" data-open-demo href="https://aqlapps.com/fisio/?mode=demo&entry=web-20261216" target="_self">Experimentar <span>↗</span></a>
 </div></header>
 <main>
 <section class="hero" id="demo"><div class="wrap split">
@@ -51,7 +56,7 @@
 <small>Software para fisioterapia</small>
 <h1>A sua clínica.<br><em>Tudo num só lugar.</em></h1>
 <p>Organize a agenda, registe cada consulta e acompanhe os exercícios dos seus utentes em casa.</p>
-<div class="actions"><a class="btn" href="https://aqlapps.com/fisio/?mode=demo">Experimentar agora <span>→</span></a><a href="https://calendly.com/alberto-moreira-aqlengineering/30min">Agendar demonstração ↗</a></div>
+<div class="actions"><a class="btn" data-open-demo href="https://aqlapps.com/fisio/?mode=demo&entry=web-20261216" target="_self">Experimentar agora <span>→</span></a><a href="https://calendly.com/alberto-moreira-aqlengineering/30min">Agendar demonstração ↗</a></div>
 <div class="note">Sem registo · Acesso imediato com dados de exemplo</div>
 <a class="price" href="#pricing">Desde <b>14,90 €/mês</b> + IVA nos primeiros 12 meses ↓</a>
 </div>
@@ -157,7 +162,7 @@
 <p>Confirme connosco as condições de ativação para o seu plano. Os créditos de SMS e WhatsApp são distintos dos créditos da LIA.</p>
 </div><div class="plan-conditions"><p>Pagamento anual fora da campanha: dois meses de oferta sobre os preços normais. Equivalente mensal: Gabinete 16,58 €, Clinic 33,25 €, Care 58,25 € e Intelligence 83,25 €, acrescidos de IVA. Pagamento do ano completo. Não acumulável com a campanha de adesão.</p><p>Módulos à sua escolha, em qualquer plano: faturação, exercícios e acompanhamento em casa, automações, LIA e AQL Move. Preços e condições mediante proposta; confirme as dependências e a disponibilidade de cada módulo.</p><p>Os planos Care e Intelligence agrupam módulos com condições mais vantajosas do que a contratação separada. Pode manter o seu plano e acrescentar apenas o que precisa.</p><p>Ao mudar de plano, deixa de pagar separadamente os módulos já incluídos no novo plano. Se outro plano ficar mais económico para a combinação escolhida, apresentamos essa alternativa antes da contratação.</p><p>Faturação própria e integrações externas são opções distintas. Confirme a modalidade disponível; uma integração pode exigir uma subscrição externa. A utilização de IA está sujeita aos créditos contratados. Todos os planos incluem 1024 MB por clínica para fotografias, documentos e vídeos próprios. Espaço adicional: +5 GB por 2,90 €/mês + IVA ou +10 GB por 4,90 €/mês + IVA, por período mensal e sem débito automático.</p><p><strong>Mais equipa, sem complicar.</strong> Profissional adicional: <b>+4,90 €/mês + IVA</b>. Utilizadores exclusivamente de receção ou administrativos gratuitos.</p><p>Utentes e registos clínicos ilimitados em todos os planos. Nos planos Care e Intelligence, contam para o acompanhamento remoto apenas os utentes que utilizam Home / Exercise no mês. Pack adicional de 100 ativos: <b>14,90 €/mês + IVA</b>.</p><p><strong>Comunicação à sua medida.</strong> Email incluído. Gabinete e Clinic: 500 créditos por mês. Care e Intelligence: 1 000 créditos por mês. Saldo partilhado entre SMS e WhatsApp integrado; packs adicionais disponíveis.</p></div><div id="enterprise" class="enterprise-card"><div><span class="eyebrow">LIGAR E ESCALAR</span><h3>AQL Enterprise</h3><p>Várias clínicas, um ecossistema. Multi-clínica, SSO, API, integrações específicas, ERP e faturação, equipamentos externos, dashboards personalizados, migração, SLA e suporte avançado.</p></div><div><strong>Sob consulta</strong><a href="#contact" class="plan-button primary">Falar sobre Enterprise <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><section class="unlimited-patients" aria-labelledby="communication-credit-prices" style="margin-top:24px;display:block;text-align:left"><h3 id="communication-credit-prices" style="margin:0 0 6px">Créditos adicionais de comunicações</h3><p>O mesmo saldo serve para SMS e WhatsApp integrado. Pode comprar créditos em Plano e consumos na aplicação.</p><dl style="display:flex;flex-wrap:wrap;gap:12px 28px;margin:10px 0"><div><dt>200 créditos</dt><dd style="margin:0"><strong>6,00 €</strong></dd></div><div><dt>500 créditos</dt><dd style="margin:0"><strong>13,50 €</strong></dd></div><div><dt>1 000 créditos</dt><dd style="margin:0"><strong>25,00 €</strong></dd></div></dl><p>Quantidade personalizada a partir de 201 créditos, a 0,030 € por crédito. O WhatsApp integrado usa 1 crédito por envio aceite. Um SMS pode usar vários créditos, conforme o tamanho e os caracteres.</p></section><p class="availability-note">As ilustrações do ecossistema representam também a evolução prevista do produto. Antes de aderir, confirme as integrações e modalidades necessárias para a sua clínica.</p></details>
 </section>
-<div id="contact"></div><section id="contacto"><h2>Experimente o AQL Fisio.</h2><div class="actions"><a class="btn" href="https://aqlapps.com/fisio/?mode=demo">Abrir demonstração →</a><a href="https://calendly.com/alberto-moreira-aqlengineering/30min">Agendar apresentação ↗</a></div></section>
+<div id="contact"></div><section id="contacto"><h2>Experimente o AQL Fisio.</h2><div class="actions"><a class="btn" data-open-demo href="https://aqlapps.com/fisio/?mode=demo&entry=web-20261216" target="_self">Abrir demonstração →</a><a href="https://calendly.com/alberto-moreira-aqlengineering/30min">Agendar apresentação ↗</a></div></section>
 <div id="lia-actions" class="action-demo"><details><summary>LIA Actions · Seguimento de consultas canceladas</summary>
  <div class="lia-action-shell lia-action-spotlight">
   <div class="lia-action-copy">
@@ -196,4 +201,22 @@ for(let i=0;i<43;i++){
  bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/42)*(55+42*Math.cos(i*2.7))+'%'
  document.querySelector('.wave').append(bar)
 }
-</script><script src="/assets/home/ditado.js?v=2026.12.15.7"></script><script src="/assets/home/percurso.js?v=2026.12.15.7"></script><script src="/assets/home/acompanhamento.js?v=2026.12.15.7"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-20261126.js"></script><script src="/assets/lia-actions-demo-20261103.js"></script><script src="/assets/home/public.js?v=2026.12.15.7"></script></body></html>
+</script><script src="/assets/home/ditado.js?v=2026.12.15.7"></script><script src="/assets/home/percurso.js?v=2026.12.15.7"></script><script src="/assets/home/acompanhamento.js?v=2026.12.15.7"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-20261126.js"></script><script src="/assets/lia-actions-demo-20261103.js"></script><script src="/assets/home/public.js?v=2026.12.15.7"></script><div id="demo-opening" role="status" hidden>A abrir a demo…<a href="https://aqlapps.com/fisio/?mode=demo" target="_blank" rel="noopener">Abrir noutro separador ↗</a></div>
+<script>
+(function(){
+ const notice=document.getElementById('demo-opening')
+ let timer
+ window.addEventListener('pageshow',()=>{notice.hidden=true})
+ window.addEventListener('click',event=>{
+  if(event.button!==0||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return
+  const link=event.target instanceof Element && event.target.closest('a[data-open-demo]')
+  if(!link)return
+  notice.hidden=false
+  clearTimeout(timer)
+  timer=setTimeout(()=>{notice.hidden=true},15000)
+  if(window.self!==window.top)return
+  event.preventDefault()
+  window.location.assign(link.href)
+ },true)
+})()
+</script></body></html>
