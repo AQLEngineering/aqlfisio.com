@@ -1,14 +1,11 @@
-// Timeline for a fictional example. Only the scripted phrases are read aloud.
-function createDictation(scene, progress, withVoice, finish) {
+// Silent visual timeline for a fictional example.
+function createDictation(scene, progress, finish) {
   const script = [["Dolor en la rodilla derecha, cinco sobre diez.", 3160], ["Y en la cara anterior del muslo derecho.", 2951], ["Flexión de rodilla hasta noventa grados.", 2823], ["Dificultad para levantarse de la silla.", 2869], ["Plan para casa. Marcha sentado.", 2962], ["Y sentarse y levantarse.", 2092]]
-  const audio = new Audio('/assets/home/ditado-es.mp3')
-  audio.preload='none'
-  const voice = document.querySelector('#voice')
   const review = 7500
   const exerciseHold = 2600
   const total = script.reduce((sum,[,ms])=>sum+ms,review+exerciseHold)
   let frame, last=0, step=0, elapsed=0, previous=0, running=false, disposed=false
-  let audible=withVoice, status='', position=0
+  let position=0
   scene.innerHTML = `
     <div class="record">
       <div class="head"><img src="/aql-fisio-mark.svg" alt="">LIA · Dictado clínico <span>Simulación</span></div>
@@ -52,20 +49,9 @@ function createDictation(scene, progress, withVoice, finish) {
     for(const [el,i,t] of features) el.classList.toggle('shown',step>i || (step===i && fraction>=t))
     bars.forEach((bar,i)=>bar.style.height=(20+75*Math.abs(Math.sin(elapsed*.008+i*1.41)*Math.cos(i*.47+elapsed*.002)))+'%')
   }
-  function updateButton(){
-    voice.textContent=audible?'Silenciar':status || 'Escuchar dictado'
-    voice.setAttribute('aria-pressed',String(audible))
-  }
-  function mute(message=''){
-    audio.pause()
-    audible=false
-    status=message
-    updateButton()
-  }
   function tick(now){
     if(disposed||!running)return
-    if(audible && !audio.ended) position=audio.currentTime*1000
-    else if(last) position+=Math.min(now-last,150)
+    if(last) position+=Math.min(now-last,150)
     last=now
     if(position>=total){finish();return}
     const limit=script[step]?.[1]||review
@@ -85,23 +71,16 @@ function createDictation(scene, progress, withVoice, finish) {
   function sync(play){
     if(play===running)return
     running=play
+    scene.classList.toggle('dictation-playing',play)
     last=0
-    if(play){
-      if(audible && !audio.ended) audio.play().catch(error=>{
-        if(!disposed && running && error.name!=='AbortError')mute('Volver a intentar')
-      })
-      frame=requestAnimationFrame(tick)
-    }else{
-      cancelAnimationFrame(frame)
-      audio.pause()
-    }
+    if(play) frame=requestAnimationFrame(tick)
+    else cancelAnimationFrame(frame)
   }
-  updateButton()
   render()
-  return {sync,mute,get audible(){return audible},destroy(){
+  return {sync,destroy(){
     disposed=true
     cancelAnimationFrame(frame)
-    audio.pause()
+    scene.classList.remove('dictation-playing')
     progress.style.removeProperty('transform')
     scene.replaceChildren()
   }}

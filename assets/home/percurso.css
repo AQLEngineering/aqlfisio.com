@@ -48,9 +48,6 @@
   .tools button{min-height:40px;min-width:32px;justify-content:center}
 }
 .tools [hidden],.record [hidden]{display:none}
-#voice{background:#dfedff;color:#123b7a;padding-inline:12px}
-#voice:before{content:'▶';font-size:.8em}
-#voice[aria-pressed=true]:before{content:'◼'}
 .scene.dictating{opacity:1;background:#eff6f8}
 .record{inset:0;background:radial-gradient(ellipse at 18% 55%,#fff,#e3f1f5)}
 .record *{position:static}
@@ -61,6 +58,12 @@
 .anatomy img{width:100%;height:100%}
 .anatomy i{position:absolute;border-radius:100%;background:#fb3766;border:.36cqw solid white;width:2.9cqw;height:2.9cqw;box-shadow:0 0 0 1.15cqw #ff2b6455,0 0 0 2cqw #ff2b641c;translate:-50% -50%;opacity:0;scale:.25;transition:.38s}
 .knee{left:39.5%;top:67%}.thigh{left:42%;top:57%}
+/* Keep the anatomical location fixed; animate only the expanding halo. */
+.anatomy i.shown::after{content:'';position:absolute;inset:-.36cqw;border-radius:50%;border:.3cqw solid #fb3766;opacity:0;animation:dictationPainPulse 1.65s ease-out infinite;animation-play-state:paused}
+.dictation-playing .anatomy i.shown::after{animation-play-state:running}
+@keyframes dictationPainPulse{0%{transform:scale(1);opacity:.72}75%,100%{transform:scale(2.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.anatomy i.shown::after{animation:none;opacity:0}.anatomy i{transition:none}}
+
 .record .paper{position:absolute;inset:10.4cqw 2cqw 2cqw 39cqw;border-radius:2cqw;background:white;box-shadow:0 .6cqw 2cqw #1744510c;overflow:hidden;padding:2.4cqw}
 .listening,.bars,.prescription,.soap div{display:flex;align-items:center;gap:1.3cqw}
 .listening{color:#123b7a;font-size:2.35cqw}

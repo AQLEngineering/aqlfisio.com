@@ -65,7 +65,7 @@
     return [[0,30,55],[.19,69,44,true],[.42,35,47],[.575,25,62,true],[.78,46,56]]
   }
 
-  let dictation, finished=false
+  let dictation, finished=false, holdDictation=false
   function sync() {
     const running = visible && !document.hidden && !paused
     dictation?.sync(running)
@@ -77,11 +77,11 @@
       (paused?'M5 2L18 10L5 18Z':'M4 3H8V17H4ZM12 3H16V17H12Z')+'"/></svg>'+(paused?'Reproducir':'Pausar')
   }
 
-  function select(index, sound=false) {
+  function select(index, hold=false) {
+    holdDictation = index===1 && hold
     finished=false
     dictation?.destroy()
     dictation = null
-    find('#voice').hidden = index !== 1
     scene.classList.toggle('dictating',index===1)
     active = index
     animations.forEach(a => { a.onfinish=null; a.cancel() })
@@ -92,11 +92,10 @@
     find('#guide').href = '/es/'+tabs[index].dataset.page+'/'
     find('#guide').textContent = 'Explorar '+labels[index]+' →'
     if(index===1){
-      dictation = createDictation(scene, tabs[index].querySelector('i'), sound, () => {
-        if(sound || reduced.matches || location.hash==='#ditado'){
+      dictation = createDictation(scene, tabs[index].querySelector('i'), () => {
+        if(holdDictation || reduced.matches || location.hash==='#ditado'){
           finished=true
           paused=true
-          dictation.mute()
           sync()
           return
         }
@@ -120,15 +119,11 @@
     sync()
   }
   tabs.forEach((tab,index)=>tab.onclick=()=>{if(finished)paused=reduced.matches;select(index)})
-  pause.onclick=()=>{paused=!paused;if(finished)select(1);else sync()}
-  find('#repeat').onclick=()=>{paused=false;select(active,dictation?.audible)}
-  find('#voice').onclick=()=>{
-    if(dictation?.audible) dictation.mute()
-    else { paused=false;select(1,true) }
-  }
+  pause.onclick=()=>{paused=!paused;if(finished)select(1,holdDictation);else sync()}
+  find('#repeat').onclick=()=>{paused=false;select(active,holdDictation)}
   find('#try-lia').onclick=event=>{
     event.preventDefault()
-    paused=false
+    paused=reduced.matches
     select(1,true)
     find('.stage').scrollIntoView({block:'center'})
   }
@@ -140,7 +135,7 @@
   }
   window.addEventListener('hashchange',showDictation)
   document.addEventListener('visibilitychange',sync)
-  reduced.addEventListener('change',()=>{paused=reduced.matches;select(active)})
+  reduced.addEventListener('change',()=>{paused=reduced.matches;select(active,holdDictation)})
   new IntersectionObserver(([entry])=>{
     visible=entry.intersectionRatio>=.3
     sync()
