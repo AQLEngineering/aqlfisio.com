@@ -30,12 +30,15 @@ for (const lang of ['', 'es/']) for (const width of [1440,390]) for (const mode 
   assert.match(await page.locator('#plano-intelligence').textContent(),/789 créditos LIA/)
   assert.match(await page.locator('#precos .comparison').textContent(),/789 créditos LIA/)
   assert.match(await page.locator('.catalog-assurance').textContent(),/custo|coste/)
+  const conditions = await page.locator('#conditions').textContent()
+  assert.doesNotMatch(conditions,/pagamento anual|pago anual|oferta anual|meses gratis|dois meses de oferta/i)
+  assert.doesNotMatch(conditions,/14,90 €|\+4,90 €|13,50 €|Até 250 utentes|Hasta 250 pacientes/i)
   assert.equal(await page.locator('.catalog-simulate a').getAttribute('href'),'https://aqlapps.com/fisio/?signup=1')
   assert.equal(await page.locator('#plano-clinic a').getAttribute('href'),'https://aqlapps.com/fisio/?signup=1&plan=clinic')
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());assert.equal(schema['@graph'].find(item=>item['@type']==='SoftwareApplication').offers[0].price,mode==='expired'?'20.00':'16.00')
   const fit=await page.locator('#precos').evaluate(el=>Array.from(el.querySelectorAll('.plans article')).every(x=>x.scrollWidth<=x.clientWidth+1))
   assert.ok(fit)
- } else {assert.match(await page.locator('#plano-gabinete strong').textContent(),/14,90/);assert.equal(await page.locator('.catalog-simulate').count(),0)}
+ } else {assert.match(await page.locator('#plano-gabinete strong').textContent(),/14,90/);assert.equal(await page.locator('.catalog-simulate').count(),0);assert.match(await page.locator('#conditions').textContent(),/Pagamento anual|Pago anual/)}
  await context.close()
  console.log('PASS',lang||'pt',width,mode)
 }

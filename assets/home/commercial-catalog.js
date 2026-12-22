@@ -82,6 +82,11 @@
       const list=compare[i].querySelector('ul')
       const last=[...list.querySelectorAll('li')].find(li=>/créditos mensa/i.test(li.textContent))
       if (last) last.remove()
+      // The public catalog does not declare remote-active patient quotas.
+      for (const li of list.querySelectorAll('li')) {
+        if (/^(Até|Hasta)\s+\d[\d. ]*\s+(utentes|pacientes) ativos?/i.test(li.textContent)) li.remove()
+        if (/^(Até|Hasta)\s+\d[\d. ]*\s+pacientes activos?/i.test(li.textContent)) li.remove()
+      }
       if (i===1) list.append(create('li',t('Aulas de grupo','Clases grupales')))
       list.append(create('li',credit(p)))
       list.append(create('li',lia(p)))
@@ -93,16 +98,25 @@
       if(p.promo){offer.description=promoInfo(p);offer.priceValidUntil=p.promoEnds}
     })
     for (const n of root.querySelectorAll('.campaign')) n.remove()
-    root.querySelector('h2').after(create('p',noExtra+' '+t('Utentes e acessos simultâneos sem limite.','Pacientes y accesos simultáneos sin límite.')+' '+t('Acresce IVA.','IVA no incluido.'),'catalog-assurance'))
+    root.querySelector('h2').after(create('p',t('Novas adesões: ','Nuevas altas: ')+noExtra+' '+t('Utentes e acessos simultâneos sem limite.','Pacientes y accesos simultáneos sin límite.')+' '+t('Acresce IVA.','IVA no incluido.'),'catalog-assurance'))
     const intro=create('div','','catalog-simulate')
     intro.append(create('p',t('Escolha um plano e ajuste os módulos ou crie uma configuração à medida. Veja o preço antes de decidir.','Elige un plan y ajusta los módulos o crea una configuración a medida. Consulta el precio antes de decidir.')),makeCTA(t('Simule o preço para a sua clínica','Simula el precio para tu clínica')+' →'))
     root.querySelector('.plans').after(intro)
-    details.querySelector('summary').after(create('p',newOnly+' '+t('Promoções aplicáveis às novas adesões mensais, nos prazos indicados em cada plano; não acumuláveis com a oferta anual.','Promociones aplicables a nuevas altas mensuales durante los plazos indicados en cada plan; no acumulables con la oferta anual.')))
+    details.querySelector('summary').after(create('p',newOnly+' '+t('Promoções aplicáveis às novas adesões mensais, nos prazos indicados em cada plano. A contratação é mensal.','Promociones aplicables a nuevas altas mensuales durante los plazos indicados en cada plan. La contratación es mensual.')))
     const ps=[...conditions.children]
-    ps[0].textContent=t('Pagamento anual fora da campanha: dois meses de oferta sobre os preços normais. Equivalente mensal: ','Pago anual fuera de campaña: dos meses gratis sobre las tarifas habituales. Equivalente mensual: ')+plans.map(p=>p.name+' '+money(Math.round(p.normalCents*10/12))).join(', ')+t(', acrescidos de IVA. Pagamento do ano completo. Não acumulável com a campanha de adesão.',', más IVA. Se paga el año completo. No acumulable con la campaña de alta.')
+    ps[0].textContent=t('Os preços apresentados são mensais, acrescidos de IVA. Consulte o valor final e as condições na aplicação antes de confirmar a adesão.','Los precios mostrados son mensuales, más IVA. Consulta el precio final y las condiciones en la aplicación antes de confirmar el alta.')
     ps[1].textContent=t('Módulos à sua escolha: faturação, aulas de grupo, exercícios e acompanhamento em casa, automações, LIA e AQL Move. Simule a configuração na aplicação; confirme a disponibilidade e dependências.','Módulos a tu elección: facturación, clases grupales, ejercicios y seguimiento en casa, automatizaciones, LIA y AQL Move. Simula la configuración en la aplicación; confirma la disponibilidad y los requisitos.')
+    ps[2].textContent=t('Compare os planos e os módulos à medida para encontrar a solução adequada à sua clínica.','Compara los planes y los módulos a medida para encontrar la solución adecuada para tu clínica.')
+    ps[3].textContent=t('Uma simulação não altera contratos existentes. Para alterar um plano em vigor, contacte a AQL Fisio. Confirme a proposta e as condições aplicáveis antes de contratar.','Una simulación no modifica los contratos existentes. Para modificar un plan en vigor, contacta con AQL Fisio. Confirma la propuesta y las condiciones aplicables antes de contratar.')
+    ps[4].textContent=t('Faturação própria e integrações externas são opções distintas. Confirme a modalidade e eventuais subscrições externas. A utilização de IA depende dos créditos contratados. Consulte as condições de armazenamento na aplicação.','La facturación propia y las integraciones externas son opciones distintas. Confirma la modalidad y las posibles suscripciones externas. El uso de IA depende de los créditos contratados. Consulta las condiciones de almacenamiento en la aplicación.')
     ps[5].textContent=noExtra+' '+newOnly
+    ps[6].textContent=t('Utentes e registos clínicos sem limite de quantidade. Consulte as condições de acompanhamento remoto na aplicação.','Pacientes e historiales clínicos sin límite de cantidad. Consulta las condiciones de seguimiento remoto en la aplicación.')
     ps[7].textContent=t('Comunicação à sua medida. Email incluído. Créditos mensais de comunicações: ','Comunícate a tu manera. Correo incluido. Créditos mensuales de comunicación: ')+plans.map(p=>p.name+' '+number(p.communications)).join(', ')+'. '+t('Saldo partilhado entre SMS e WhatsApp integrado; WhatsApp manual na aplicação instalada não consome créditos AQL. Créditos LIA separados.','Saldo compartido entre SMS y WhatsApp integrado; WhatsApp manual en la aplicación instalada no consume créditos AQL. Créditos LIA separados.')
+    const additional = root.querySelector('[aria-labelledby="communication-credit-prices"]')
+    if(additional){
+      const heading = additional.querySelector('h3')
+      additional.replaceChildren(heading,create('p',t('O mesmo saldo serve para SMS e WhatsApp integrado. Consulte os packs disponíveis e os preços em Planos e consumos na aplicação.','El mismo saldo sirve para SMS y WhatsApp integrado. Consulta los bonos disponibles y sus precios en Plan y consumos dentro de la aplicación.')),create('p',t('O WhatsApp integrado usa créditos; um SMS pode usar vários créditos, conforme o tamanho e os caracteres. Os créditos LIA são separados.','WhatsApp integrado consume créditos; un SMS puede consumir varios créditos según su longitud y caracteres. Los créditos LIA son independientes.')))
+    }
     old.replaceWith(root)
     const cheapest=plans.reduce((a,b)=>a.price<=b.price?a:b)
     hero.textContent='Desde '+money(cheapest.price)+'/'+unit+' + IVA'+(cheapest.promo?t(' nos primeiros ',' los primeros ')+cheapest.promoMonths+' meses':'')+' ↓'
