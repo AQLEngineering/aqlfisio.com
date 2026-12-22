@@ -1,0 +1,23 @@
+/* Scoped website consent and booking UI — shares the AQL blue palette. */
+.aql-consent-panel[hidden]{display:none!important}
+.aql-consent-panel{position:fixed;z-index:10000;bottom:16px;left:16px;max-width:min(440px,calc(100vw - 32px));padding:20px;box-sizing:border-box;background:#fff;color:#15233d;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 12px 48px #07172c30;font:14px/1.5 system-ui,sans-serif}
+.aql-consent-panel h2{margin:0 0 8px;font-size:18px;line-height:1.3;color:#15233d;letter-spacing:normal}
+.aql-consent-panel p{margin:0 0 8px;line-height:1.5;font-size:14px;color:#334155}
+.aql-consent-policy{display:inline-block;margin-bottom:12px;color:#1454af;text-decoration:underline}
+.aql-consent-actions{display:flex;gap:8px;flex-wrap:wrap}
+.aql-consent-button{flex:1 1 130px;min-height:44px;background:#1a56b3;color:#fff;border:1px solid #1a56b3;border-radius:9px;padding:10px 12px;font:600 14px/1.25 system-ui,sans-serif;cursor:pointer}
+.aql-consent-button:hover{background:#15458c}
+.aql-consent-preferences,.aql-booking-preferences{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0;font:inherit;line-height:1.5}
+.aql-consent-preferences{margin:.25rem .25rem .25rem .35rem}
+.aql-consent-button:focus-visible,.aql-consent-preferences:focus-visible,.aql-consent-policy:focus-visible,.aql-booking-close:focus-visible,.aql-booking-preferences:focus-visible,.aql-booking-fallback:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.aql-booking-dialog{max-width:min(860px,calc(100vw - 24px));width:860px;max-height:calc(100dvh - 24px);margin:auto;padding:20px;border:0;border-radius:18px;box-shadow:0 16px 70px #0005;background:white;color:#17233a;box-sizing:border-box;overflow:auto;font:14px/1.5 system-ui,sans-serif}
+.aql-booking-dialog::backdrop{background:#07172c99}
+.aql-booking-header{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.aql-booking-header h2{font-size:21px;color:#15233d;margin:0;font-weight:600;letter-spacing:normal}
+.aql-booking-close{min-height:40px;padding:7px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#15233d;font:600 14px system-ui,sans-serif;cursor:pointer}
+.aql-booking-description,.aql-booking-status{font:14px/1.45 system-ui,sans-serif;color:#334155;margin:8px 0}
+.aql-booking-calendar{min-width:0;width:100%;height:min(640px,calc(100dvh - 205px));min-height:350px;overflow:auto}
+.aql-booking-calendar iframe{width:100%;height:100%;border:0}
+.aql-booking-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:#1454af}
+.aql-booking-footer a{color:#1454af;text-decoration:underline}
+@media(max-width:600px){.aql-consent-panel{bottom:8px;left:8px;right:8px;max-width:none;padding:15px}.aql-booking-dialog{padding:12px;max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);border-radius:12px}.aql-booking-calendar{height:calc(100dvh - 208px);min-height:320px}.aql-booking-header h2{font-size:18px}}
