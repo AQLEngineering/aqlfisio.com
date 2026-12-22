@@ -12,16 +12,17 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address()
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})})
 const ids=['gabinete','clinic','care','intelligence'],names=['Gabinete','Clinic','Care','Intelligence']
 const plans=ids.map((id,i)=>({id,name:names[i],normalCents:2000+1000*i,promoCents:1600+1000*i,promoStarts:'2000-01-01',promoEnds:'2099-12-31',promoMonths:7,communications:123+i*125,lia:i===3?789:0}))
-for (const lang of ['', 'es/']) for (const width of [1440,390]) for (const mode of ['published','preview','404','malformed','expired']){
+for (const lang of ['', 'es/']) for (const width of [1440,390]) for (const mode of ['published','preview','404','malformed','expired','app-old','app-404','app-invalid','app-future']){
  const context=await browser.newContext({viewport:{width,height:900},locale:lang?'es-ES':'pt-PT'})
  const page=await context.newPage()
  const urls=[]
- await page.route('**/functions/v1/fisio-commercial-catalog/*',r=>{urls.push(r.request().url());return r.fulfill({status:mode==='404'?404:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({mode:['expired','malformed'].includes(mode)?'published':mode,catalog:{revision:'synthetic-fixture',plans:mode==='malformed'?[]:mode==='expired'?plans.map(p=>({...p,promoEnds:'2001-01-01'})):plans}})})})
+ await page.route('https://aqlapps.com/version.json',r=>r.fulfill({status:mode==='app-404'?404:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({apps:{fisio:mode==='app-old'?'1.15.574':mode==='app-invalid'?'1.15.575-beta':mode==='app-future'?'1.16.0':'1.15.575'}})}))
+ await page.route('**/functions/v1/fisio-commercial-catalog/*',r=>{urls.push(r.request().url());return r.fulfill({status:mode==='404'?404:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({mode:['expired','malformed','app-old','app-404','app-invalid','app-future'].includes(mode)?'published':mode,catalog:{revision:'synthetic-fixture',plans:mode==='malformed'?[]:mode==='expired'?plans.map(p=>({...p,promoEnds:'2001-01-01'})):plans}})})})
  await page.goto('http://127.0.0.1:'+port+'/'+lang,{waitUntil:'domcontentloaded'})
  await page.waitForFunction(()=>document.querySelector('.plans article'))
  await page.waitForTimeout(300)
  assert.equal(urls.length,1);assert.ok(urls[0].endsWith('/catalog'))
- const active=['published','expired'].includes(mode)
+ const active=['published','expired','app-future'].includes(mode)
  assert.equal(await page.locator('html').getAttribute('data-commercial-catalog-revision'),active?'synthetic-fixture':null)
  if(active){
   const first=await page.locator('#plano-gabinete strong').textContent()
@@ -44,6 +45,7 @@ for (const lang of ['', 'es/']) for (const width of [1440,390]) for (const mode 
 }
 for(const lang of ['', 'es/']){
  const page=await browser.newPage()
+ await page.route('https://aqlapps.com/version.json',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({apps:{fisio:'1.15.575'}})}))
  await page.route('**/functions/v1/fisio-commercial-catalog/*',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({mode:'published',catalog:{revision:'synthetic-fixture',plans}})}))
  await page.goto('http://127.0.0.1:'+port+'/'+lang+'agenda-clinica/',{waitUntil:'domcontentloaded'})
  await page.waitForFunction(()=>document.documentElement.dataset.commercialCatalogRevision)

@@ -1,6 +1,18 @@
 /* Only the public, activated catalog is used. Static HTML is the existing fallback. */
 (() => {
   const endpoint = 'https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/fisio-commercial-catalog/catalog'
+  const appVersionEndpoint = 'https://aqlapps.com/version.json'
+  const minimumAppVersion = [1,15,575]
+  function appReady(payload) {
+    const version=payload?.apps?.fisio
+    if(typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) return false
+    const parts=version.split('.').map(Number)
+    if(parts.some(v=>!Number.isSafeInteger(v))) return false
+    for(let i=0;i<minimumAppVersion.length;i++){
+      if(parts[i]!==minimumAppVersion[i]) return parts[i]>minimumAppVersion[i]
+    }
+    return true
+  }
   const ids = ['gabinete', 'clinic', 'care', 'intelligence']
   const es = document.documentElement.lang === 'es-ES'
   const locale = es ? 'es-ES' : 'pt-PT'
@@ -137,6 +149,10 @@
       if(!response.ok) return
       const catalog=validate(await response.json())
       if(!catalog) return
+      // Do not display the new commercial offer until its checkout is live.
+      // Public Pages may serve an old manifest briefly; fail closed until it catches up.
+      const appVersion=await fetch(appVersionEndpoint,{cache:'no-store',signal:AbortSignal.timeout(6000)})
+      if(!appVersion.ok || !appReady(await appVersion.json())) return
       const plans=catalog.plans.map(p=>display(p,today()))
       renderHome(catalog,plans)
       renderNotes(plans)
