@@ -9,6 +9,7 @@
   reveal()
   const expiry=Date.UTC(2027,0,1)
   function checkCampaign(){
+    if(document.documentElement.dataset.commercialCatalogRevision)return
     const delay=expiry-Date.now()
     if(delay>0){setTimeout(checkCampaign,Math.min(delay,2147483647));return}
     const plans=document.querySelectorAll('.plans article')

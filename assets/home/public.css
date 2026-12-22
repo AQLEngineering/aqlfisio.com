@@ -55,3 +55,14 @@ footer.wrap>div:first-child{color:#123b7a;font-size:15px}
 .plans .buy{position:absolute;bottom:22px;left:1.8vw}
 @media(max-width:1100px){.plans .buy{left:24px}}
 #conditions li svg{display:none}
+
+/* Commercial catalog layout only after successful published revision. */
+[data-commercial-catalog-revision] #precos .plans article{display:flex;flex-direction:column;position:relative;padding-bottom:24px}
+[data-commercial-catalog-revision] #precos .plans .buy{position:static;margin-top:auto;padding-top:16px}
+[data-commercial-catalog-revision] #precos .catalog-promo-note{font-size:13px;line-height:1.45;color:#546879;overflow-wrap:anywhere}
+[data-commercial-catalog-revision] #precos .catalog-feature{font-size:14px;line-height:1.5;margin:3px 0}
+[data-commercial-catalog-revision] #precos .catalog-credit{font-size:13px;line-height:1.5;font-weight:600;color:#071b46;margin:8px 0 0}
+[data-commercial-catalog-revision] #precos .catalog-simulate{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;margin:0 0 24px;border:1px solid #d5e5f4;border-radius:16px;background:#f4f8ff}
+[data-commercial-catalog-revision] #precos .catalog-simulate p{margin:0;flex:1 1 270px}
+[data-commercial-catalog-revision] #precos .catalog-simulate .buy{padding:10px 14px;white-space:normal;margin:0;border-radius:10px;background:#071b46;color:white}
+[data-commercial-catalog-revision] #precos .catalog-comparison-price{font-weight:700;margin-bottom:4px}
