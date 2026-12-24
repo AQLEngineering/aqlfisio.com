@@ -1,0 +1,123 @@
+name: Local dictation manual workflow website QA (no deploy)
+on:
+  push:
+    branches:
+      - prepare/qa-ditado-local-release-site-20261224
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Validate published entrypoints locally
+        run: |
+          mkdir -p qa-hero-screens
+          python3 -m http.server 8769 --bind 127.0.0.1 >/tmp/hero-http.log 2>&1 &
+          cat > qa-hero.cjs <<'EOF'
+          const { chromium }=require('playwright');
+          const assert=require('node:assert/strict');
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          (async()=>{
+            const browser=await chromium.launch();
+            const results=[];
+            let failures=[];
+            for(const [lang,path] of [['pt','/'],['es','/es/']]){
+              for(const width of [1440,768,390,320]){
+                const p=await browser.newPage({viewport:{width,height:900}});
+                await p.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8769'?r.continue():r.abort());
+                await p.goto('http://127.0.0.1:8769'+path,{waitUntil:'load'});
+                await p.locator('.hero-vortex.vortex-ready').waitFor();
+                await p.evaluate(()=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=10200}));
+                const details=await p.evaluate(()=>{
+                  const cards=[...document.querySelectorAll('.feature-card')];
+                  return {count:cards.length,cards:cards.map(c=>({name:c.querySelector('strong').textContent,clientH:c.clientHeight,scrollH:c.scrollHeight,clientW:c.clientWidth,scrollW:c.scrollWidth,opacity:Number(getComputedStyle(c).opacity),box:c.getBoundingClientRect().toJSON()})),width:document.documentElement.scrollWidth,viewport:innerWidth};
+                });
+                await p.locator('.hero').screenshot({path:'qa-hero-screens/'+lang+'-'+width+'.png',animations:'allow'});
+                const issues=details.cards.filter(c=>c.opacity<.99||c.scrollH>c.clientH+2||c.scrollW>c.clientW+2||c.box.left< -2||c.box.right>width+2).map(c=>c.name);
+                if(details.count!==10||issues.length)failures.push({lang,width,count:details.count,issues});
+                const pilot=await p.locator('.feature-card').filter({hasText:lang==='pt'?'Ditado clínico':'Dictado clínico'}).locator('b').textContent();
+                if(pilot!==(lang==='pt'?'Voz no dispositivo':'Voz en el dispositivo'))failures.push({lang,width,pilot});
+                results.push({lang,width,...details,issues,pilot});
+                await p.close();
+              }
+              for(const width of [1440,390,320]){
+                const p=await browser.newPage({viewport:{width,height:900}});
+                await p.addInitScript(()=>{window.micAttempts=0;if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.micAttempts++;return Promise.reject(new Error('QA blocked microphone'));}});
+                await p.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8769'?r.continue():r.abort());
+                await p.goto('http://127.0.0.1:8769'+path,{waitUntil:'load'});
+                const summary=await p.locator('#lia').textContent();
+                const micCopy=lang==='pt'?'Sem necessidade de gravar a consulta inteira':'No necesitas grabar toda la consulta';
+                const status=lang==='pt'?'dispositivos compatíveis':'dispositivos compatibles';
+                if(!summary.includes(status)||/piloto/i.test(summary))failures.push({lang,width,status:'wrong homepage availability'});
+                if(!summary.includes(micCopy))failures.push({lang,width,copy:'missing home position'});
+                await p.locator('#lia').screenshot({path:'qa-hero-screens/'+lang+'-home-summary-'+width+'.png'});
+                await p.locator('#try-lia').click();
+                if(await p.evaluate(()=>window.micAttempts)!==0)failures.push({lang,width,mic:'home visual demo requested access'});
+                if(width===1440){
+                  await p.locator('.record .listening b').waitFor();
+                  await p.waitForTimeout(3000);
+                  const stage1=await p.evaluate(()=>({dots:document.querySelectorAll('.anatomy .shown').length,exercise:document.querySelectorAll('.prescription .shown').length,soap:document.querySelectorAll('.soap.shown').length,text:document.querySelector('.lines').textContent}));
+                  if(stage1.dots||stage1.exercise||stage1.soap||!stage1.text.trim())failures.push({lang,stage1});
+                  await p.locator('.stage').screenshot({path:'qa-hero-screens/'+lang+'-local-transcription.png'});
+                  await p.locator('.soap.shown').waitFor({state:'attached',timeout:35000});
+                  const stage2=await p.evaluate(()=>({dots:document.querySelectorAll('.anatomy .shown').length,exercise:document.querySelectorAll('.prescription .shown').length,soap:document.querySelector('.soap small').textContent,label:document.querySelector('.listening b').textContent}));
+                  if(stage2.dots!==2||stage2.exercise!==2||!/manual/.test(stage2.soap)||!/manual/.test(stage2.label))failures.push({lang,stage2});
+                  await p.locator('.stage').screenshot({path:'qa-hero-screens/'+lang+'-manual-review.png'});
+                  results.push({lang,stage1,stage2});
+                }
+                for(const suffix of [lang==='pt'?'ditado-clinico/':'dictado-clinico/','lia/']){
+                  const destination=path+suffix;
+                  const response=await p.goto('http://127.0.0.1:8769'+destination,{waitUntil:'load'});
+                  if(!response.ok())failures.push({lang,width,path:destination,status:response.status()});
+                  const text=await p.locator('main').textContent();
+                  if(lang==='pt'?!text.includes('SOAP'):!text.includes('SOAP'))failures.push({lang,width,path:destination,copy:'missing draft'});
+                  if(/Dite a sessão|Dicta la sesión/.test(text))failures.push({lang,width,path:destination,copy:'obsolete statement'});
+                  if(!text.includes(status)||/piloto/i.test(text))failures.push({lang,width,path:destination,status:'wrong availability'});
+                  const metadata=await p.locator('meta[name=description]').getAttribute('content');
+                  const ogDescription=await p.locator('meta[property="og:description"]').getAttribute('content');
+                  if(!/local/i.test(metadata)||!/local/i.test(ogDescription)||/piloto/i.test(metadata)||/piloto/i.test(ogDescription))failures.push({lang,width,path:destination,metadata,ogDescription});
+                  if(suffix.includes('ditado')||suffix.includes('dictado')){
+                    const img=await p.locator('.ditado-hero-visual img').evaluate(i=>({complete:i.complete,w:i.naturalWidth,h:i.naturalHeight,box:i.getBoundingClientRect().toJSON(),alt:i.alt}));
+                    const caption=await p.locator('.ditado-hero-visual figcaption').textContent();
+                    const og=await p.locator('meta[property="og:image"]').getAttribute('content');
+                    if(!img.complete||img.w!==1448||img.h!==1086||!img.alt||img.box.width<=0||img.box.left< -2||img.box.right>width+2||Math.abs(img.box.width/img.box.height-4/3)>.02||!caption.includes(lang==='pt'?'não é uma captura':'no es una captura')||!og.endsWith('/ditado-clinico-hero.webp'))failures.push({lang,width,img,caption,og});
+                    await p.locator('.detail .story').screenshot({path:'qa-hero-screens/'+lang+'-ditado-hero-'+width+'.png'});
+                    const demo=await p.locator('.detail .actions .btn').getAttribute('href');
+                    if(demo!==path+'#ditado')failures.push({lang,width,demo});
+                    results.push({lang,width,illustration:img,caption,og,demo});
+                  }
+                  const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+                  if(overflow)failures.push({lang,width,path:destination,overflow});
+                  await p.locator('main').screenshot({path:'qa-hero-screens/'+lang+'-'+suffix.replace('/','')+'-'+width+'.png'});
+                }
+                await p.close();
+              }
+              const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
+              await p.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8769'?r.continue():r.abort());
+              await p.goto('http://127.0.0.1:8769'+path,{waitUntil:'load'});
+              const reduced=await p.evaluate(()=>({scene:getComputedStyle(document.querySelector('.feature-scene')).display,controls:getComputedStyle(document.querySelector('.vortex-control')).display,ready:document.querySelector('.hero-vortex').classList.contains('vortex-ready')}));
+              if(reduced.scene!=='none'||reduced.controls!=='none'||reduced.ready)failures.push({lang,reduced});
+              await p.locator('.hero').screenshot({path:'qa-hero-screens/'+lang+'-reduced.png'});
+              results.push({lang,reduced});await p.close();
+            }
+            require('fs').writeFileSync('qa-hero-screens/results.json',JSON.stringify({results,failures},null,2));
+            console.log(JSON.stringify({summary:results.map(({lang,width,issues,reduced})=>({lang,width,issues,reduced})),failures},null,2));
+            await browser.close();
+            assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node qa-hero.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-lia-public-preview-screens
+          path: qa-hero-screens/
+          retention-days: 2
