@@ -15,14 +15,14 @@ function createDictation(scene, progress, finish) {
   let position=0
   scene.innerHTML = `
     <div class="record">
-      <div class="head"><img src="/aql-fisio-mark.svg" alt="">LIA · Ditado clínico <span>Simulação</span></div>
+      <div class="head"><img src="/aql-fisio-mark.svg" alt="">LIA · Ditado clínico <span>Exemplo visual</span></div>
       <div class="anatomy"><img src="/assets/home/corpo.webp" alt=""><i class="knee"></i><i class="thigh"></i></div>
       <div class="paper">
         <div class="listening"><div class="bars"></div><b>A transcrever</b></div>
         <div class="lines"></div>
         <div class="prescription"><div><i></i>Marcha sentado</div><div><i></i>Sentar e levantar</div></div>
         <div class="soap">
-          <strong>Nota SOAP</strong><small>Para validação clínica</small>
+          <strong>Nota SOAP</strong><small>Preenchimento manual · confirmar</small>
           <div><b>S</b>Dor no joelho direito (5/10) e na face anterior da coxa direita.</div>
           <div><b>O</b>Flexão do joelho até 90°.</div>
           <div><b>A</b>Dificuldade ao levantar da cadeira.</div>
@@ -39,8 +39,8 @@ function createDictation(scene, progress, finish) {
     return line
   })
   const features=[
-    ['.knee',0,.52],['.thigh',1,.84],['.prescription div:first-child',4,.85],
-    ['.prescription div:last-child',5,.7],['.soap',6,0]
+    ['.knee',6,.15],['.thigh',6,.22],['.prescription div:first-child',6,.30],
+    ['.prescription div:last-child',6,.38],['.soap',6,.58]
   ].map(([selector,...time])=>[get(selector),...time])
   function render(){
     const fraction=step===script.length ? elapsed/review : Math.min(1,elapsed/Math.max(1,script[step][1]-400))
@@ -68,8 +68,8 @@ function createDictation(scene, progress, finish) {
       if(step===script.length) previous+=exerciseHold
     }
     elapsed=position-previous
-    if(position>=total-review-exerciseHold){
-      get('.listening b').textContent='Exercícios identificados'
+    if(step===script.length){
+      get('.listening b').textContent='Revisão e registo manual'
       get('.bars').hidden=true
     }
     render()
