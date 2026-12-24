@@ -1,81 +1,50 @@
+// Actual captured screens from the public, fictitious agenda demo. This is a visual example, not an app session.
 (() => {
- const find = selector => document.querySelector(selector);
- const scene=find('.scene'), pause=find('#pause'), repeat=find('#repeat'), button=find('#features button');
- if(!scene||!pause||!repeat||!button)return;
- const lang=document.documentElement.lang.startsWith('es')?'es':'pt', reduced=matchMedia('(prefers-reduced-motion: reduce)'), duration=9000;
- let paused=reduced.matches, visible=false, animations=[];
- const line=document.createElement('i');button.append(line);
-   // All tracks share a clock so that pause, resume and offscreen playback stay aligned.
-  function track(target, frames) {
-    const element = typeof target === 'string' ? scene.querySelector(target) : target
-    const animation = element.animate(frames.map(([offset, props, easing]) => ({
-      offset, ...props, easing: easing || 'cubic-bezier(.33,0,.16,1)'
-    })), {duration, fill:'both'})
-    animation.pause()
-    animations.push(animation)
-    return animation
+  const shot=document.querySelector('#shot'), stage=document.querySelector('.stage'), button=document.querySelector('#features button'), pause=document.querySelector('#pause'), repeat=document.querySelector('#repeat'), label=document.querySelector('#agenda-view-label');
+  if(!shot||!stage||!button||!pause||!repeat||!label)return;
+  const es=document.documentElement.lang.startsWith('es'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const initial=shot.getAttribute('src'), grouped=shot.dataset.groupedFrame;
+  if(!initial||!grouped){pause.hidden=true;repeat.hidden=true;return;}
+  const frames=[initial,grouped], names=es?['Vista diaria por profesional','Agrupada por terapia']:['Vista diária por profissional','Agrupada por terapia'];
+  const line=document.createElement('i');button.append(line);
+  const duration=10000;
+  let index=0,position=0,last=0,raf=0,paused=reduced.matches,visible=false,ready=false,loading=null;
+  function show(i){
+    if(i===index&&shot.getAttribute('src')===frames[i])return;
+    index=i;shot.src=frames[i];shot.alt=names[i];stage.dataset.agendaPhase=['day','grouped'][i];
+    label.textContent=names[i]+' · '+(es?'Datos ficticios':'Dados fictícios');
   }
-  function show(target, start, end=.955) {
-    track(target, [[0,{opacity:0}], [start,{opacity:0,translate:'0 1.3cqw'}],
-      [start+.045,{opacity:1,translate:'0 0'}], [end,{opacity:1}], [Math.min(end+.045,1),{opacity:0}], [1,{opacity:0}]])
+  function controls(){
+    const text=paused?(es?'Reproducir':'Reproduzir'):'Pausar';
+    pause.textContent=text;pause.setAttribute('aria-label',text);
   }
-  function cursor(points) {
-    const frames = []
-    points.forEach(([at,x,y,click]) => {
-      frames.push([at,{left:x+'%',top:y+'%',scale:1}])
-      if (!click) return
-      frames.push([at+.012,{scale:.77}],[at+.035,{scale:1,left:x+'%',top:y+'%'}])
-      const ring = document.createElement('div')
-      ring.className = 'ripple'
-      ring.style.cssText = 'left:'+x+'%;top:'+y+'%;margin:-4cqw'
-      scene.append(ring)
-      track(ring, [[0,{opacity:0}],[at-.001,{opacity:0,scale:.1}],[at,{opacity:1,scale:.1}],[at+.07,{opacity:0,scale:1.2}],[1,{opacity:0}]])
-    })
-    track('.pointer',frames)
-    track('.pointer',[[0,{opacity:0}],[.05,{opacity:1}],[.73,{opacity:1}],[.8,{opacity:0}],[1,{opacity:0}]])
+  function sync(){
+    controls();
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;last=0;
+    if(ready&&visible&&!document.hidden&&!paused)raf=requestAnimationFrame(tick);
   }
-
- function agenda() {
-    scene.innerHTML = '<div class="slot">+</div><div class="visit">INÊS SILVA<span>12:10 · Gab. 1</span></div>'+
-      '<div class="panel booking"><strong>Nova marcação</strong><div class="label">Utente</div><div class="field"><span class="typed">Inês Silva</span></div>'+
-      '<div class="label">Fisioterapia · Afonso Pereira</div><div class="field">9 dez · 12:10 – 13:00</div><div class="submit">Marcar consulta</div></div>'
-    show('.slot',.06,.22)
-    show('.booking',.21,.69)
-    show('.visit',.71)
-    track('.typed',[[0,{opacity:0}],[.33,{opacity:1,clipPath:'inset(0 100% 0 0)'},'steps(10)'],[.51,{clipPath:'inset(0 0% 0 0)'}]])
-    return [[0,65,35],[.19,34,60,true],[.32,54,38],[.52,59,38],[.665,67,67,true],[.82,37,61]]
+  function tick(now){
+    if(last)position=(position+Math.min(now-last,160))%duration;
+    last=now;line.style.transform='scaleX('+(position/duration)+')';
+    show(position<4500?0:1);
+    raf=requestAnimationFrame(tick);
   }
- function agendaEs() {
-    scene.innerHTML = '<div class="slot">+</div><div class="visit">INÊS SILVA<span>12:10 · Gab. 1</span></div>'+
-      '<div class="panel booking"><strong>Nueva cita</strong><div class="label">Paciente</div><div class="field"><span class="typed">Inês Silva</span></div>'+
-      '<div class="label">Fisioterapia · Afonso Pereira</div><div class="field">9 dic · 12:10 – 13:00</div><div class="submit">Reservar cita</div></div>'
-    show('.slot',.06,.22)
-    show('.booking',.21,.69)
-    show('.visit',.71)
-    track('.typed',[[0,{opacity:0}],[.33,{opacity:1,clipPath:'inset(0 100% 0 0)'},'steps(10)'],[.51,{clipPath:'inset(0 0% 0 0)'}]])
-    return [[0,65,35],[.19,34,60,true],[.32,54,38],[.52,59,38],[.665,67,67,true],[.82,37,61]]
+  function prepare(){
+    if(loading)return loading;
+    loading=new Promise((resolve,reject)=>{
+      const img=new Image();img.onload=()=>resolve();img.onerror=reject;img.src=grouped;
+    }).then(()=>{ready=true;sync();}).catch(()=>{paused=true;controls();pause.hidden=true;repeat.hidden=true;});
+    return loading;
   }
- function sync(){
-   const running=visible&&!document.hidden&&!paused;
-   for(const a of animations){if(running&&a.playState==='paused')a.play();else if(!running&&a.playState==='running')a.pause();}
-   pause.textContent=paused?(lang==='es'?'Reproducir':'Reproduzir'):(lang==='es'?'Pausar':'Pausar');
- }
- function select(){
-   for(const a of animations){a.onfinish=null;a.cancel();}
-   animations=[];
-   const path=lang==='es'?agendaEs():agenda();
-   scene.insertAdjacentHTML('beforeend','<div class="toast"><b>✓</b>'+(lang==='es'?'Cita reservada · 12:10':'Consulta marcada · 12:10')+'</div><svg class="pointer" viewBox="0 0 32 40"><path fill="#10223d" stroke="white" stroke-width="2" d="M2 2L28 21L17 22L17 38L11 25L3 33Z"/></svg>');
-   cursor(path);show('.toast',.755);
-   track(scene,[[0,{opacity:0}],[.045,{opacity:1}],[.95,{opacity:1}],[1,{opacity:0}]]);
-   const clock=track(line,[[0,{transform:'scaleX(0)'},'linear'],[1,{transform:'scaleX(1)'}]]);
-   clock.onfinish=()=>{if(reduced.matches)paused=true;select();};
-   sync();
- }
- button.onclick=()=>{paused=reduced.matches;select();};
- pause.onclick=()=>{paused=!paused;sync();};
- repeat.onclick=()=>{paused=false;select();};
- document.addEventListener('visibilitychange',sync);
- reduced.addEventListener('change',()=>{paused=reduced.matches;select();});
- new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;sync();},{threshold:[0,.3]}).observe(find('.stage'));
- select();
+  function restart(play){
+    position=0;line.style.transform='scaleX(0)';show(0);paused=!play;prepare();sync();
+  }
+  button.addEventListener('click',()=>restart(!reduced.matches));
+  pause.addEventListener('click',()=>{paused=!paused;prepare();sync();});
+  repeat.addEventListener('click',()=>restart(true));
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',()=>restart(!reduced.matches));
+  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;if(visible&&!reduced.matches)prepare();sync();},{threshold:[0,.3]}).observe(stage);
+  stage.dataset.agendaPhase='day';shot.alt=names[0];controls();
 })();
