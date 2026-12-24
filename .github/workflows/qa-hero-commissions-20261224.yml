@@ -1,0 +1,95 @@
+name: Two hero feature pages layout QA (no deploy)
+on:
+  push:
+    branches: [prepare/qa-hero-commissions-20261224]
+permissions: { contents: read }
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check assets/home/hero-vortex.js
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify fixed footprint, sequential cards, keyboard controls and responsive layout
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/aql-site-old qa-feature-pages
+          git archive 1065d76f9117b01ac4faab2f4c1c914f8df4cd6e | tar -x -C /tmp/aql-site-old
+          python3 -m http.server 8769 --bind 127.0.0.1 >/tmp/cards-http.log 2>&1 &
+          python3 -m http.server 8770 --bind 127.0.0.1 --directory /tmp/aql-site-old >/tmp/old-http.log 2>&1 &
+          cat > qa-feature.cjs <<'EOF'
+          const {chromium,devices}=require('playwright');
+          const fs=require('node:fs');const assert=require('node:assert/strict');
+          const canonical='https://aqlapps.com/fisio/?mode=demo',booking='https://calendly.com/alberto-moreira-aqlengineering/30min';
+          (async()=>{
+            const browser=await chromium.launch(),results=[],failures=[];
+            const rectQuery=()=>{const r=s=>{const el=document.querySelector(s),b=el.getBoundingClientRect(),style=getComputedStyle(el);return {x:b.x,y:b.y,w:b.width,h:b.height,offsetW:el.offsetWidth,offsetH:el.offsetHeight,opacity:style.opacity,visibility:style.visibility,display:style.display,naturalW:el.naturalWidth||null,naturalH:el.naturalHeight||null};};const cards=[...document.querySelectorAll('.feature-card')].map(c=>{const b=c.getBoundingClientRect(),s=getComputedStyle(c);return {name:c.querySelector('strong').textContent,page:c.dataset.featurePage||'1',opacity:Number(s.opacity),visibility:s.visibility,box:{x:b.x,y:b.y,w:b.width,h:b.height},offsetW:c.offsetWidth,offsetH:c.offsetHeight,scrollW:c.scrollWidth,clientW:c.clientWidth,scrollH:c.scrollHeight,clientH:c.clientHeight,font:getComputedStyle(c.querySelector('strong')).fontSize,sub:c.querySelector('b').textContent};});return {hero:r('.hero'),img:r('.hero .device-scene img.screen'),phone:r('.hero .device-scene .phone'),testimonial:r('#experiencia-cliente'),scene:r('.feature-scene'),control:r('.vortex-control'),cards,scrollW:document.documentElement.scrollWidth,version:document.querySelector('meta[name=aql-website-version]')?.content,links:[...document.querySelectorAll('.hero [data-open-demo]')].map(e=>({href:e.href,visible:!!e.getClientRects().length})),play:[...document.querySelectorAll('.hero [data-clinic-android]')].map(e=>({href:e.href,visible:!!e.getClientRects().length})),booking:[...document.querySelectorAll('.hero a[href*="calendly.com"]')].map(e=>e.href)}};
+            const visible=v=>v.cards.filter(c=>c.opacity>.99&&c.visibility!=='hidden'&&c.offsetW>0&&c.offsetH>0);
+            function checkCards(v,group,lang,width,height,t){
+              const cards=visible(v);if(cards.length!==(9)||cards.some(c=>c.page!==group||c.scrollW>c.clientW+2||c.scrollH>c.clientH+2||c.box.x< -2||c.box.x+c.box.w>width+2||c.box.y<v.hero.y-2||c.box.y+c.box.h>v.hero.y+v.hero.h+2))failures.push({lang,width,height,t,group,cards,hero:v.hero});
+              if(group==='2'&&(!cards.some(c=>c.name==='Google Calendar')||!cards.some(c=>c.name==='LIA WhatsApp'&&/teste|pruebas/i.test(c.sub))||!cards.some(c=>/Integra/.test(c.name))||!cards.some(c=>/Marcações online|Citas online/.test(c.name))||!cards.some(c=>/Portal/.test(c.name))||!cards.some(c=>/Packs|Bonos/.test(c.name))||!cards.some(c=>/Salas e lista de espera|Salas y lista de espera/.test(c.name))||!cards.some(c=>/Comissões dos profissionais|Comisiones profesionales/.test(c.name))||!cards.some(c=>/Estatísticas|Estadísticas/.test(c.name))))failures.push({lang,width,height,t,wrongSecondGroup:cards});
+            }
+            const routePage=async(port,lang,width,height,mobile,reduced=false)=>{
+              const opts=mobile?{...devices['iPhone 13'],viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'}:{viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'};
+              const p=await browser.newPage(opts);let errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              const response=await p.goto('http://127.0.0.1:'+port+(lang==='pt'?'/':'/es/'),{waitUntil:'load'});if(!reduced)await p.locator('.hero-vortex.vortex-ready').waitFor();
+              return {p,errors,status:response.status()};
+            };
+            for(const lang of ['pt','es'])for(const [width,height,mobile] of [[2048,1299,false],[2048,1468,false],[1440,900,false],[768,900,false],[390,844,true],[320,844,true]]){
+              const old=await routePage(8770,lang,width,height,mobile);
+              await old.p.evaluate(()=>document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=10000;}));
+              const baseline=await old.p.evaluate(rectQuery);await old.p.close();
+              const now=await routePage(8769,lang,width,height,mobile);const p=now.p,frames=[];
+              for(const t of [0,2000,5000,10000,16500,20500,31500,38000]){
+                await p.evaluate(t=>document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=t;}),t);
+                const v=await p.evaluate(rectQuery);frames.push({t,...v});
+                if(now.status!==200||v.version!=='2026.12.24.11'||v.cards.length!==18||v.img.naturalW!==1600||Math.abs((v.img.offsetW/v.img.offsetH)/(1600/1040)-1)>.012||v.hero.h>baseline.hero.h+3||v.testimonial.y>baseline.testimonial.y+3||v.scrollW>width+2||v.links[0]?.href!==canonical||v.links[0]?.visible===mobile||v.play[0]?.visible!==mobile||v.booking[0]!==booking||v.control.y+v.control.h>v.hero.y+v.hero.h+3)failures.push({lang,width,height,t,reason:'footprint or CTA',v,baseline:{hero:baseline.hero,testimonial:baseline.testimonial}});
+                if(t===10000){
+                  checkCards(v,'1',lang,width,height,t);
+                  const smaller=v.cards.slice(0,9).filter((c,i)=>c.offsetH<baseline.cards[i].offsetH-3||c.offsetW<baseline.cards[i].offsetW-2||c.font!==baseline.cards[i].font);
+                  if(smaller.length)failures.push({lang,width,height,t,compressed:smaller,baseline:baseline.cards.slice(0,9)});
+                }
+                if(t===16500||t===38000)checkCards(v,'2',lang,width,height,t);if(t===31500)checkCards(v,'1',lang,width,height,t);if(v.control.offsetW!==1||v.control.offsetH!==1)failures.push({lang,width,height,t,control:'visible by default',v:v.control});
+                if([0,10000,16500,20500].includes(t))await p.screenshot({path:'qa-feature-pages/'+lang+'-'+width+'x'+height+'-'+t+'.jpg',type:'jpeg',quality:80,animations:'allow'});
+              }
+              await p.locator('[data-feature-select="2"]').focus();await p.keyboard.press('Enter');let manual=await p.evaluate(rectQuery);checkCards(manual,'2',lang,width,height,'manual');
+              if(await p.locator('[data-feature-select="2"]').getAttribute('aria-pressed')!=='true'||await p.locator('.feature-scene').getAttribute('aria-hidden')!=='false'||await p.locator('[data-pause]').getAttribute('aria-pressed')!=='true')failures.push({lang,width,height,manual:'selection a11y'});
+              await p.locator('[data-restart]').focus();await p.keyboard.press('Enter');await p.evaluate(()=>document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=0;}));
+              const reset=await p.evaluate(rectQuery);if(visible(reset).length!==0||reset.img.opacity==='0')failures.push({lang,width,height,manual:'restart'});
+              if(now.errors.length)failures.push({lang,width,height,pageErrors:now.errors});
+              results.push({lang,width,height,baseline:{hero:baseline.hero,testimonial:baseline.testimonial,cards:baseline.cards.slice(0,9)},frames});await p.close();
+            }
+            for(const lang of ['pt','es'])for(const [width,height,mobile] of [[2048,1299,false],[390,844,true],[320,844,true]]){
+              const x=await routePage(8769,lang,width,height,mobile,true),p=x.p;
+              const initial=await p.evaluate(rectQuery);if(initial.scene.display==='none'||initial.control.offsetW!==1||initial.control.offsetH!==1||visible(initial).length!==9)failures.push({lang,width,height,reduced:'initial'});
+              for(const group of ['1','2']){
+                await p.locator('[data-feature-select="'+group+'"]').focus();await p.keyboard.press('Enter');
+                const v=await p.evaluate(rectQuery);checkCards(v,group,lang,width,height,'reduced');
+                if(v.hero.h!==initial.hero.h||v.testimonial.y!==initial.testimonial.y||await p.locator('.feature-scene').getAttribute('aria-hidden')!=='false')failures.push({lang,width,height,reduced:'layout/a11y',v});
+                await p.screenshot({path:'qa-feature-pages/'+lang+'-'+width+'x'+height+'-reduced-'+group+'.jpg',type:'jpeg',quality:80});
+              }
+              await p.locator('[data-restart]').focus();await p.keyboard.press('Enter');const reset=await p.evaluate(rectQuery);
+              if(reset.scene.display!=='none'||reset.img.visibility==='hidden')failures.push({lang,width,height,reduced:'return to agenda'});
+              if(x.errors.length)failures.push({lang,width,height,errors:x.errors});await p.close();
+            }
+            fs.writeFileSync('qa-feature-pages/results.json',JSON.stringify({results,failures},null,2));
+            console.log(JSON.stringify({failures,wide:results.filter(x=>x.width===2048).map(x=>({lang:x.lang,height:x.height,baselineHero:x.baseline.hero.h,fixedHero:x.frames[0].hero.h,baselineTestimonial:x.baseline.testimonial.y,fixedTestimonial:x.frames[0].testimonial.y,firstCard:x.frames.find(f=>f.t===10000).cards[0].offsetH,baselineCard:x.baseline.cards[0].offsetH,secondVisible:visible(x.frames.find(f=>f.t===16500)).map(c=>c.name)}))},null,2));
+            for(const file of ['pt-2048x1299-10000.jpg','pt-2048x1299-16500.jpg']){const preview=fs.readFileSync('qa-feature-pages/'+file).toString('base64');for(let i=0;i<preview.length;i+=6000)console.log('QA_IMAGE_'+file+'='+preview.slice(i,i+6000));}
+            await browser.close();assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node qa-feature.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-feature-pages-review
+          path: qa-feature-pages/
+          retention-days: 2
