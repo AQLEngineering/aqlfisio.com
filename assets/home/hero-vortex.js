@@ -22,8 +22,8 @@
     timeline(device,[[0,{opacity:1,transform:'scale(1) rotate(0deg)'}],[2800,{opacity:1,transform:'scale(1) rotate(0deg)',easing}],[3550,{opacity:0,transform:'scale(.06) rotate(190deg)'}],[12100,{opacity:0,transform:'scale(.06) rotate(-150deg)',easing}],[13000,{opacity:1,transform:'scale(1) rotate(0deg)'}],[14600,{opacity:1,transform:'scale(1) rotate(0deg)'}]]);
     timeline(ring,[[0,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[2850,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[3450,{opacity:.7,transform:'scale(3) rotate(180deg)'}],[3900,{opacity:0,transform:'scale(.1) rotate(240deg)'}],[11600,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[12100,{opacity:.5,transform:'scale(2) rotate(170deg)'}],[13000,{opacity:0,transform:'scale(.1) rotate(280deg)'}],[14600,{opacity:0,transform:'scale(.1) rotate(280deg)'}]]);
     // Stagger steadily accelerates. Once all are visible, hold the grid long enough to read.
-    const timings=[3650,4710,5620,6380,6990,7480,7870,8160,8370,8520];
-    const origins=[[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1],[0,1.5]];
+    const timings=[3650,4710,5620,6380,6990,7480,7870,8160,8370,8520,8630,8730];
+    const origins=[[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1],[-.65,1.5],[.65,1.5],[0,2]];
     cards.forEach((card,i)=>{
       const start=timings[i], end=start+510;
       const [x,y]=origins[i];
