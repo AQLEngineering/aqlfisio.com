@@ -1,0 +1,46 @@
+name: Live agenda screen assets and CTAs smoke (read only)
+on:
+  push:
+    branches: [prepare/qa-live-agenda-screenshots-20261224]
+permissions: { contents: read }
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Fetch and verify public PT and ES pages and images
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/?v=2026.12.24.7' -o /tmp/site-pt.html
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/es/?v=2026.12.24.7' -o /tmp/site-es.html
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/agenda-clinica/?v=2026.12.24.7' -o /tmp/article-pt.html
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/es/agenda-clinica/?v=2026.12.24.7' -o /tmp/article-es.html
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/assets/agenda-clinica-demo-tablet-7c1fc04d.webp?v=2026.12.24.7' -o /tmp/day-pt.webp
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/assets/agenda-site-20261224-es-day.webp' -o /tmp/day-es.webp
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/assets/agenda-site-20261224-pt-grouped.webp' -o /tmp/grouped-pt.webp
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/assets/agenda-site-20261224-es-grouped.webp' -o /tmp/grouped-es.webp
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json, hashlib
+          canonical='https://aqlapps.com/fisio/?mode=demo'
+          booking='https://calendly.com/alberto-moreira-aqlengineering/30min'
+          expected={'day-pt':'e2b783190904736b38bc3831d22d5265ea593a4f','day-es':'82d508927f7398df407e79e35052376193428bfa','grouped-pt':'a626c403b149b2ad696f28237ef5c1f0f9e14ade','grouped-es':'efbb753056529258df165fe965912f1eabe15e98'}
+          for name,sha in expected.items():
+              b=Path('/tmp/'+name+'.webp').read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+              assert actual==sha,(name,actual,sha)
+              print(json.dumps({'asset':name,'git_blob_sha':actual,'bytes':len(b)}))
+          for lang in ['pt','es']:
+              c=Path('/tmp/site-'+lang+'.html').read_text()
+              a=Path('/tmp/article-'+lang+'.html').read_text()
+              day='/assets/agenda-clinica-demo-tablet-7c1fc04d.webp?v=2026.12.24.7' if lang=='pt' else '/assets/agenda-site-20261224-es-day.webp'
+              grouped='/assets/agenda-site-20261224-'+lang+'-grouped.webp'
+              version=lambda html:re.search(r'<meta name="aql-website-version" content="([^"]+)"',html).group(1)
+              summary={'lang':lang,'home_version':version(c),'article_version':version(a),'canonical_links':c.count(canonical),'article_canonical_links':a.count(canonical),'prefetch':'prefetch.href' in c,'booking_links':c.count(booking),'play_store_links':len(re.findall(r'<a class="btn" data-clinic-android',c)),'day_on_home':c.count(day),'day_on_article':a.count(day),'grouped_on_home':c.count(grouped),'advanced_demo_script':bool(re.search(r'<script src="/assets/(?:home/ditado|lia-actions-demo|home/percurso)',c))}
+              print(json.dumps(summary))
+              assert summary['home_version']==summary['article_version']=='2026.12.24.7'
+              assert summary['canonical_links']==3 and summary['article_canonical_links']==0 and not summary['prefetch']
+              assert summary['booking_links']>=2 and summary['play_store_links']==3
+              assert summary['day_on_home']==2 and summary['day_on_article']==1 and summary['grouped_on_home']==1
+              assert not summary['advanced_demo_script']
+          PY
