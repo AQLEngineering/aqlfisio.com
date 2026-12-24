@@ -1,0 +1,69 @@
+name: Hero LIA wizard visual QA (no deploy)
+on:
+  push:
+    branches:
+      - prepare/qa-hero-lia-wizard-20261224
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Validate published entrypoints locally
+        run: |
+          mkdir -p qa-hero-screens
+          python3 -m http.server 8769 --bind 127.0.0.1 >/tmp/hero-http.log 2>&1 &
+          cat > qa-hero.cjs <<'EOF'
+          const { chromium }=require('playwright');
+          const assert=require('node:assert/strict');
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          (async()=>{
+            const browser=await chromium.launch();
+            const results=[];
+            let failures=[];
+            for(const [lang,path] of [['pt','/'],['es','/es/']]){
+              for(const width of [1440,768,390,320]){
+                const p=await browser.newPage({viewport:{width,height:900}});
+                await p.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8769'?r.continue():r.abort());
+                await p.goto('http://127.0.0.1:8769'+path,{waitUntil:'load'});
+                await p.locator('.hero-vortex.vortex-ready').waitFor();
+                await p.evaluate(()=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=10200}));
+                const details=await p.evaluate(()=>{
+                  const cards=[...document.querySelectorAll('.feature-card')];
+                  return {count:cards.length,cards:cards.map(c=>({name:c.querySelector('strong').textContent,clientH:c.clientHeight,scrollH:c.scrollHeight,clientW:c.clientWidth,scrollW:c.scrollWidth,opacity:Number(getComputedStyle(c).opacity),box:c.getBoundingClientRect().toJSON()})),width:document.documentElement.scrollWidth,viewport:innerWidth};
+                });
+                await p.locator('.hero').screenshot({path:'qa-hero-screens/'+lang+'-'+width+'.png',animations:'allow'});
+                const issues=details.cards.filter(c=>c.opacity<.99||c.scrollH>c.clientH+2||c.scrollW>c.clientW+2||c.box.left< -2||c.box.right>width+2).map(c=>c.name);
+                if(details.count!==10||issues.length)failures.push({lang,width,count:details.count,issues});
+                results.push({lang,width,...details,issues});
+                await p.close();
+              }
+              const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
+              await p.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8769'?r.continue():r.abort());
+              await p.goto('http://127.0.0.1:8769'+path,{waitUntil:'load'});
+              const reduced=await p.evaluate(()=>({scene:getComputedStyle(document.querySelector('.feature-scene')).display,controls:getComputedStyle(document.querySelector('.vortex-control')).display,ready:document.querySelector('.hero-vortex').classList.contains('vortex-ready')}));
+              if(reduced.scene!=='none'||reduced.controls!=='none'||reduced.ready)failures.push({lang,reduced});
+              await p.locator('.hero').screenshot({path:'qa-hero-screens/'+lang+'-reduced.png'});
+              results.push({lang,reduced});await p.close();
+            }
+            require('fs').writeFileSync('qa-hero-screens/results.json',JSON.stringify({results,failures},null,2));
+            console.log(JSON.stringify({summary:results.map(({lang,width,issues,reduced})=>({lang,width,issues,reduced})),failures},null,2));
+            await browser.close();
+            assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node qa-hero.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-lia-public-preview-screens
+          path: qa-hero-screens/
+          retention-days: 2
