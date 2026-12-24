@@ -1,6 +1,6 @@
 .demo{container-type:inline-size;min-width:0}
 .stage{position:relative;overflow:hidden;border-radius:2.2cqw;box-shadow:0 16px 46px -22px #143d6059,0 0 0 1px #132f4417;background:#f0f6f9;isolation:isolate}
-.stage #shot{width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0;box-shadow:none}
+.stage #shot{width:100%;height:auto;max-width:100%;aspect-ratio:1600 / 1040;object-fit:contain;border-radius:0;box-shadow:none}
 .scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 2.45cqw/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.02em;opacity:0}
 .scene *{position:absolute}
 .scene .panel{border:1px solid #dfe9ef;background:white;box-shadow:0 2cqw 6cqw #10264430;border-radius:2.3cqw;padding:3cqw}

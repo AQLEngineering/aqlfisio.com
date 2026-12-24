@@ -27,3 +27,6 @@ article{border:1px solid var(--line);border-radius:16px;padding:1.8vw;font-size:
 @media(max-width:620px){.row{height:66px;gap:12px}.brand{font-size:19px}.brand img{width:28px;margin-right:4px}.row .btn{display:none}.actions{flex-direction:column;align-items:stretch;text-align:center;font-size:14px;margin-top:22px}.note,.price{text-align:center;font-size:12px}.note{margin-top:14px}.price{margin-top:10px}.split{padding-top:36px;gap:32px;padding-bottom:50px}small{font-size:10px}h1{margin:16px 0}.intro p{padding:0;margin:0;font-size:16px}.screen,#shot{border-radius:10px}aside{text-align:center;gap:12px;padding:25px 0}aside img{width:54px}.plans{grid-template-columns:1fr}#produto,#precos,#contacto,.lia{padding:44px 0}.product{margin-top:20px}footer{gap:15px}p{font-size:16px}}
 
 .public-demo-info{padding:18px;font-size:15px;line-height:1.55}.public-demo-info p{margin:0 0 8px;color:#455973}.public-demo-info .more{margin-top:0}
+
+/* Preserve landscape agenda composition at every viewport. Intrinsic ratio, not a fixed pixel height. */
+.hero .device-scene > img.screen{width:100%;height:auto;max-width:100%;aspect-ratio:1600 / 1040;object-fit:contain;display:block}
