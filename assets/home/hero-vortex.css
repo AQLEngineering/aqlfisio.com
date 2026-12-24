@@ -39,3 +39,11 @@
 .hero-vortex.reduced-mode[data-feature-view="1"] .feature-card[data-feature-page="1"],.hero-vortex.reduced-mode[data-feature-view="2"] .feature-card[data-feature-page="2"]{visibility:visible;opacity:1;transform:none}
 @media(max-width:480px){.hero-vortex .feature-scene{inset:-4% 0 4.5%}.hero-vortex .feature-card{padding:4px 5px;gap:2px}.hero-vortex .feature-card svg{width:17px;height:17px}.hero-vortex .feature-card[data-feature-page="2"]:nth-child(12) b{display:block;font-size:8px;line-height:1.05}.hero-vortex .vortex-control{bottom:-24%;gap:5px}.hero .split{padding-bottom:82px}}
 @media(max-width:360px){.hero-vortex .feature-scene{gap:4px;inset:-4% 0 2%}.hero-vortex .feature-card{padding:3px 4px}.hero-vortex .feature-card:nth-child(4) b{font-size:8px;text-transform:none;letter-spacing:0;line-height:1}.hero-vortex .vortex-control{bottom:-24%}.hero .split{padding-bottom:82px}}
+
+/* Explicit placement lets the second page overlap row two without creating implicit grid rows. */
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(-n+3){grid-row:1}
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(n+4):nth-child(-n+6){grid-row:2}
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(n+7){grid-row:3}
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(3n+1){grid-column:1}
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(3n+2){grid-column:2}
+.hero-vortex .feature-card[data-feature-page="1"]:nth-child(3n+3){grid-column:3}
