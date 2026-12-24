@@ -1,0 +1,96 @@
+name: Public basic demo app CTA QA (no deploy)
+on:
+  push:
+    branches: [prepare/qa-public-basic-demo-app-link-20261224]
+permissions: { contents: read }
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check assets/home/agenda-public-demo.js
+          node --check assets/index-fisio-campaign-20261022.js
+          node --check tools/seo/index.js
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Review static and rendered entrypoints
+        run: |
+          mkdir -p qa-demo-screens
+          python3 -m http.server 8769 --bind 127.0.0.1 >/tmp/demo-http.log 2>&1 &
+          cat > qa-demo.cjs <<'EOF'
+          const {chromium,devices}=require('playwright');
+          const fs=require('node:fs');const path=require('node:path');
+          const assert=require('node:assert/strict');
+          const canonical='https://aqlapps.com/fisio/?mode=demo';
+          const root='http://127.0.0.1:8769', booking='https://calendly.com/alberto-moreira-aqlengineering/30min';
+          (async()=>{
+            const failures=[], results=[];const browser=await chromium.launch();
+            const routes=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/www\.aqlfisio\.com([^<]*)<\/loc>/g)].map(x=>x[1]);
+            const oldLinks=[];
+            function scan(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('.')||['node_modules','qa-demo-screens'].includes(e.name))continue;const p=path.join(dir,e.name);if(e.isDirectory())scan(p);else if(/\.(html|js|mjs)$/i.test(e.name)){const c=fs.readFileSync(p,'utf8');if(c.includes('aqlapps.com/fisio/?mode=demo'))oldLinks.push(p);}}}
+            scan('.');
+            if(oldLinks.sort().join(',')!=='es/index.html,index.html')failures.push({staticDirectDemo:oldLinks});
+            for(const f of oldLinks){const html=fs.readFileSync(f,'utf8');if(html.split(canonical).length!==4||html.includes('prefetch.href'))failures.push({f,scope:'wrong canonical links or prefetch'});}
+            for(const [lang,prefix] of [['pt','/'],['es','/es/']]){
+              for(const [width,mobile] of [[1440,false],[768,false],[390,true],[320,true]]){
+                const opts=mobile?{...devices['iPhone 13'],viewport:{width,height:844}}:{viewport:{width,height:900}};
+                const p=await browser.newPage(opts);let pageErrors=[];
+                p.on('pageerror',err=>pageErrors.push(err.message));
+                await p.route('**/*',r=>new URL(r.request().url()).origin===root?r.continue():r.abort());
+                const response=await p.goto(root+prefix,{waitUntil:'load'});
+                const dom=await p.evaluate(()=>{
+                 const a=e=>({href:e.getAttribute('href'),visible:getComputedStyle(e).display!=='none'&&!!e.getClientRects().length,text:e.textContent.trim()});
+                 return {version:document.querySelector('meta[name=aql-website-version]')?.content,mobile:document.documentElement.classList.contains('clinic-app-on-mobile'),demo:[...document.querySelectorAll('.hero [data-open-demo]')].map(a),play:[...document.querySelectorAll('.hero [data-clinic-android]')].map(a),book:[...document.querySelectorAll('.hero a[href*="calendly.com"], #contacto a[href*="calendly.com"]')].map(a),cards:document.querySelectorAll('.feature-card').length,featureCount:document.querySelectorAll('#features button').length,oldLinks:[...document.querySelectorAll('a[href*="mode=demo"],link[href*="mode=demo"]')].map(a),record:document.querySelector('.record')!==null,actions:document.querySelector('.lia-action-demo')!==null,scripts:[...document.scripts].map(x=>x.src).filter(s=>/ditado|lia-actions-demo|percurso(?:-es)?\.js/.test(s)),overflow:document.documentElement.scrollWidth>innerWidth+2};
+                });
+                if(!response.ok()||dom.mobile!==mobile||dom.cards!==10||dom.featureCount!==1||dom.oldLinks.length!==3||dom.oldLinks.some(x=>x.href!==canonical)||dom.record||dom.actions||dom.scripts.length||dom.demo[0]?.href!==canonical||dom.demo[0]?.visible===mobile||dom.play[0]?.visible!==mobile||!dom.play[0]?.href.includes('pt.aqlfisio.clinica')||dom.book.length<2||dom.book.some(x=>x.href!==booking||!x.visible)||dom.overflow)failures.push({lang,width,dom});
+                await p.locator('.hero').screenshot({path:'qa-demo-screens/'+lang+'-hero-'+width+'.png'});
+                if(!mobile){const href=await p.locator('.hero [data-open-demo]').getAttribute('href');if(href!==canonical)failures.push({lang,width,href});}
+                await p.locator('.stage').scrollIntoViewIfNeeded();
+                await p.evaluate(()=>document.querySelector('.scene').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=4800}));
+                const stage=await p.locator('.scene').textContent();
+                if(!stage.includes(lang==='pt'?'Nova marcação':'Nueva cita')&&!stage.includes(lang==='es'?'Nueva reserva':'Nova marcação'))failures.push({lang,width,stage});
+                if(/SOAP|Exercícios identificados|Ejercicios identificados|A transcrever|Transcribiendo/.test(stage))failures.push({lang,width,stage});
+                await p.locator('#produto').screenshot({path:'qa-demo-screens/'+lang+'-agenda-'+width+'.png',animations:'allow'});
+                await p.locator('#lia').screenshot({path:'qa-demo-screens/'+lang+'-lia-'+width+'.png'});
+                await p.locator('#lia-actions').screenshot({path:'qa-demo-screens/'+lang+'-actions-'+width+'.png'});
+                if(pageErrors.length)failures.push({lang,width,pageErrors});
+                results.push({lang,width,dom,pageErrors});await p.close();
+              }
+              const p=await browser.newPage({viewport:{width:390,height:900},reducedMotion:'reduce'});
+              await p.route('**/*',r=>new URL(r.request().url()).origin===root?r.continue():r.abort());
+              await p.goto(root+prefix,{waitUntil:'load'});
+              const reduced=await p.evaluate(()=>({hero:getComputedStyle(document.querySelector('.feature-scene')).display,agenda:document.querySelector('.scene').getAnimations({subtree:true}).every(a=>a.playState!=='running')}));
+              if(reduced.hero!=='none'||!reduced.agenda)failures.push({lang,reduced});await p.close();
+            }
+            for(const route of routes){
+              const p=await browser.newPage({viewport:{width:390,height:844}});
+              await p.route('**/*',r=>new URL(r.request().url()).origin===root?r.continue():r.abort());
+              const response=await p.goto(root+route,{waitUntil:'load'});
+              if(!response.ok()){
+                results.push({route,status:response.status(),note:'not present in static checkout; existing sitemap route'});await p.close();continue;
+              }
+              const issues=await p.evaluate(()=>({old:[...document.querySelectorAll('a[href*="mode=demo"],link[href*="mode=demo"]')].map(x=>x.href),oldScripts:[...document.scripts].map(x=>x.src).filter(s=>/ditado(?:-es)?\.js|lia-actions-demo|percurso(?:-es)?\.js/.test(s))}));
+              const home=route==='/'||route==='/es/'; if(issues.old.length!==(home?3:0)||issues.old.some(x=>x!==canonical)||issues.oldScripts.length)failures.push({route,issues});
+              if(/\/ditado-clinico\/$|\/dictado-clinico\/$/.test(route)){
+                const d=await p.evaluate(()=>({img:document.querySelector('.ditado-hero-visual img')?.naturalWidth,pilot:/piloto/i.test(document.querySelector('main').textContent),links:[...document.querySelectorAll('.detail .actions .btn')].map(a=>a.href)}));
+                if(d.img!==1448||!d.pilot||!d.links.includes(booking))failures.push({route,d});
+                await p.locator('main').screenshot({path:'qa-demo-screens/'+route.replace(/\//g,'-')+'.png'});
+              }
+              results.push({route,status:response.status(),issues});await p.close();
+            }
+            fs.writeFileSync('qa-demo-screens/results.json',JSON.stringify({results,failures},null,2));
+            console.log(JSON.stringify({failures,staticDirectDemo:oldLinks,checkedRoutes:routes.length,routes:results.filter(x=>x.route).map(({route,status})=>({route,status}))},null,2));await browser.close();assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node qa-demo.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-basic-demo-app-link-review
+          path: qa-demo-screens/
+          retention-days: 2
