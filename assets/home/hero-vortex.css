@@ -2,7 +2,7 @@
 .hero .hero-vortex{isolation:isolate;min-width:0}
 .device-scene{position:relative;transform-origin:53% 52%;will-change:transform,opacity}
 .device-scene .phone{right:-6.4%}
-.feature-scene{position:absolute;inset:-1.5% 0 -7% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(7px,1.3cqw,12px);align-items:stretch;perspective:900px;pointer-events:none}
+.feature-scene{position:absolute;inset:-1.5% 0 -7% 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr)) minmax(0,.68fr);gap:clamp(7px,1.3cqw,12px);align-items:stretch;perspective:900px;pointer-events:none}
 .feature-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(3px,.85cqw,7px);padding:clamp(7px,1.7cqw,14px);border:1px solid #d5e5f7;border-radius:clamp(9px,2.1cqw,17px);background:linear-gradient(145deg,#fff,#f8fbff);color:#071b46;box-shadow:0 10px 24px -8px #234d8050;opacity:0;transform-origin:center;overflow:hidden}
 .feature-card svg{width:clamp(18px,4.6cqw,32px);height:clamp(18px,4.6cqw,32px);color:#2469bf;stroke-width:1.75;flex:none}
 .feature-card strong{font-size:clamp(10px,2.4cqw,17px);line-height:1.15;letter-spacing:-.025em;font-weight:650;word-break:normal}
@@ -20,3 +20,9 @@
 @media(prefers-reduced-motion:reduce){.feature-scene,.vortex-ring{display:none}.vortex-control{display:none}}
 
 @media(max-width:480px){.hero-vortex .feature-card:nth-child(4) b,.hero-vortex .feature-card:nth-child(7) b{display:block;font-size:8px;line-height:1.05}}
+
+/* A compact tenth card preserves the existing 3-column sequence. */
+.feature-card-wizard{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:clamp(7px,1.4cqw,14px);padding-block:clamp(4px,1cqw,8px);background:#e8f3ff}
+.wizard-card-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wizard-card-copy b{text-transform:none;letter-spacing:normal}
+@media(max-width:480px){.hero-vortex .feature-card-wizard{gap:7px;padding:4px 6px}.hero-vortex .feature-card-wizard b{display:block;font-size:8px;line-height:1.05}.wizard-card-copy{gap:2px}}
