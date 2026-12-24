@@ -2,42 +2,65 @@
   const visual = document.querySelector('.hero-vortex');
   if (!visual) return;
   const device = visual.querySelector('.device-scene');
+  const scene = visual.querySelector('.feature-scene');
   const cards = Array.from(visual.querySelectorAll('.feature-card'));
   const ring = visual.querySelector('.vortex-ring');
   const pause = visual.querySelector('[data-pause]');
   const restart = visual.querySelector('[data-restart]');
-  const labels={pause:pause.dataset.pauseLabel,resume:pause.dataset.resumeLabel};
+  const pageButtons = Array.from(visual.querySelectorAll('[data-feature-select]'));
+  const labels={pause:pause.dataset.pauseLabel,resume:pause.dataset.resumeLabel,restart:restart.textContent};
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!Element.prototype.animate) return;
-  const duration = 14600;
+  const duration = 19100;
   let animations = [], paused = false;
   const easing = 'cubic-bezier(.36,.03,.20,1)';
+  const canAnimate=()=>typeof Element.prototype.animate==='function'&&!reduced.matches;
+  function pageState(group){
+    pageButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.featureSelect===group)));
+    scene.setAttribute('aria-hidden',String(!group));
+    cards.forEach(card=>card.setAttribute('aria-hidden',String(!group||card.dataset.featurePage!==group)));
+  }
   function timeline(el, frames) {
     const animation=el.animate(frames.map(([ms, styles])=>({offset:ms/duration,...styles})), {duration,iterations:Infinity,fill:'both',easing:'linear'});
     animations.push(animation); return animation;
   }
   function setup() {
     animations.forEach(a=>a.cancel()); animations=[];
-    // The full-size original image has priority: 2.8 seconds at the start, then a short inward spiral.
-    timeline(device,[[0,{opacity:1,transform:'scale(1) rotate(0deg)'}],[2800,{opacity:1,transform:'scale(1) rotate(0deg)',easing}],[3550,{opacity:0,transform:'scale(.06) rotate(190deg)'}],[12100,{opacity:0,transform:'scale(.06) rotate(-150deg)',easing}],[13000,{opacity:1,transform:'scale(1) rotate(0deg)'}],[14600,{opacity:1,transform:'scale(1) rotate(0deg)'}]]);
-    timeline(ring,[[0,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[2850,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[3450,{opacity:.7,transform:'scale(3) rotate(180deg)'}],[3900,{opacity:0,transform:'scale(.1) rotate(240deg)'}],[11600,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[12100,{opacity:.5,transform:'scale(2) rotate(170deg)'}],[13000,{opacity:0,transform:'scale(.1) rotate(280deg)'}],[14600,{opacity:0,transform:'scale(.1) rotate(280deg)'}]]);
-    // Stagger steadily accelerates. Once all are visible, hold the grid long enough to read.
-    const timings=[3650,4710,5620,6380,6990,7480,7870,8160,8370,8520];
-    const origins=[[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1],[0,1.5]];
+    visual.classList.remove('vortex-ready','reduced-mode');delete visual.dataset.featureView;pageState(null);
+    if(!canAnimate()){
+      visual.classList.add('reduced-mode');restart.textContent='Agenda';paused=true;return;
+    }
+    restart.textContent=labels.restart;
+    timeline(device,[[0,{opacity:1,transform:'scale(1) rotate(0deg)'}],[2800,{opacity:1,transform:'scale(1) rotate(0deg)',easing}],[3550,{opacity:0,transform:'scale(.06) rotate(190deg)'}],[16550,{opacity:0,transform:'scale(.06) rotate(-150deg)',easing}],[17500,{opacity:1,transform:'scale(1) rotate(0deg)'}],[19100,{opacity:1,transform:'scale(1) rotate(0deg)'}]]);
+    timeline(ring,[[0,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[2850,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[3450,{opacity:.7,transform:'scale(3) rotate(180deg)'}],[3900,{opacity:0,transform:'scale(.1) rotate(240deg)'}],[11500,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[12000,{opacity:.42,transform:'scale(2) rotate(160deg)'}],[12400,{opacity:0,transform:'scale(.1) rotate(260deg)'}],[16000,{opacity:0,transform:'scale(.1) rotate(0deg)'}],[16550,{opacity:.5,transform:'scale(2) rotate(170deg)'}],[17500,{opacity:0,transform:'scale(.1) rotate(280deg)'}],[19100,{opacity:0,transform:'scale(.1) rotate(280deg)'}]]);
+    const timings=[3650,4710,5620,6380,6990,7480,7870,8160,8370,12150,12500,12800];
+    const origins=[[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1],[-1,0],[0,0],[1,0]];
+    const still='translate(0,0) rotate(0deg) scale(1)';
     cards.forEach((card,i)=>{
-      const start=timings[i], end=start+510;
+      const start=timings[i],end=start+510,second=i>=9;
       const [x,y]=origins[i];
       const from='translate('+(-x*72)+'%, '+(-y*70)+'%) rotate('+((i%2?1:-1)*15)+'deg) scale(.05)';
       const out='translate('+(-x*100)+'%, '+(-y*100)+'%) rotate('+((i%2?1:-1)*100)+'deg) scale(.05)';
-      timeline(card,[[0,{opacity:0,transform:from}],[start,{opacity:0,transform:from,easing}],[end,{opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'}],[11300+i*30,{opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)',easing}],[12100,{opacity:0,transform:out}],[14600,{opacity:0,transform:out}]]);
+      timeline(card,[[0,{opacity:0,transform:from}],[start,{opacity:0,transform:from,easing}],[end,{opacity:1,transform:still}],[second?15700+(i-9)*30:11300+i*30,{opacity:1,transform:still,easing}],[second?16500:12100,{opacity:0,transform:out}],[19100,{opacity:0,transform:out}]]);
     });
-    visual.classList.add('vortex-ready');
-    paused=false; pause.textContent=labels.pause; pause.setAttribute('aria-pressed','false');
-    if(document.hidden) animations.forEach(a=>a.pause());
+    visual.classList.add('vortex-ready');paused=false;pause.textContent=labels.pause;pause.setAttribute('aria-pressed','false');
+    if(document.hidden)animations.forEach(a=>a.pause());
   }
-  pause.addEventListener('click',()=>{paused=!paused;animations.forEach(a=>paused?a.pause():a.play());pause.textContent=paused?labels.resume:labels.pause;pause.setAttribute('aria-pressed',String(paused))});
+  function showPage(group){
+    pageState(group);
+    if(!canAnimate()){visual.dataset.featureView=group;return;}
+    paused=true;animations.forEach(a=>{a.pause();a.currentTime=group==='1'?10000:14000});
+    pause.textContent=labels.resume;pause.setAttribute('aria-pressed','true');
+  }
+  pageButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.featureSelect)));
+  pause.addEventListener('click',()=>{
+    if(!canAnimate())return;
+    paused=!paused;animations.forEach(a=>paused?a.pause():a.play());
+    if(!paused)pageState(null);
+    else{const t=Number(animations[0]?.currentTime||0)%duration;pageState(t>=8880&&t<11300?'1':t>=13310&&t<15700?'2':null);}
+    pause.textContent=paused?labels.resume:labels.pause;pause.setAttribute('aria-pressed',String(paused));
+  });
   restart.addEventListener('click',setup);
   document.addEventListener('visibilitychange',()=>animations.forEach(a=>document.hidden||paused?a.pause():a.play()));
-  reduced.addEventListener('change',()=>{if(reduced.matches){animations.forEach(a=>a.cancel());visual.classList.remove('vortex-ready');}else setup()});
-  if (!reduced.matches) setup();
+  reduced.addEventListener('change',setup);
+  setup();
 })();
