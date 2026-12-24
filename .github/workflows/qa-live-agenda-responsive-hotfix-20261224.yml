@@ -1,0 +1,46 @@
+name: Live responsive agenda hero smoke (read only)
+on:
+  push:
+    branches: [prepare/qa-live-agenda-responsive-hotfix-20261224]
+permissions: { contents: read }
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: |
+          set -euo pipefail
+          mkdir -p live-proof
+          cat > smoke.cjs <<'EOF'
+          const {chromium}=require('playwright');const fs=require('node:fs');const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const [lang,prefix] of [['pt','/'],['es','/es/']])for(const height of [1299,1468]){
+              const p=await browser.newPage({viewport:{width:2048,height}});
+              await p.route('**/*',r=>new URL(r.request().url()).hostname==='www.aqlfisio.com'?r.continue():r.abort());
+              const response=await p.goto('https://www.aqlfisio.com'+prefix+'?v=2026.12.24.8',{waitUntil:'load'});
+              assert.equal(response.status(),200);
+              await p.locator('.hero-vortex.vortex-ready').waitFor();
+              await p.evaluate(()=>document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=0;}));
+              const d=await p.evaluate(()=>{const img=document.querySelector('.hero .device-scene img.screen'),hero=document.querySelector('.hero'),phone=document.querySelector('.hero .device-scene .phone');return {version:document.querySelector('meta[name=aql-website-version]').content,heroH:hero.offsetHeight,imgW:img.offsetWidth,imgH:img.offsetHeight,natural:[img.naturalWidth,img.naturalHeight],imgSrc:img.src,phoneBottom:phone.getBoundingClientRect().bottom,heroBottom:hero.getBoundingClientRect().bottom,scrollW:document.documentElement.scrollWidth,cta:document.querySelector('.hero [data-open-demo]').href,booking:document.querySelector('.hero a[href*="calendly.com"]').href,play:document.querySelector('.hero [data-clinic-android]').href,css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.href).filter(x=>x.includes('/site.css')||x.includes('/percurso.css'))};});
+              console.log(JSON.stringify({lang,height,...d}));
+              assert.equal(d.version,'2026.12.24.8');assert.equal(d.natural[0],1600);assert.equal(d.natural[1],1040);assert.ok(Math.abs((d.imgW/d.imgH)/(1600/1040)-1)<.012);assert.ok(d.heroH<850);assert.ok(d.phoneBottom<d.heroBottom+8);assert.ok(d.scrollW<=2050);assert.equal(d.cta,'https://aqlapps.com/fisio/?mode=demo');assert.ok(d.booking.includes('calendly.com'));assert.ok(d.play.includes('pt.aqlfisio.clinica'));assert.ok(d.css.every(x=>x.includes('2026.12.24.8')));
+              await p.screenshot({path:'live-proof/'+lang+'-'+height+'.jpg',type:'jpeg',quality:80,animations:'allow'});await p.close();
+            }
+            const preview=fs.readFileSync('live-proof/pt-1299.jpg').toString('base64');for(let i=0;i<preview.length;i+=6000)console.log('LIVE_IMAGE_JPEG='+preview.slice(i,i+6000));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-responsive-agenda-proof
+          path: live-proof/
+          retention-days: 2
