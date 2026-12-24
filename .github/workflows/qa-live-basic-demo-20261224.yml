@@ -1,0 +1,29 @@
+name: Live basic demo website smoke (read only)
+on:
+  push:
+    branches: [prepare/qa-live-basic-demo-20261224]
+permissions: { contents: read }
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Fetch public PT and ES homepages
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/?v=2026.12.24.6' -o /tmp/aql-site-pt.html
+          curl -fsS --max-time 25 'https://www.aqlfisio.com/es/?v=2026.12.24.6' -o /tmp/aql-site-es.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json
+          canonical='https://aqlapps.com/fisio/?mode=demo'
+          booking='https://calendly.com/alberto-moreira-aqlengineering/30min'
+          for lang in ['pt','es']:
+              c=Path('/tmp/aql-site-'+lang+'.html').read_text()
+              summary={'lang':lang,'version':re.search(r'<meta name="aql-website-version" content="([^"]+)"',c).group(1),'canonical_links':c.count(canonical),'prefetch':'prefetch.href' in c,'booking_links':c.count(booking),'play_store_links':len(re.findall(r'<a class="btn" data-clinic-android',c)),'advanced_demo_script':bool(re.search(r'<script src="/assets/(?:home/ditado|lia-actions-demo|home/percurso)',c))}
+              print(json.dumps(summary))
+              assert summary['version']=='2026.12.24.6'
+              assert summary['canonical_links']==3 and not summary['prefetch']
+              assert summary['booking_links']>=2 and summary['play_store_links']==3
+              assert not summary['advanced_demo_script']
+          PY
