@@ -28,3 +28,5 @@
 @media(max-width:480px){.hero-vortex .feature-card-wizard{gap:7px;padding:4px 6px}.hero-vortex .feature-card-wizard b{display:block;font-size:8px;line-height:1.05}.wizard-card-copy{gap:2px}}
 /* Keep the original three rows legible with the compact fourth row on narrow screens. */
 @media(max-width:480px){.hero-vortex .feature-scene{inset:-4% 0 -18%}.hero-vortex .feature-card{padding:4px 5px;gap:2px}.hero-vortex .feature-card svg{width:17px;height:17px}.hero-vortex .vortex-control{bottom:-31%}.hero .split{padding-bottom:94px}}
+
+@media(max-width:360px){.hero-vortex .feature-scene{gap:4px;inset:-4% 0 -21%}.hero-vortex .feature-card{padding:3px 4px}.hero-vortex .feature-card:nth-child(4) b{font-size:8px;text-transform:none;letter-spacing:0;line-height:1}.hero-vortex .vortex-control{bottom:-34%}.hero .split{padding-bottom:99px}}
