@@ -1,0 +1,55 @@
+name: Live portal platform icons and exact site bytes (read only)
+on:
+  push:
+    branches: [prepare/qa-live-portal-platforms-20261224]
+permissions: { contents: read }
+jobs:
+  public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: |
+          set -euo pipefail
+          mkdir -p live-proof
+          test "$(curl -fsSL --retry 3 'https://www.aqlfisio.com/?v=2026.12.24.12' | git hash-object --stdin)" = '02e77e3cbaf11d02645bac069dff3d6dce713d15'
+          test "$(curl -fsSL --retry 3 'https://www.aqlfisio.com/es/?v=2026.12.24.12' | git hash-object --stdin)" = '878a9fd67b9ab2a6b8d41c92ee3565b05658a9e9'
+          test "$(curl -fsSL --retry 3 'https://www.aqlfisio.com/assets/home/hero-vortex.css?v=2026.12.24.12' | git hash-object --stdin)" = '4ac1838105bb074eea63ee138852c05faf9edb62'
+          test "$(curl -fsSL --retry 3 'https://www.aqlfisio.com/website-version.txt?v=2026.12.24.12' | git hash-object --stdin)" = '0606125dff666e965a76ac2114d1d4395510b0e0'
+          cat > smoke.cjs <<'EOF'
+          const {chromium,devices}=require('playwright');const fs=require('node:fs');const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const [lang,prefix] of [['pt','/'],['es','/es/']])for(const [width,height,mobile] of [[2048,1299,false],[2048,1468,false],[1440,900,false],[390,844,true],[320,844,true]]){
+              const p=await browser.newPage(mobile?{...devices['iPhone 13'],viewport:{width,height}}:{viewport:{width,height}});
+              await p.route('**/*',r=>new URL(r.request().url()).hostname==='www.aqlfisio.com'?r.continue():r.abort());
+              const response=await p.goto('https://www.aqlfisio.com'+prefix+'?v=2026.12.24.12',{waitUntil:'load'});
+              assert.equal(response.status(),200);
+              await p.locator('.hero-vortex.vortex-ready').waitFor();
+              for(const t of [0,10000,16500,20500,31500,38000]){
+                await p.evaluate(t=>document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=t;}),t);
+                const d=await p.evaluate(()=>{const img=document.querySelector('.hero .device-scene img.screen'),hero=document.querySelector('.hero'),testimonial=document.querySelector('#experiencia-cliente');return {version:document.querySelector('meta[name=aql-website-version]').content,heroH:hero.getBoundingClientRect().height,testimonialY:testimonial.getBoundingClientRect().y,imgW:img.offsetWidth,imgH:img.offsetHeight,natural:[img.naturalWidth,img.naturalHeight],scrollW:document.documentElement.scrollWidth,cta:document.querySelector('.hero [data-open-demo]').href,booking:document.querySelector('.hero a[href*="calendly.com"]').href,play:document.querySelector('.hero [data-clinic-android]').href,cards:[...document.querySelectorAll('.feature-card')].filter(c=>Number(getComputedStyle(c).opacity)>.99&&getComputedStyle(c).visibility!=='hidden').map(c=>[c.querySelector('strong').textContent,c.querySelector('b').textContent,c.offsetHeight]),count:document.querySelectorAll('.feature-card').length,controls:[document.querySelector('.vortex-control').offsetWidth,document.querySelector('.vortex-control').offsetHeight]};});
+                console.log(JSON.stringify({lang,width,height,t,...d}));
+                assert.equal(d.version,'2026.12.24.12');assert.equal(d.count,18);assert.deepEqual(d.controls,[1,1]);assert.equal(d.natural[0],1600);assert.equal(d.natural[1],1040);assert.ok(Math.abs((d.imgW/d.imgH)/(1600/1040)-1)<.012);assert.ok(d.scrollW<=width+2);assert.equal(d.cta,'https://aqlapps.com/fisio/?mode=demo');assert.ok(d.booking.includes('calendly.com'));assert.ok(d.play.includes('pt.aqlfisio.clinica'));
+                if(width===2048){assert.ok(d.heroH<=(lang==='pt'?690:728));assert.ok(d.testimonialY<=(lang==='pt'?771:809))}
+                if(t===10000||t===31500){assert.equal(d.cards.length,9)}
+                if(t===16500||t===38000){assert.equal(d.cards.length,9);assert.ok(d.cards.some(c=>c[0]==='Google Calendar'));assert.ok(d.cards.some(c=>/Comissões dos profissionais|Comisiones profesionales/.test(c[0])));assert.ok(d.cards.some(c=>/Salas e lista de espera|Salas y lista de espera/.test(c[0])));assert.ok(d.cards.some(c=>/Estatísticas|Estadísticas/.test(c[0])));assert.ok(d.cards.some(c=>c[0]==='LIA WhatsApp'&&/teste|pruebas/i.test(c[1])));assert.deepEqual(await p.locator('.feature-card--portal .feature-platform').allTextContents(),['Web','Android','iPhone']);assert.match(await p.locator('.feature-card--portal b').innerText(),/navegador/i);assert.equal(await p.locator('.feature-platforms').getAttribute('role'),'img')}
+                await p.screenshot({path:'live-proof/'+lang+'-'+width+'x'+height+'-'+t+'.jpg',type:'jpeg',quality:80,animations:'allow'});
+              }
+              await p.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-sequential-feature-proof
+          path: live-proof/
+          retention-days: 2
