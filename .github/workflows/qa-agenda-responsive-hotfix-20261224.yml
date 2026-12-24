@@ -1,0 +1,87 @@
+name: Agenda hero responsive hotfix QA (no deploy)
+on:
+  push:
+    branches: [prepare/qa-agenda-responsive-hotfix-20261224]
+permissions: { contents: read }
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Compare baseline, reported broken layout and hotfix
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/aql-site-baseline /tmp/aql-site-broken qa-layout
+          git archive 79d4143cd3e8ce321588c0900414502ceab06d74 | tar -x -C /tmp/aql-site-baseline
+          git archive 8d59c2a42a96ce3031cfbea3926cae537b4fd7a8 | tar -x -C /tmp/aql-site-broken
+          python3 -m http.server 8769 --bind 127.0.0.1 >/tmp/hotfix-http.log 2>&1 &
+          python3 -m http.server 8770 --bind 127.0.0.1 --directory /tmp/aql-site-baseline >/tmp/baseline-http.log 2>&1 &
+          python3 -m http.server 8771 --bind 127.0.0.1 --directory /tmp/aql-site-broken >/tmp/broken-http.log 2>&1 &
+          cat > qa-layout.cjs <<'EOF'
+          const {chromium,devices}=require('playwright');
+          const fs=require('node:fs');const assert=require('node:assert/strict');
+          const canonical='https://aqlapps.com/fisio/?mode=demo',booking='https://calendly.com/alberto-moreira-aqlengineering/30min';
+          (async()=>{
+            const browser=await chromium.launch(),results=[],failures=[];
+            const rectQuery=()=>{const r=s=>{const el=document.querySelector(s),b=el.getBoundingClientRect(),style=getComputedStyle(el);return {x:b.x,y:b.y,w:b.width,h:b.height,offsetW:el.offsetWidth,offsetH:el.offsetHeight,opacity:style.opacity,transform:style.transform,cssHeight:style.height,naturalW:el.naturalWidth||null,naturalH:el.naturalHeight||null};};return {hero:r('.hero'),split:r('.hero .split'),intro:r('.hero .intro'),visual:r('.hero .visual'),device:r('.hero .device-scene'),img:r('.hero .device-scene img.screen'),phone:r('.hero .device-scene .phone'),stage:r('.stage'),shot:r('#shot'),screenW:innerWidth,scrollW:document.documentElement.scrollWidth,version:document.querySelector('meta[name=aql-website-version]')?.content,cards:document.querySelectorAll('.feature-card').length,links:[...document.querySelectorAll('.hero [data-open-demo]')].map(e=>({href:e.href,visible:!!e.getClientRects().length})),play:[...document.querySelectorAll('.hero [data-clinic-android]')].map(e=>({href:e.href,visible:!!e.getClientRects().length})),booking:[...document.querySelectorAll('.hero a[href*="calendly.com"]')].map(e=>e.href)}};
+            const capture=async (port,lang,width,height,mobile,reduced=false,allT=false)=>{
+              const opts=mobile?{...devices['iPhone 13'],viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'}:{viewport:{width,height},reducedMotion:reduced?'reduce':'no-preference'};
+              const p=await browser.newPage(opts); const errors=[];
+              p.on('pageerror',e=>errors.push(e.message));
+              await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              const response=await p.goto('http://127.0.0.1:'+port+(lang==='pt'?'/':'/es/'),{waitUntil:'load'});
+              if(!reduced)await p.locator('.hero-vortex.vortex-ready').waitFor();
+              const tvals=allT?[0,2000,5000,10000]:[0], frames=[];
+              for(const t of tvals){
+                await p.evaluate(t=>{document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=t;});},t);
+                const geom=await p.evaluate(rectQuery);
+                frames.push({t,...geom});
+                if(port===8769||width===2048){
+                  const name=port===8769?'fixed':port===8770?'baseline':'broken';
+                  await p.screenshot({path:'qa-layout/'+name+'-'+lang+'-'+width+'x'+height+'-'+t+'.jpg',type:'jpeg',quality:80,animations:'allow'});
+                }
+              }
+              await p.locator('.stage').scrollIntoViewIfNeeded();
+              const stage=await p.evaluate(rectQuery);
+              await p.close();return {frames,stage,errors,status:response.status()};
+            };
+            for(const lang of ['pt','es'])for(const [width,height,mobile] of [[2048,1299,false],[2048,1468,false],[1440,900,false],[768,900,false],[390,844,true],[320,844,true]]){
+              const baseline=await capture(8770,lang,width,height,mobile,false,true),fixed=await capture(8769,lang,width,height,mobile,false,true);
+              const broken=width===2048?await capture(8771,lang,width,height,mobile,false,false):null;
+              if(baseline.errors.length||fixed.errors.length||fixed.status!==200)failures.push({lang,width,height,errors:fixed.errors,status:fixed.status});
+              for(let i=0;i<fixed.frames.length;i++){
+                const v=fixed.frames[i],b=baseline.frames[i],ratio=v.img.offsetW/v.img.offsetH,expected=1600/1040;
+                if(v.img.naturalW!==1600||v.img.naturalH!==1040||Math.abs(ratio/expected-1)>.012||v.version!=='2026.12.24.8'||v.cards!==10||v.scrollW>width+2||v.links[0]?.href!==canonical||v.links[0]?.visible===mobile||v.play[0]?.visible!==mobile||v.booking[0]!==booking)failures.push({lang,width,height,t:v.t,reason:'ratio/CTA/overflow',v});
+                if(Math.abs(v.img.offsetH-b.img.offsetH)>Math.max(14,b.img.offsetH*.04)||Math.abs(v.hero.h-b.hero.h)>Math.max(20,b.hero.h*.045)||Math.abs((v.intro.y-v.hero.y)-(b.intro.y-b.hero.y))>Math.max(16,b.hero.h*.035))failures.push({lang,width,height,t:v.t,reason:'hero differs from approved baseline',fixed:{img:v.img,hero:v.hero,intro:v.intro,phone:v.phone},baseline:{img:b.img,hero:b.hero,intro:b.intro,phone:b.phone}});
+                if(v.t===0&&(v.phone.y+v.phone.h>v.hero.y+v.hero.h+8||v.img.y+v.img.h>v.hero.y+v.hero.h+8))failures.push({lang,width,height,reason:'device or phone clipped at rest',phone:v.phone,img:v.img,hero:v.hero});
+              }
+              const shot=fixed.stage.shot;
+              if(shot.naturalW!==1600||shot.naturalH!==1040||Math.abs((shot.offsetW/shot.offsetH)/(1600/1040)-1)>.012)failures.push({lang,width,height,reason:'stage stretched',shot});
+              results.push({lang,width,height,baseline,fixed,broken});
+            }
+            for(const lang of ['pt','es']){
+              const x=await capture(8769,lang,390,844,true,true,false),v=x.frames[0];if(Math.abs((v.img.offsetW/v.img.offsetH)/(1600/1040)-1)>.012||v.img.naturalW!==1600||x.errors.length)failures.push({lang,reduced:v,errors:x.errors});
+            }
+            fs.writeFileSync('qa-layout/results.json',JSON.stringify({results,failures},null,2));
+            console.log(JSON.stringify({failures,wide:results.filter(x=>x.width===2048).map(x=>({lang:x.lang,width:x.width,height:x.height,baseline:{hero:x.baseline.frames[0].hero.h,image:[x.baseline.frames[0].img.offsetW,x.baseline.frames[0].img.offsetH]},broken:{hero:x.broken.frames[0].hero.h,image:[x.broken.frames[0].img.offsetW,x.broken.frames[0].img.offsetH]},fixed:{hero:x.fixed.frames[0].hero.h,image:[x.fixed.frames[0].img.offsetW,x.fixed.frames[0].img.offsetH],phone:x.fixed.frames[0].phone.h}}))},null,2));
+            const preview=fs.readFileSync('qa-layout/fixed-pt-2048x1299-0.jpg').toString('base64');
+            for(let i=0;i<preview.length;i+=6000)console.log('QA_IMAGE_JPEG='+preview.slice(i,i+6000));
+            await browser.close();assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node qa-layout.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agenda-responsive-layout-proof
+          path: qa-layout/
+          retention-days: 2
