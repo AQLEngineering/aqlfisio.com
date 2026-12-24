@@ -8,14 +8,14 @@ function createDictation(scene, progress, finish) {
   let position=0
   scene.innerHTML = `
     <div class="record">
-      <div class="head"><img src="/aql-fisio-mark.svg" alt="">LIA · Dictado clínico <span>Ejemplo visual</span></div>
+      <div class="head"><img src="/aql-fisio-mark.svg" alt="">LIA · Dictado clínico <span>Simulación</span></div>
       <div class="anatomy"><img src="/assets/home/corpo.webp" alt=""><i class="knee"></i><i class="thigh"></i></div>
       <div class="paper">
         <div class="listening"><div class="bars"></div><b>Transcribiendo</b></div>
         <div class="lines"></div>
         <div class="prescription"><div><i></i>Marcha sentado</div><div><i></i>Sentarse y levantarse</div></div>
         <div class="soap">
-          <strong>Nota SOAP</strong><small>Cumplimentación manual · confirmar</small>
+          <strong>Nota SOAP</strong><small>Para revisión clínica</small>
           <div><b>S</b>Dolor en la rodilla derecha (5/10) y la cara anterior del muslo derecho.</div>
           <div><b>O</b>Flexión de rodilla hasta 90°.</div>
           <div><b>A</b>Dificultad para levantarse de la silla.</div>
@@ -32,8 +32,8 @@ function createDictation(scene, progress, finish) {
     return line
   })
   const features=[
-    ['.knee',6,.15],['.thigh',6,.22],['.prescription div:first-child',6,.30],
-    ['.prescription div:last-child',6,.38],['.soap',6,.58]
+    ['.knee',0,.52],['.thigh',1,.84],['.prescription div:first-child',4,.85],
+    ['.prescription div:last-child',5,.7],['.soap',6,0]
   ].map(([selector,...time])=>[get(selector),...time])
   function render(){
     const fraction=step===script.length ? elapsed/review : Math.min(1,elapsed/Math.max(1,script[step][1]-400))
@@ -61,8 +61,8 @@ function createDictation(scene, progress, finish) {
       if(step===script.length) previous+=exerciseHold
     }
     elapsed=position-previous
-    if(step===script.length){
-      get('.listening b').textContent='Revisión y registro manual'
+    if(position>=total-review-exerciseHold){
+      get('.listening b').textContent='Ejercicios identificados'
       get('.bars').hidden=true
     }
     render()
