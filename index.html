@@ -57,6 +57,8 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 </script>
 <link rel="stylesheet" href="/assets/home/hero-vortex.css?v=2026.12.24.12">
 <script src="/assets/home/hero-vortex.js?v=2026.12.24.12" defer></script>
+<link rel="stylesheet" href="/assets/home/lia-recepcionista-demo.css?v=2026.12.26.1">
+<script src="/assets/home/lia-recepcionista-demo.js?v=2026.12.26.1" defer></script>
 </head><body>
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="/aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
@@ -86,11 +88,57 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <button aria-pressed="true" data-page="agenda-clinica" data-image="agenda-clinica-demo-tablet-7c1fc04d"><b>01</b>Agenda<span>Veja a agenda diária por profissional e o agrupamento por terapia.</span></button>
 
 
+<a href="#lia-rececionista" class="lia-reception-entry"><b>02</b>LIA Recepcionista<span>Veja a conversa no WhatsApp e os pedidos recebidos pela clínica.</span><i aria-hidden="true">→</i></a>
 <div class="public-demo-info"><p>Conheça as restantes funcionalidades numa demonstração orientada à sua clínica.</p><a class="more" href="https://calendly.com/alberto-moreira-aqlengineering/30min">Pedir demonstração completa →</a></div></div><div class="demo" role="group" aria-label="Demonstração animada com dados fictícios"><div class="stage"><img id="shot" src="/assets/agenda-clinica-demo-tablet-7c1fc04d.webp?v=2026.12.24.7" data-grouped-frame="/assets/agenda-site-20261224-pt-grouped.webp" alt="Agenda diária por profissional"><div class="scene" aria-hidden="true"></div></div>
 <p id="agenda-view-label" class="agenda-view-label">Vista diária por profissional · Dados fictícios</p><div class="tools"><a id="guide" href="/agenda-clinica/">Explorar a agenda →</a>
 <button id="pause">Pausar</button>
 <button id="repeat" aria-label="Repetir demonstração" title="Repetir demonstração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg>Repetir</button></div></div></div>
 </div></section>
+
+<section id="lia-rececionista" class="lia-reception-showcase" aria-labelledby="lia-reception-title">
+ <div class="wrap">
+  <small>AQL Fisio em ação · LIA Rececionista</small>
+  <h2 id="lia-reception-title">Uma receção que também responde no WhatsApp.</h2>
+  <div class="lia-reception-layout">
+   <div class="lia-reception-copy">
+    <p>O utente fala naturalmente com a LIA, que consulta a disponibilidade da agenda e encaminha pedidos de marcação ou cancelamento. A clínica confirma e o utente recebe o aviso no mesmo WhatsApp.</p><p class="lia-reception-detail">Disponível mediante módulo ativo e autorizações de WhatsApp.</p>
+    <a class="btn" href="https://calendly.com/alberto-moreira-aqlengineering/30min">Pedir demonstração →</a>
+   </div>
+   <div class="lia-reception-demo" role="group" aria-label="Conversa WhatsApp" data-lia-reception-demo data-pause="Pausar" data-resume="Retomar" data-play="Reproduzir">
+    <div class="lia-reception-stage">
+     <div class="lia-reception-device">
+      <div class="lia-reception-header"><span class="lia-reception-avatar"><img src="/aql-fisio-mark.svg" width="30" height="30" alt=""></span><div><strong>LIA Recepcionista</strong><span>Clínica Exemplo · Simulação</span></div></div>
+      <ol class="lia-reception-chat" tabindex="0" aria-label="Conversa WhatsApp"><li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Olá! Sou a LIA, a assistente de IA da Clínica Exemplo. Em que posso ajudar?</li>
+<li class="lia-reception-message patient"><span class="lia-reception-speaker">Utente</span>Tenho alguma consulta para a semana?</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Não encontrei marcações nesse período.</li>
+<li class="lia-reception-message patient"><span class="lia-reception-speaker">Utente</span>Então quero marcar para quarta às 9.</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Há disponibilidade na quarta-feira às 09:00. Confirma o pedido?</li>
+<li class="lia-reception-message patient"><span class="lia-reception-speaker">Utente</span>Sim, confirmo.</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Pedido registado. A clínica vai confirmar na agenda.</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>✅ A sua consulta de quarta-feira, às 09:00, foi confirmada pela clínica. Até breve!</li>
+<li class="lia-reception-message patient"><span class="lia-reception-speaker">Utente</span>Afinal não vou poder ir. Posso cancelar essa consulta?</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Confirma o pedido de cancelamento da consulta de quarta-feira às 09:00?</li>
+<li class="lia-reception-message patient"><span class="lia-reception-speaker">Utente</span>Sim, por favor.</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>Pedido de cancelamento registado. A clínica vai validar.</li>
+<li class="lia-reception-message lia"><span class="lia-reception-speaker">LIA</span>✅ A clínica confirmou o cancelamento da sua consulta. Obrigada!</li></ol>
+     </div>
+     <div class="lia-reception-clinic">
+      <div class="lia-reception-clinic-title"><img src="/aql-fisio-mark.svg" width="24" height="24" alt=""><div><strong>AQL Fisio</strong><span>Na clínica</span></div></div>
+      <div class="lia-reception-alerts"><strong>Alertas da receção</strong><span class="lia-reception-dot" aria-hidden="true"></span></div>
+      <div class="lia-reception-alert" data-clinic-event data-received="7" data-done="8">
+       <strong>Novo pedido de marcação</strong><span>Quarta-feira · 09:00</span><b data-pending hidden>A aguardar confirmação</b><b data-done-state>Consulta confirmada</b>
+      </div>
+      <div class="lia-reception-alert" data-clinic-event data-received="12" data-done="13">
+       <strong>Pedido de cancelamento</strong><span>Quarta-feira · 09:00</span><b data-pending hidden>A aguardar confirmação</b><b data-done-state>Cancelamento confirmado</b>
+      </div>
+      <p class="lia-reception-pending" data-no-clinic-event hidden>Ainda sem pedido</p>
+     </div>
+    </div>
+    <div class="lia-reception-foot"><span>Simulação ilustrativa · Dados fictícios · Não envia mensagens.</span><div class="lia-reception-controls" hidden><button type="button" data-lia-pause>Pausar</button><button type="button" data-lia-replay><span aria-hidden="true">↻</span> Repetir</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
 <div id="tecnologia-clinica"></div><section id="lia" class="wrap story">
 <div class="consult">
 <img loading="lazy" src="/assets/aql-fisio-site-hero.png" alt="Fisioterapeuta a acompanhar uma utente durante a avaliação do ombro">
