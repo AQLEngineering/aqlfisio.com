@@ -5,8 +5,8 @@
   const es=document.documentElement.lang.startsWith('es'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),locale=shot.dataset.agendaLocale;
   if(!locale)return;
   const keys=['normal','grouped','week','professionals','compact','detail'];
-  const names=es?['Vista diaria · Colores por tratamiento','Agrupada por terapia','Vista semanal · Equipo','Colores por profesional · Punto por tratamiento','Vista compacta','Vista detallada']:['Vista diária · Cores por tratamento','Agrupada por terapia','Vista semanal · Equipa','Cores por profissional · Ponto por tratamento','Vista compacta','Vista detalhada'];
-  const frames=keys.map(k=>'/assets/home/agenda-590/'+locale+'-'+k+'.webp');
+  const names=es?['Vista diaria · Colores por tratamiento','Agrupada por terapia','Vista semanal · Una profesional','Colores por profesional · Punto por tratamiento','Vista compacta','Vista detallada']:['Vista diária · Cores por tratamento','Agrupada por terapia','Vista semanal · Uma profissional','Cores por profissional · Ponto por tratamento','Vista compacta','Vista detalhada'];
+  const frames=keys.map(k=>'/assets/home/agenda-590/'+locale+'-'+(k==='week'?'week-professional':k)+'.webp');
   const focus=['72% 21%','76% 18%','50% 26%','74% 28%','78% 24%','74% 31%'];
   const duration=4200,total=duration*frames.length;
   const line=document.createElement('i');line.setAttribute('aria-hidden','true');button.append(line);
