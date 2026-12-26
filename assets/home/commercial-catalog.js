@@ -110,7 +110,7 @@
       if(p.promo){offer.description=promoInfo(p);offer.priceValidUntil=p.promoEnds}
     })
     for (const n of root.querySelectorAll('.campaign')) n.remove()
-    root.querySelector('h2').after(create('p',t('Novas adesões: ','Nuevas altas: ')+noExtra+' '+t('Utentes e acessos simultâneos sem limite.','Pacientes y accesos simultáneos sin límite.')+' '+t('Acresce IVA.','IVA no incluido.'),'catalog-assurance'))
+    root.querySelector('h2').after(create('p',t('Novas adesões: sem limite de profissionais. ','Nuevas altas: sin límite de profesionales. ')+noExtra+' '+t('Utentes e acessos simultâneos sem limite.','Pacientes y accesos simultáneos sin límite.')+' '+t('Acresce IVA.','IVA no incluido.'),'catalog-assurance'))
     const intro=create('div','','catalog-simulate')
     intro.append(create('p',t('Escolha um plano e ajuste os módulos ou crie uma configuração à medida. Veja o preço antes de decidir.','Elige un plan y ajusta los módulos o crea una configuración a medida. Consulta el precio antes de decidir.')),makeCTA(t('Simule o preço para a sua clínica','Simula el precio para tu clínica')+' →'))
     root.querySelector('.plans').after(intro)

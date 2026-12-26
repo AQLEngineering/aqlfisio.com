@@ -19,7 +19,7 @@
 @media(max-width:480px){.feature-scene{inset:-4% 0 -10%;gap:5px}.feature-card{padding:6px;gap:3px}.feature-card b{display:none}.feature-card strong{font-size:clamp(10px,3cqw,13px)}.feature-card svg{width:19px;height:19px}.vortex-control{bottom:-24%;font-size:11px}.vortex-control button{font-size:11px}.hero .split{padding-bottom:82px}}
 @media(prefers-reduced-motion:reduce){.feature-scene,.vortex-ring{display:none}.vortex-control{display:none}}
 
-@media(max-width:480px){.hero-vortex .feature-card:nth-child(4) b,.hero-vortex .feature-card:nth-child(7) b{display:block;font-size:8px;line-height:1.05}}
+@media(max-width:480px){.hero-vortex .feature-card:nth-child(1) b,.hero-vortex .feature-card:nth-child(2) b,.hero-vortex .feature-card:nth-child(3) b{display:block;font-size:8px;line-height:1.05}}
 
 
 /* Two feature pages share the original three-row footprint; no extra layout height. */
@@ -40,7 +40,7 @@
 .hero-vortex.reduced-mode .feature-card{visibility:hidden;opacity:0}
 .hero-vortex.reduced-mode[data-feature-view="1"] .feature-card[data-feature-page="1"],.hero-vortex.reduced-mode[data-feature-view="2"] .feature-card[data-feature-page="2"]{visibility:visible;opacity:1;transform:none}
 @media(max-width:480px){.hero-vortex .feature-scene{inset:-4% 0 4.5%}.hero-vortex .feature-card{padding:4px 5px;gap:2px}.hero-vortex .feature-card svg{width:17px;height:17px}.hero-vortex .feature-card[data-feature-page="2"]:nth-child(12) b{display:block;font-size:8px;line-height:1.05}.hero-vortex .vortex-control{bottom:-24%;gap:5px}.hero .split{padding-bottom:82px}}
-@media(max-width:360px){.hero-vortex .feature-scene{gap:4px;inset:-4% 0 2%}.hero-vortex .feature-card{padding:3px 4px}.hero-vortex .feature-card:nth-child(4) b{font-size:8px;text-transform:none;letter-spacing:0;line-height:1}.hero-vortex .vortex-control{bottom:-24%}.hero .split{padding-bottom:82px}}
+@media(max-width:360px){.hero-vortex .feature-scene{gap:4px;inset:-4% 0 2%}.hero-vortex .feature-card{padding:3px 4px}.hero-vortex .feature-card:nth-child(3) b{font-size:8px;text-transform:none;letter-spacing:0;line-height:1}.hero-vortex .vortex-control{bottom:-24%}.hero .split{padding-bottom:82px}}
 
 /* Explicit placement overlaps two complete grids without adding implicit rows. */
 .hero-vortex .feature-card[data-feature-page="1"]:nth-child(-n+3){grid-row:1}
@@ -56,11 +56,11 @@
 .hero-vortex .feature-card:nth-child(14){background:#123b7a;color:white;border-color:#123b7a}
 .hero-vortex .feature-card:nth-child(14) svg,.hero-vortex .feature-card:nth-child(14) b{color:#c6e7ff}
 .hero-vortex .feature-card:nth-child(18){background:#e8f3ff}
-@media(max-width:480px){.hero-vortex .vortex-control:focus-within{bottom:-25%;gap:3px}.hero-vortex .vortex-control button{font-size:10px;padding:3px 6px}.hero-vortex .feature-card:nth-child(13) b{display:block;font-size:8px;line-height:1.05;letter-spacing:0;text-transform:none}}
+@media(max-width:480px){.hero-vortex .vortex-control:focus-within{bottom:-25%;gap:3px}.hero-vortex .vortex-control button{font-size:10px;padding:3px 6px}.hero-vortex .feature-card:nth-child(12) b{display:block;font-size:8px;line-height:1.05;letter-spacing:0;text-transform:none}}
 
 /* Three platforms, explicitly browser access; keep the card's original grid footprint. */
 .hero-vortex .feature-card--portal .feature-platforms{display:flex;align-items:flex-start;justify-content:space-between;width:100%;max-width:130px;gap:3px;flex:none}
-.hero-vortex .feature-card--portal .feature-platform{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;font-size:clamp(7px,1.7cqw,10px);font-weight:600;line-height:1;color:#c6e7ff;white-space:nowrap}
+.hero-vortex .feature-card--portal .feature-platform{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;font-size:clamp(7px,1.7cqw,10px);font-weight:600;line-height:1;color:#315d85;white-space:nowrap}
 .hero-vortex .feature-card--portal .feature-platform svg{width:clamp(13px,3.8cqw,24px);height:clamp(13px,3.8cqw,24px);stroke-width:1.75}
 @media(max-width:480px){.hero-vortex .feature-card--portal .feature-platforms{gap:1px}.hero-vortex .feature-card--portal .feature-platform{font-size:7px;gap:1px}.hero-vortex .feature-card--portal .feature-platform svg{width:13px;height:13px}.hero-vortex .feature-card--portal b{display:block;font-size:8px;line-height:1.05;letter-spacing:0;text-transform:none}}
 @media(max-width:360px){.hero-vortex .feature-card--portal{padding:2px 4px;gap:1px}.hero-vortex .feature-card--portal .feature-platform{gap:0}.hero-vortex .feature-card--portal .feature-platform svg{width:12px;height:12px}}
