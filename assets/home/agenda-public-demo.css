@@ -1,0 +1,10 @@
+.agenda-real-capture #shot{transform-origin:var(--agenda-focus-origin,50% 50%);transition:transform .65s ease}
+.agenda-real-capture.agenda-focus #shot{transform:scale(1.11)}
+.agenda-step-selector{display:flex;gap:4px;align-items:center;margin-top:3px}
+.agenda-step-selector .agenda-step{width:26px;height:26px;padding:8px 7px;display:grid;place-items:center;border-radius:8px}
+.agenda-step-selector .agenda-step::before{content:"";width:8px;height:8px;border-radius:99px;background:#a5b9c9}
+.agenda-step-selector .agenda-step[aria-pressed="true"]::before{width:13px;background:#2370c9}
+.agenda-step-selector .agenda-step:focus-visible{outline:2px solid #123b7a}
+.agenda-step-selector .agenda-step:hover{background:#e2ebf0}
+.agenda-real-capture+ .agenda-view-label{max-width:none;min-height:1.55em}
+@media(prefers-reduced-motion:reduce){.agenda-real-capture #shot{transition:none!important;transform:none!important}}

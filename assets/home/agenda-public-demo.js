@@ -1,50 +1,54 @@
-// Actual captured screens from the public, fictitious agenda demo. This is a visual example, not an app session.
+// Real captured screens from AQL Fisio v1.15.590, offline reception demo with fictitious data.
 (() => {
-  const shot=document.querySelector('#shot'), stage=document.querySelector('.stage'), button=document.querySelector('#features button'), pause=document.querySelector('#pause'), repeat=document.querySelector('#repeat'), label=document.querySelector('#agenda-view-label');
+  const shot=document.querySelector('#shot'),stage=document.querySelector('.stage'),button=document.querySelector('#features button'),pause=document.querySelector('#pause'),repeat=document.querySelector('#repeat'),label=document.querySelector('#agenda-view-label');
   if(!shot||!stage||!button||!pause||!repeat||!label)return;
-  const es=document.documentElement.lang.startsWith('es'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const initial=shot.getAttribute('src'), grouped=shot.dataset.groupedFrame;
-  if(!initial||!grouped){pause.hidden=true;repeat.hidden=true;return;}
-  const frames=[initial,grouped], names=es?['Vista diaria por profesional','Agrupada por terapia']:['Vista diária por profissional','Agrupada por terapia'];
-  const line=document.createElement('i');button.append(line);
-  const duration=10000;
+  const es=document.documentElement.lang.startsWith('es'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),locale=shot.dataset.agendaLocale;
+  if(!locale)return;
+  const keys=['normal','grouped','week','professionals','compact','detail'];
+  const names=es?['Vista diaria · Colores por tratamiento','Agrupada por terapia','Vista semanal · Equipo','Colores por profesional · Punto por tratamiento','Vista compacta','Vista detallada']:['Vista diária · Cores por tratamento','Agrupada por terapia','Vista semanal · Equipa','Cores por profissional · Ponto por tratamento','Vista compacta','Vista detalhada'];
+  const frames=keys.map(k=>'/assets/home/agenda-590/'+locale+'-'+k+'.webp');
+  const focus=['72% 21%','76% 18%','50% 26%','74% 28%','78% 24%','74% 31%'];
+  const duration=4200,total=duration*frames.length;
+  const line=document.createElement('i');line.setAttribute('aria-hidden','true');button.append(line);
+  const pagination=document.createElement('div');pagination.className='agenda-step-selector';pagination.setAttribute('aria-label',es?'Elegir vista de la agenda':'Escolher vista da agenda');pagination.setAttribute('role','group');label.after(pagination);
   let index=0,position=0,last=0,raf=0,paused=reduced.matches,visible=false,ready=false,loading=null;
+  const tabs=names.map((name,i)=>{const tab=document.createElement('button');tab.type='button';tab.setAttribute('aria-label',name);tab.title=name;tab.className='agenda-step';tab.addEventListener('click',()=>select(i));pagination.append(tab);return tab;});
+  stage.classList.add('agenda-real-capture');
   function show(i){
-    if(i===index&&shot.getAttribute('src')===frames[i])return;
-    index=i;shot.src=frames[i];shot.alt=names[i];stage.dataset.agendaPhase=['day','grouped'][i];
-    label.textContent=names[i]+' · '+(es?'Datos ficticios':'Dados fictícios');
+    index=i;shot.src=frames[i];shot.alt=names[i];stage.dataset.agendaPhase=keys[i];stage.style.setProperty('--agenda-focus-origin',focus[i]);
+    label.textContent=names[i]+' · '+(es?'Datos ficticios':'Dados fictícios');tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
   }
   function controls(){
-    const text=paused?(es?'Reproducir':'Reproduzir'):'Pausar';
+    const text=position>=total?(es?'Reproducir':'Reproduzir'):paused?(es?'Reproducir':'Reproduzir'):'Pausar';
     pause.textContent=text;pause.setAttribute('aria-label',text);
   }
   function sync(){
-    controls();
-    if(raf)cancelAnimationFrame(raf);
-    raf=0;last=0;
-    if(ready&&visible&&!document.hidden&&!paused)raf=requestAnimationFrame(tick);
+    controls();if(raf)cancelAnimationFrame(raf);raf=0;last=0;
+    if(ready&&visible&&!document.hidden&&!paused){raf=requestAnimationFrame(tick);}else stage.classList.remove('agenda-focus');
   }
   function tick(now){
-    if(last)position=(position+Math.min(now-last,160))%duration;
-    last=now;line.style.transform='scaleX('+(position/duration)+')';
-    show(position<4500?0:1);
+    if(last)position=Math.min(total,position+Math.min(now-last,160));last=now;
+    const frame=Math.min(frames.length-1,Math.floor(position/duration));
+    line.style.transform='scaleX('+(position/total)+')';
+    if(frame!==index){stage.classList.remove('agenda-focus');show(frame);}
+    const fraction=position%duration;
+    stage.classList.toggle('agenda-focus',!reduced.matches&&position<total&&['grouped','professionals','detail'].includes(keys[index])&&fraction>1900&&fraction<3700);
+    if(position>=total){paused=true;sync();return;}
     raf=requestAnimationFrame(tick);
   }
   function prepare(){
     if(loading)return loading;
-    loading=new Promise((resolve,reject)=>{
-      const img=new Image();img.onload=()=>resolve();img.onerror=reject;img.src=grouped;
-    }).then(()=>{ready=true;sync();}).catch(()=>{paused=true;controls();pause.hidden=true;repeat.hidden=true;});
+    loading=Promise.all(frames.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=src;}))).then(()=>{ready=true;sync();}).catch(()=>{paused=true;controls();pause.hidden=true;repeat.hidden=true;});
     return loading;
   }
-  function restart(play){
-    position=0;line.style.transform='scaleX(0)';show(0);paused=!play;prepare();sync();
-  }
+  function select(i){position=i*duration;paused=true;stage.classList.remove('agenda-focus');show(i);line.style.transform='scaleX('+(position/total)+')';prepare();sync();}
+  function restart(play){position=0;line.style.transform='scaleX(0)';stage.classList.remove('agenda-focus');show(0);paused=!play;prepare();sync();}
   button.addEventListener('click',()=>restart(!reduced.matches));
-  pause.addEventListener('click',()=>{paused=!paused;prepare();sync();});
+  pause.addEventListener('click',()=>{if(position>=total){restart(true);return;}paused=!paused;prepare();sync();});
   repeat.addEventListener('click',()=>restart(true));
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',()=>restart(!reduced.matches));
-  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;if(visible&&!reduced.matches)prepare();sync();},{threshold:[0,.3]}).observe(stage);
-  stage.dataset.agendaPhase='day';shot.alt=names[0];controls();
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.3;if(visible)prepare();sync();},{threshold:[0,.3]}).observe(stage);
+  else{visible=true;prepare();}
+  show(0);controls();
 })();
