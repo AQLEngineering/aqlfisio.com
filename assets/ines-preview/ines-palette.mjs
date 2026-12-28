@@ -32,7 +32,8 @@ export function applyInesPalette(root) {
   // Only the known material signature of AQL Inês is eligible. Require the exact
   // original two vertex-color classes and 4x512 continuous clothing texture.
   // Never recolor third-party/custom rigs or unknown material variants.
-  if(!['Inês · Camisola azul','Inês · Bainha contínua mate','Mel','Petróleo','Castanho','Reflexo','Gelo','Menta','Rosa','Inês · Íris castanha','Inês · Contorno de pestanas suave'].every(name=>signature.has(name)) || shirts.length!==1 || hems.length!==1) return false;
+  const v19=[...materials].some(m=>m.name==='Mel'&&m.userData?.aqlInesAppearance==='portrait-reference-v2')&&[...materials].some(m=>m.name==='Castanho'&&m.userData?.aqlInesHairFlow==='v7');
+  if(!['Inês · Camisola azul','Inês · Bainha contínua mate','Mel','Petróleo','Castanho','Reflexo','Gelo','Menta',...(v19?[]:['Rosa']),'Inês · Íris castanha','Inês · Contorno de pestanas suave'].every(name=>signature.has(name)) || shirts.length!==1 || hems.length!==1) return false;
   const {node,material}=shirts[0],color=node.geometry?.getAttribute('color'),map=hems[0].map;
   if(!color || color.itemSize<3 || color.count!==17618 || !map?.image || map.image.width!==4 || map.image.height!==512 || !map.source?.constructor || typeof document==='undefined') return false;
   const copy=color.clone();
@@ -64,7 +65,7 @@ export function applyInesPalette(root) {
   copy.needsUpdate=true;
   material.color.setRGB(1,1,1);
   hems[0].map=texture;hems[0].color.setRGB(1,1,1);hems[0].needsUpdate=true;
-  for(const mat of materials)mat.color.setRGB(...INES_REVIEW_PALETTE[mat.name]);
+  for(const mat of materials){if(v19&&['Mel','Castanho','Reflexo'].includes(mat.name))continue;mat.color.setRGB(...INES_REVIEW_PALETTE[mat.name]);}
   done.add(root);
   return true;
 }
