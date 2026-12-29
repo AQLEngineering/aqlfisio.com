@@ -289,13 +289,13 @@ html[data-aql-theme="dark"][data-aql-layout="t2"] .detail .anatomical{background
 }
 html[data-aql-theme="dark"][data-aql-layout="t2"] .locale-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t2"] [data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
+html[data-aql-theme="dark"][data-aql-layout="t2"][data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t2"] [data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
+html[data-aql-theme="dark"][data-aql-layout="t2"][data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
 }
-html[data-aql-theme="dark"][data-aql-layout="t2"] [data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
+html[data-aql-theme="dark"][data-aql-layout="t2"][data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
 }
-html[data-aql-theme="dark"][data-aql-layout="t2"] [data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
+html[data-aql-theme="dark"][data-aql-layout="t2"][data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
 }
 html[data-aql-theme="dark"][data-aql-layout="t2"] .aql-consent-panel{background:#14263a;color:#a0caff;border:1px solid #38516a;border-radius:14px;box-shadow:0 10px 38px #00000020}
 html[data-aql-theme="dark"][data-aql-layout="t2"] .aql-consent-panel h2{color:#a0caff}
@@ -899,13 +899,13 @@ html[data-aql-theme="dark"][data-aql-layout="t6"] .detail .anatomical{background
 }
 html[data-aql-theme="dark"][data-aql-layout="t6"] .locale-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t6"] [data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
+html[data-aql-theme="dark"][data-aql-layout="t6"][data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t6"] [data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
+html[data-aql-theme="dark"][data-aql-layout="t6"][data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
 }
-html[data-aql-theme="dark"][data-aql-layout="t6"] [data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
+html[data-aql-theme="dark"][data-aql-layout="t6"][data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
 }
-html[data-aql-theme="dark"][data-aql-layout="t6"] [data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
+html[data-aql-theme="dark"][data-aql-layout="t6"][data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
 }
 html[data-aql-theme="dark"][data-aql-layout="t6"] .detail .ditado-hero-visual figcaption {color:#eaf2f9
 }
@@ -1597,13 +1597,13 @@ html[data-aql-theme="dark"][data-aql-layout="t11"] .detail .anatomical{backgroun
 }
 html[data-aql-theme="dark"][data-aql-layout="t11"] .locale-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t11"] [data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
+html[data-aql-theme="dark"][data-aql-layout="t11"][data-commercial-catalog-revision] #precos .catalog-promo-note{color:#eaf2f9
 }
-html[data-aql-theme="dark"][data-aql-layout="t11"] [data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
+html[data-aql-theme="dark"][data-aql-layout="t11"][data-commercial-catalog-revision] #precos .catalog-credit{color:#a0caff
 }
-html[data-aql-theme="dark"][data-aql-layout="t11"] [data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
+html[data-aql-theme="dark"][data-aql-layout="t11"][data-commercial-catalog-revision] #precos .catalog-simulate{border:1px solid #38516a;border-radius:16px;background:#14283d
 }
-html[data-aql-theme="dark"][data-aql-layout="t11"] [data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
+html[data-aql-theme="dark"][data-aql-layout="t11"][data-commercial-catalog-revision] #precos .catalog-simulate .buy{border-radius:10px;background:#071b46;color:white
 }
 html[data-aql-theme="dark"][data-aql-layout="t11"] .lia-action-spotlight {background:#081e32;color:#f5fbff
 }
