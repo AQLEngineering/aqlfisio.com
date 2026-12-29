@@ -1,4 +1,4 @@
-import {answer} from './engine.mjs';
+import {answer} from './engine.mjs?v=2026.12.29.2';
 const catalogUrl='https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/fisio-commercial-catalog/catalog';
 const leadUrl='https://djeijlkqypvaznmlvtxe.supabase.co/functions/v1/aql-commercial-lead';
 const allowed=new Set(['www.aqlfisio.com','aqlapps.com','calendly.com']);
