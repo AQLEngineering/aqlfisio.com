@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/assets/contact-chat-20261126.css?v=2026.12.15.7">
 <link rel="stylesheet" href="/assets/home/site.css?v=2026.12.24.8">
 <link rel="stylesheet" href="/assets/home/percurso.css?v=2026.12.24.8">
-<link rel="stylesheet" href="/assets/home/acompanhamento.css?v=2026.12.15.7">
+<link rel="stylesheet" href="/assets/home/acompanhamento.css?v=2027.01.01.move-r5">
 <link rel="stylesheet" href="/assets/home/public.css?v=2026.12.22.1">
 <link rel="stylesheet" href="/assets/lia-actions-20261103.css"><style>
 a.btn[data-open-demo],a.btn[data-clinic-android]{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
@@ -63,6 +63,7 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <link rel="stylesheet" href="/assets/home/ditado-positioning.css?v=2026.12.26.2">
 <link rel="stylesheet" href="/assets/home/responsive-refinements.css?v=2026.12.28.7">
 <link rel="stylesheet" href="/assets/aql-theme/theme.css?v=2026.12.29.5">
+<link rel="stylesheet" href="/assets/ines-preview/showcase.css?v=2026.12.27.5-r2">
 </head><body>
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="/aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
@@ -165,18 +166,18 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <p class="move-section-subtitle">O que muda em cada repetição?</p>
 <p>O catálogo AQL Move conta com 100 exercícios ilustrados e está a crescer. Nos exercícios compatíveis, basta um computador, tablet ou telemóvel com câmara e navegador compatível: a visão computacional acompanha o movimento e ajuda a corrigir a repetição seguinte. Sem sensores adicionais; apenas os acessórios previstos no exercício. Veja como varia a flexão do joelho ao levantar da cadeira.</p>
 <div class="metrics">
-<div><output id="angle">90°</output>Flexão do joelho</div>
+<div><output id="angle">90°</output>Flexão ilustrativa do joelho</div>
 <div><output id="count">0 / 8</output>Repetições</div>
 </div>
 <svg class="curve" viewBox="0 0 400 66" aria-hidden="true">
 <path stroke="#ffffff30" d="M0 5H400M0 33H400M0 61H400"/>
 <path id="trace" fill="none" stroke="#88caff" stroke-width="2.6"/><circle id="tip" cx="0" cy="5" r="4" fill="white"/>
 </svg>
-<div class="fine">Exemplo ilustrativo</div><a class="more" href="/aql-move/">Explorar o AQL Move →</a>
+<div class="fine">Curva e ângulos ilustrativos do modelo lateral; não são uma medição clínica real. O avatar demonstra o exercício.</div><a class="more" href="/aql-move/">Explorar o AQL Move →</a>
 </div>
 <div class="analysis">
 <div class="views">
-<figure><img id="reference" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Posição sentada"><figcaption>Referência</figcaption></figure>
+<figure class="ines-pairs move-home-avatar" data-ines-pairs data-pair-mode="chair" data-visual="photo"><div class="ines-preview-stage" tabindex="0" aria-label="Demonstração 3D da Inês. Arraste para rodar e use a roda ou a pinça para aproximar."><img class="ines-pair-photo" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Sentar e levantar"><div class="ines-portal" aria-hidden="true"></div><button class="ines-overlay-play" type="button" data-pair-play aria-label="Pausar animação" title="Pausar animação">Ⅱ</button></div><figcaption data-pair-status>Referência visual</figcaption></figure>
 <figure><svg id="skeleton" viewBox="0 0 320 390" role="img" aria-label="Modelo lateral animado do exercício de sentar e levantar">
 <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9cd1ed" opacity=".14"/></pattern></defs>
 <rect width="320" height="390" fill="url(#grid)"/>
@@ -186,7 +187,7 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <text id="degrees" fill="#ffdf9a" font-size="21" font-weight="700"></text>
 </svg><figcaption>Modelo de movimento</figcaption></figure>
 </div>
-<div class="controls"><button id="run" type="button" aria-label="Pausar animação">Ⅱ</button></div>
+<div class="controls"><button id="run" type="button" aria-label="Pausar animação">Ⅱ</button></div><details class="move-reference-details"><summary>Ver imagens de referência</summary><figure><img id="reference" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Posição sentada"><figcaption>Ilustrações de referência: posição sentada e de pé.</figcaption></figure></details>
 </div>
 </div></section>
 <div id="benefits"></div><section id="home" class="wrap story">
@@ -248,4 +249,5 @@ for(let i=0;i<43;i++){
  bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/42)*(55+42*Math.cos(i*2.7))+'%'
  document.querySelector('.wave').append(bar)
 }
-</script><script src="/assets/home/agenda-public-demo.js?v=2026.12.26.3"></script><script src="/assets/home/acompanhamento.js?v=2026.12.15.7"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-20261126.js?v=2026.12.29.4"></script><script src="/assets/home/public.js?v=2026.12.22.1"></script><script src="/assets/home/commercial-catalog.js?v=2026.12.26.4"></script><link rel="stylesheet" href="/assets/home/ads-consent.css?v=2026.12.23.2"><script src="/assets/home/ads-consent.js?v=2026.12.22.5" data-measure="marketing" defer></script></body></html>
+</script><script src="/assets/home/agenda-public-demo.js?v=2026.12.26.3"></script><script src="/assets/home/acompanhamento.js?v=2027.01.01.move-r5"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-20261126.js?v=2026.12.29.4"></script><script src="/assets/home/public.js?v=2026.12.22.1"></script><script src="/assets/home/commercial-catalog.js?v=2026.12.26.4"></script><link rel="stylesheet" href="/assets/home/ads-consent.css?v=2026.12.23.2"><script src="/assets/home/ads-consent.js?v=2026.12.22.5" data-measure="marketing" defer></script><script type="module" src="/assets/ines-preview/pairs.mjs?v=2027.01.01.ines21b-home-r5"></script>
+</body></html>

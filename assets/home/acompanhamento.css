@@ -41,3 +41,16 @@
 @media(max-width:1050px){.story{grid-template-columns:1fr;gap:26px;max-width:670px}.consult{order:1}.story p{max-width:none}.soundcard{padding:10px 14px}.story h2{margin:16px 0}.story p:last-child{margin-bottom:0}}
 @media(max-width:620px){.views figcaption{font-size:11px}.fine{font-size:12px}.story{padding:42px 0}.sides{padding:5% 2%;gap:2%}.report{width:51%;padding:3cqw}.handset{width:46%;padding:4cqw 2cqw}.report,.handset,.handset button{font-size:3cqw}.kicker,.sample{font-size:2.6cqw}.sides strong{font-size:4cqw}.soundcard .wave{height:28px}.soundcard{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.meter div{transition:none}}
+
+/* Home movement example: exact chair avatar, paired with the existing illustrative sagittal model. */
+#move .move-home-avatar .ines-preview-stage{aspect-ratio:320/390;background:#f2e8de;min-width:0}
+#move .move-home-avatar .ines-pair-photo{aspect-ratio:auto;object-fit:contain;position:absolute;inset:0}
+#move .move-home-avatar .ines-preview-stage{touch-action:pan-y}
+#move .move-home-avatar .ines-overlay-play{display:none!important}
+#move .move-home-avatar figcaption{color:white;min-height:36px}
+#move .move-reference-details{margin-top:10px;font-size:13px;color:#b4cadb}
+#move .move-reference-details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#move .move-reference-details figure{margin:8px 0 0;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+#move .move-reference-details img{width:104px;max-width:100%;border-radius:8px;background:#f1e7de}
+#move .move-reference-details figcaption{font-size:12px}
+#move .controls{z-index:4}

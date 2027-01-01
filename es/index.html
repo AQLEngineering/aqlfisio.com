@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/contact-chat-20261126.css?v=2026.12.15.7">
 <link rel="stylesheet" href="/assets/home/site.css?v=2026.12.24.8">
 <link rel="stylesheet" href="/assets/home/percurso.css?v=2026.12.24.8">
-<link rel="stylesheet" href="/assets/home/acompanhamento.css?v=2026.12.15.7">
+<link rel="stylesheet" href="/assets/home/acompanhamento.css?v=2027.01.01.move-r5">
 <link rel="stylesheet" href="/assets/home/public.css?v=2026.12.22.1">
 <link rel="stylesheet" href="/assets/lia-actions-20261103.css"><style>
 a.btn[data-open-demo],a.btn[data-clinic-android]{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
@@ -61,6 +61,7 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <link rel="stylesheet" href="/assets/home/ditado-positioning.css?v=2026.12.26.2">
 <link rel="stylesheet" href="/assets/home/responsive-refinements.css?v=2026.12.28.7">
 <link rel="stylesheet" href="/assets/aql-theme/theme.css?v=2026.12.29.5">
+<link rel="stylesheet" href="/assets/ines-preview/showcase.css?v=2026.12.27.5-r2">
 </head><body>
 <header><div class="wrap row">
 <a class="brand" href="./"><img src="/aql-fisio-mark.svg" width="38" alt="">AQL<span>Fisio</span></a>
@@ -162,18 +163,18 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <p class="move-section-subtitle">¿Qué cambia en cada repetición?</p>
 <p>El catálogo AQL Move cuenta con 100 ejercicios ilustrados y sigue creciendo. En los ejercicios compatibles, basta un ordenador, una tableta o un móvil con cámara y navegador compatible: la visión artificial sigue el movimiento y ayuda a corregir la siguiente repetición. Sin sensores adicionales; solo el material previsto para el ejercicio. Observa cómo varía la flexión de la rodilla al levantarse de la silla.</p>
 <div class="metrics">
-<div><output id="angle">90°</output>Flexión de la rodilla</div>
+<div><output id="angle">90°</output>Flexión ilustrativa de la rodilla</div>
 <div><output id="count">0 / 8</output>Repeticiones</div>
 </div>
 <svg class="curve" viewBox="0 0 400 66" aria-hidden="true">
 <path stroke="#ffffff30" d="M0 5H400M0 33H400M0 61H400"/>
 <path id="trace" fill="none" stroke="#88caff" stroke-width="2.6"/><circle id="tip" cx="0" cy="5" r="4" fill="white"/>
 </svg>
-<div class="fine">Ejemplo ilustrativo</div><a class="more" href="/es/aql-move/">Explorar AQL Move →</a>
+<div class="fine">Curva y ángulos ilustrativos del modelo lateral; no son una medición clínica real. El avatar muestra el ejercicio.</div><a class="more" href="/es/aql-move/">Explorar AQL Move →</a>
 </div>
 <div class="analysis">
 <div class="views">
-<figure><img id="reference" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Posición sentada"><figcaption>Referencia</figcaption></figure>
+<figure class="ines-pairs move-home-avatar" data-ines-pairs data-pair-mode="chair" data-visual="photo"><div class="ines-preview-stage" tabindex="0" aria-label="Demostración 3D de Inês. Arrastra para girar y usa la rueda o pellizca para acercar."><img class="ines-pair-photo" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Sentarse y levantarse"><div class="ines-portal" aria-hidden="true"></div><button class="ines-overlay-play" type="button" data-pair-play aria-label="Pausar animación" title="Pausar animación">Ⅱ</button></div><figcaption data-pair-status>Referencia visual</figcaption></figure>
 <figure><svg id="skeleton" viewBox="0 0 320 390" role="img" aria-label="Vista lateral del ejercicio de sentarse y levantarse">
 <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9cd1ed" opacity=".14"/></pattern></defs>
 <rect width="320" height="390" fill="url(#grid)"/>
@@ -183,7 +184,7 @@ a.btn[data-open-demo] span,a.btn[data-clinic-android] span{pointer-events:none}
 <text id="degrees" fill="#ffdf9a" font-size="21" font-weight="700"></text>
 </svg><figcaption>Modelo de movimiento</figcaption></figure>
 </div>
-<div class="controls"><button id="run" type="button" aria-label="Pausar animación">Ⅱ</button></div>
+<div class="controls"><button id="run" type="button" aria-label="Pausar animación">Ⅱ</button></div><details class="move-reference-details"><summary>Ver imágenes de referencia</summary><figure><img id="reference" loading="lazy" src="/assets/aql-move-sentar-20261215.webp" alt="Posición sentada"><figcaption>Ilustraciones de referencia: posición sentada y de pie.</figcaption></figure></details>
 </div>
 </div></section>
 <div id="benefits"></div><section id="home" class="wrap story">
@@ -245,4 +246,5 @@ for(let i=0;i<43;i++){
  bar.style.height=5+Math.pow(Math.sin(i*.132),2)*Math.sin(i*Math.PI/42)*(55+42*Math.cos(i*2.7))+'%'
  document.querySelector('.wave').append(bar)
 }
-</script><script src="/assets/home/agenda-public-demo.js?v=2026.12.26.3"></script><script src="/assets/home/acompanhamento-es.js?v=2026.12.15.7"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-es-20261211.js?v=2026.12.29.4"></script><script src="/assets/home/public.js?v=2026.12.22.1"></script><!-- Spanish catalogue display is isolated pending market-specific fiscal checkout. --><link rel="stylesheet" href="/assets/home/ads-consent.css?v=2026.12.23.2"><script src="/assets/home/ads-consent.js?v=2026.12.22.5" data-measure="marketing" defer></script></body></html>
+</script><script src="/assets/home/agenda-public-demo.js?v=2026.12.26.3"></script><script src="/assets/home/acompanhamento-es.js?v=2027.01.01.move-r5"></script><script src="/assets/fisio-language-20261210.js"></script><script src="/assets/contact-chat-es-20261211.js?v=2026.12.29.4"></script><script src="/assets/home/public.js?v=2026.12.22.1"></script><!-- Spanish catalogue display is isolated pending market-specific fiscal checkout. --><link rel="stylesheet" href="/assets/home/ads-consent.css?v=2026.12.23.2"><script src="/assets/home/ads-consent.js?v=2026.12.22.5" data-measure="marketing" defer></script><script type="module" src="/assets/ines-preview/pairs.mjs?v=2027.01.01.ines21b-home-r5"></script>
+</body></html>

@@ -1,6 +1,8 @@
 (() => {
   const $ = id => document.getElementById(id)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const avatar = document.querySelector('[data-pair-mode=chair]')
+  const saveData = Boolean(navigator.connection?.saveData)
   const radians = Math.PI / 180
   const clamp = n => Math.min(1,Math.max(0,n))
   const ease = n => (1-Math.cos(Math.PI*clamp(n)))/2
@@ -28,8 +30,11 @@
     const hip=[knee[0]-77*Math.sin(thigh),knee[1]-77*Math.cos(thigh)]
     const shoulder=[hip[0]+98*Math.sin(trunk),hip[1]-98*Math.cos(trunk)]
     const head=[shoulder[0]+6+23*Math.sin(trunk),shoulder[1]-39+10*lean]
-    const elbow=[shoulder[0]+32-12*lean,shoulder[1]+39+6*lean]
-    const wrist=[shoulder[0]+5,shoulder[1]+20]
+    // The avatar's reviewed variant starts with arms forward and relaxes them at the top.
+    // Fixed arm lengths in this simplified lateral illustration, not motion capture.
+    const arm=(90*(1-lift)+5*lift)*radians
+    const elbow=[shoulder[0]+40*Math.sin(arm),shoulder[1]+40*Math.cos(arm)]
+    const wrist=[elbow[0]+34*Math.sin(arm),elbow[1]+34*Math.cos(arm)]
     const flexion=180-Math.acos(clampDot(((hip[0]-knee[0])*(ankle[0]-knee[0])+(hip[1]-knee[1])*(ankle[1]-knee[1]))/(77*78)))/radians
     return {ankle,knee,hip,shoulder,head,elbow,wrist,flexion,lift}
   }
@@ -40,7 +45,7 @@
   }
   const graphPoint=t=>[50*t,61-pose(t).flexion*.58]
   const curve = Array.from({length:481},(_,i)=>graphPoint(i/60))
-  let time=0, last=0, frame=0, playing=!reduced.matches, visible=false
+  let time=0, last=0, frame=0, playing=!reduced.matches&&!saveData, visible=false
   function draw(){
     const {head,shoulder,hip,knee,ankle,elbow,wrist,flexion,lift}=pose(time)
     const path='M211 349 L183 349 L'+[ankle,knee,hip,shoulder,elbow,wrist].join(' L')
@@ -67,7 +72,12 @@
   function tick(now){
     const delta=last?Math.min(now-last,100):0
     last=now
-    if(time>=8){
+    // The animation and schematic use the same repetition clock when the exact avatar is available.
+    // Angles remain the mathematical illustration, not a sensor measurement or a claim about the avatar's joint angles.
+    const duration=Number(avatar?.dataset.duration),clock=Number(avatar?.dataset.time),loops=Number(avatar?.dataset.loops)
+    if(avatar?.dataset.visual==='avatar'&&avatar.dataset.loaded==='true'&&duration>0&&Number.isFinite(clock)&&Number.isFinite(loops)){
+      time=(loops%8)+Math.min(.99999,Math.max(0,clock/duration));rest=0;draw()
+    }else if(time>=8){
       rest+=delta
       if(rest>=1500){time=0;rest=0;draw()}
     }else{
@@ -83,8 +93,8 @@
     $('run').setAttribute('aria-label',playing?'Pausar animación':'Continuar animación')
     if(playing && visible && !document.hidden) frame=requestAnimationFrame(tick)
   }
-  $('run').onclick=()=>{playing=!playing;sync()}
-  reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()})
+  $('run').onclick=()=>{playing=!playing;const avatarPlay=avatar?.querySelector('[data-pair-play]');if(avatarPlay&&!avatarPlay.disabled&&avatar.dataset.paused===String(playing))avatarPlay.click();sync()}
+  reduced.addEventListener('change',()=>{playing=!reduced.matches&&!saveData;sync()})
   document.addEventListener('visibilitychange',sync)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('skeleton'))
   draw()
